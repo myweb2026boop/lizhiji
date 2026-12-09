@@ -53,7 +53,7 @@
     html {
         margin: 0; padding: 0;
         position: fixed; inset: 0;
-        width: 100%; height: 100%; height: 100dvh;
+        width: 100%; height: auto; min-height: 100%; min-height: 100dvh;
         overflow: hidden;
         overscroll-behavior: none;
         background-color: var(--bg-color);
@@ -65,7 +65,7 @@
     body {
         margin: 0; padding: 0;
         position: fixed; inset: 0;
-        width: 100%; height: 100%; height: 100dvh;
+        width: 100%; height: auto; min-height: 100%; min-height: 100dvh;
         overflow: hidden;
         overscroll-behavior: none;
         background-color: var(--bg-color);
@@ -86,8 +86,8 @@
     /* 桌面分页 */
     .home-pager { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     .home-pager .editable[contenteditable="true"], .home-pager input, .home-pager textarea { -webkit-user-select: text; user-select: text; }
-    .home-pager { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 200vw; height: 100vh; height: 100dvh; display: flex; z-index: 0; transition: transform 0.32s cubic-bezier(.22,.61,.36,1); will-change: transform; }
-    .home-page { width: 100vw; height: 100vh; height: 100dvh; flex: 0 0 100vw; position: relative; overflow: hidden; display: flex; }
+    .home-pager { position: fixed; inset: 0; width: 200vw; height: auto; min-height: 100vh; min-height: 100dvh; display: flex; z-index: 0; transition: transform 0.32s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+    .home-page { width: 100vw; height: auto; min-height: 100vh; min-height: 100dvh; flex: 0 0 100vw; position: relative; overflow: hidden; display: flex; }
     .page2-empty { text-align: center; color: #b0b0b8; font-size: 13px; line-height: 1.9; padding: 60px 0 20px; }
     .dragging { will-change: left, top; }
 
@@ -171,7 +171,7 @@
 
     /* --- 通用全屏界面样式 --- */
     .fullscreen-screen {
-        position: fixed; inset: 0; width: 100vw; width: 100%; height: 100vh; height: 100dvh; min-height: 100%; min-height: 100dvh;
+        position: fixed; inset: 0; width: 100vw; width: 100%; height: auto; min-height: 100vh; min-height: 100dvh;
         background-color: var(--bg-color); z-index: 1000; display: none; flex-direction: column;
         overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
         transform: translateZ(0);
@@ -454,7 +454,7 @@
     /* ==================================================== */
     /* --- 弹窗样式 --- */
     /* ==================================================== */
-    .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background-color: rgba(0,0,0,0.4); z-index: 3500; display: none; justify-content: center; align-items: center; overscroll-behavior: none; transform: translateZ(0); }
+    .modal-overlay { position: fixed; inset: 0; width: 100vw; height: auto; min-height: 100vh; min-height: 100dvh; background-color: rgba(0,0,0,0.4); z-index: 3500; display: none; justify-content: center; align-items: center; overscroll-behavior: none; transform: translateZ(0); }
     .modal-overlay.active { display: flex; }
     .modal-content { width: 85%; max-width: 340px; background-color: #ffffff; border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: flex; flex-direction: column; max-height: 80vh; }
     .modal-title { font-size: 18px; font-weight: 600; text-align: center; margin-bottom: 16px; }
@@ -488,7 +488,7 @@
     /* 🌟 聊天界面样式 */
     /* ==================================================== */
     #chat-screen {
-        position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; min-height: 100dvh;
+        position: fixed; inset: 0; width: 100%; height: auto; min-height: 100vh; min-height: 100dvh;
         background-color: #ffffff; z-index: 4000; padding: 0;
         background-size: cover; background-position: center;
         overflow: hidden; /* 禁止全屏页面外部滚动 */
@@ -1716,7 +1716,7 @@
     /* 🌟 通话相关界面样式 */
     /* ==================================================== */
     /* 图2：来电弹窗 (参考图1样式) */
-    .incoming-call-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background-color: rgba(0,0,0,0.4); z-index: 7000; display: none; justify-content: center; align-items: center; overscroll-behavior: none; transform: translateZ(0); }
+    .incoming-call-overlay { position: fixed; inset: 0; width: 100vw; height: auto; min-height: 100vh; min-height: 100dvh; background-color: rgba(0,0,0,0.4); z-index: 7000; display: none; justify-content: center; align-items: center; overscroll-behavior: none; transform: translateZ(0); }
     .incoming-call-overlay.active { display: flex; }
     .incoming-call-card { background: #ffffff; border-radius: 24px; padding: 30px 20px 20px; width: 85%; max-width: 320px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; }
     .incoming-call-header { display: flex; align-items: center; justify-content: flex-start; gap: 16px; margin-bottom: 30px; padding: 0 10px; }
@@ -12715,10 +12715,10 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 #chat-screen:not(.group-chat-screen)[style*="url("]:not([style*="none"])::before{
     content: "" !important;
     position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
+    inset: 0 !important;
     width: 100vw !important;
-    height: 100vh !important;
+    height: auto !important;
+    min-height: 100vh !important;
     background-color: rgba(0, 0, 0, 0.5) !important;
     pointer-events: none !important;
     z-index: 0 !important;
