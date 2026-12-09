@@ -63,28 +63,25 @@
         width: 100%; height: 100%; height: 100dvh;
         overflow: hidden;
         overscroll-behavior: none;
-        background-color: transparent;
+        background-color: var(--bg-color);
         background-image: none;
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
         transition: background-image 0.3s ease;
-        /* 开启硬件加速防止渲染丢失 */
-        transform: translateZ(0);
-        -webkit-transform: translateZ(0);
     }
 
     /* --- 基础桌面样式 --- */
     .app-container {
         width: 100%; max-width: 400px; height: 100%; margin: 0 auto;
-        display: flex; flex-direction: column; padding: 20px 12px;
+        display: flex; flex-direction: column; padding: calc(20px + env(safe-area-inset-top, 0px)) 12px calc(20px + env(safe-area-inset-bottom, 0px));
         overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
     }
 
     /* 桌面分页 */
     .home-pager { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     .home-pager .editable[contenteditable="true"], .home-pager input, .home-pager textarea { -webkit-user-select: text; user-select: text; }
-    .home-pager { position: fixed; top: 0; left: 0; width: 200vw; height: 100vh; height: 100dvh; display: flex; z-index: 0; transition: transform 0.32s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+    .home-pager { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 200vw; height: 100vh; height: 100dvh; display: flex; z-index: 0; transition: transform 0.32s cubic-bezier(.22,.61,.36,1); will-change: transform; }
     .home-page { width: 100vw; height: 100vh; height: 100dvh; flex: 0 0 100vw; position: relative; overflow: hidden; display: flex; }
     .page2-empty { text-align: center; color: #b0b0b8; font-size: 13px; line-height: 1.9; padding: 60px 0 20px; }
     .dragging { will-change: left, top; }
@@ -168,10 +165,10 @@
     .dock-icon { width: 64px; height: 64px; border-radius: 16px; background-color: var(--placeholder-bg); background-size: cover; background-position: center; cursor: pointer; }
 
     /* --- 通用全屏界面样式 --- */
-    .fullscreen-screen { 
-        position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100vw;
-        background-color: var(--bg-color); z-index: 1000; display: none; flex-direction: column; 
-        overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; 
+    .fullscreen-screen {
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100vw; height: 100vh; height: 100dvh;
+        background-color: var(--bg-color); z-index: 1000; display: none; flex-direction: column;
+        overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
         transform: translateZ(0);
         box-sizing: border-box;
     }
