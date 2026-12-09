@@ -81,46 +81,43 @@
         pointer-events: none;
     }
 
-    /* 彻底禁止外层滑动，使用 dvh 适配移动端地址栏动态高度 */
+    /* 彻底禁止外层滑动，使用 vh/dvh 双高度避免 iOS 视口高度塌缩 */
     html {
         margin: 0; padding: 0;
-        width: 100%; height: 100%; height: 100dvh;
-        overflow: hidden; 
-        overscroll-behavior: none; 
-        background-color: var(--bg-color); 
+        width: 100%; height: 100vh; height: 100dvh;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background-color: var(--bg-color);
         font-family: var(--global-font);
-        color: var(--text-main); 
+        color: var(--text-main);
     }
-    
+
     html:fullscreen, html:-webkit-full-screen { background: var(--bg-color); }
     body {
         margin: 0; padding: 0;
-        width: 100%; height: 100%; height: 100dvh;
-        overflow: hidden; 
+        width: 100%; height: 100vh; height: 100dvh;
+        overflow: hidden;
         overscroll-behavior: none;
-        background-color: transparent; 
-        background-image: none; 
-        background-size: cover; 
-        background-position: center; 
+        background-color: var(--bg-color);
+        background-image: none;
+        background-size: cover;
+        background-position: center;
         background-repeat: no-repeat;
         transition: background-image 0.3s ease;
-        /* 开启硬件加速防止渲染丢失 */
-        transform: translateZ(0); 
-        -webkit-transform: translateZ(0);
     }
 
     /* --- 基础桌面样式 --- */
-    .app-container { 
-        width: 100%; max-width: 400px; height: 100%; margin: 0 auto;
+    .app-container {
+        width: 100%; max-width: 400px; height: 100vh; height: 100dvh; max-height: 100dvh; margin: 0 auto;
         display: flex; flex-direction: column; padding: calc(20px + env(safe-area-inset-top, 0px)) 12px calc(20px + env(safe-area-inset-bottom, 0px));
-        overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; 
+        overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
     }
 
     /* 桌面分页 */
     .home-pager { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     .home-pager .editable[contenteditable="true"], .home-pager input, .home-pager textarea { -webkit-user-select: text; user-select: text; }
-    .home-pager { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 200vw; display: flex; z-index: 0; transition: transform 0.32s cubic-bezier(.22,.61,.36,1); will-change: transform; }
-    .home-page { width: 100vw; height: 100%; flex: 0 0 100vw; position: relative; overflow: hidden; display: flex; }
+    .home-pager { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 200vw; height: 100vh; height: 100dvh; display: flex; z-index: 0; transition: transform 0.32s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+    .home-page { width: 100vw; height: 100vh; height: 100dvh; flex: 0 0 100vw; position: relative; overflow: hidden; display: flex; }
     .page2-empty { text-align: center; color: #b0b0b8; font-size: 13px; line-height: 1.9; padding: 60px 0 20px; }
     .dragging { will-change: left, top; }
 
@@ -193,11 +190,11 @@
     .search-bar { background-color: #e5e5ea; color: #8e8e93; border-radius: 20px; padding: 6px 16px; font-size: 14px; display: inline-flex; align-items: center; gap: 4px; }
     .svg-icon-search { width: 16px; height: 16px; fill: #8e8e93; }
     /* 修复 Dock 栏在 iOS 切后台时的毛玻璃变灰问题 */
-    .dock { 
-        background-color: rgba(209, 209, 214, 0.85); 
-        backdrop-filter: blur(10px); 
+    .dock {
+        background-color: rgba(209, 209, 214, 0.85);
+        backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
-        border-radius: 32px; padding: 12px; display: flex; justify-content: center; gap: 20px; margin-bottom: 10px; 
+        border-radius: 32px; padding: 12px; display: flex; justify-content: center; gap: 20px; margin-top: auto; margin-bottom: 10px;
         transform: translateZ(0);
     }
     .dock-icon { width: 64px; height: 64px; border-radius: 16px; background-color: var(--placeholder-bg); background-size: cover; background-position: center; cursor: pointer; }
