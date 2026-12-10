@@ -10791,7 +10791,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 .quote-block { background-color: rgba(0,0,0,0.04); color: #888; border-left: 3px solid #ccc; }
 
 /* 底栏 */
-.chat-input-bar { background-color: #ffffff; padding: 10px 15px 25px; }
+.chat-input-bar { background-color: #ffffff; padding: 10px 15px calc(25px + env(safe-area-inset-bottom, 0px)); }
 .chat-input-wrapper { background-color: #F2F2F7; border-radius: 20px; }
 .chat-input-field { color: #333; }
 .chat-input-icon-btn svg { fill: #333; }
@@ -16450,7 +16450,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 #chat-screen:not(.group-chat-screen) .chat-msg-content img.sticker-img{ width:120px !important; height:120px !important; border-radius:12px !important; }
 
 /* 底栏 */
-#chat-screen:not(.group-chat-screen) .chat-input-bar{ height:80px !important; min-height:80px !important; padding:0 15px !important; background:#ffffff !important; align-items:center !important; }
+#chat-screen:not(.group-chat-screen) .chat-input-bar{ height:calc(80px + env(safe-area-inset-bottom, 0px)) !important; min-height:calc(80px + env(safe-area-inset-bottom, 0px)) !important; padding:0 15px env(safe-area-inset-bottom, 0px) !important; background:#ffffff !important; align-items:center !important; }
 #chat-screen:not(.group-chat-screen) .chat-input-wrapper{ margin-bottom:27px !important; }
 #chat-screen:not(.group-chat-screen) .chat-input-wrapper:focus-within::before,
 #chat-screen:not(.group-chat-screen) .chat-input-wrapper:has(.chat-input-field:not(:placeholder-shown))::before{
