@@ -95,7 +95,7 @@
     /* --- 基础桌面样式 --- */
     .app-container {
         width: 100%; max-width: 400px; height: 100%; margin: 0 auto;
-        display: flex; flex-direction: column; padding: calc(56px + env(safe-area-inset-top, 0px)) 12px calc(20px + env(safe-area-inset-bottom, 0px));
+        display: flex; flex-direction: column; padding: calc(56px + env(safe-area-inset-top, 44px)) 12px calc(20px + env(safe-area-inset-bottom, 20px));
         overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
     }
 
@@ -3926,9 +3926,8 @@
                 <button class="api-preset-btn" onclick="openPresetManageModal()" data-inspector-id="html:3b8ecc51:330">管理预设</button>
             </div>
 
-            <!-- 操作按钮行 (保存 & 测试) -->
+            <!-- 操作按钮行 -->
             <div class="api-action-btns" data-inspector-id="html:3b8ecc51:331">
-                <button class="api-submit-btn outline" onclick="testApiConnection(this)" data-inspector-id="html:3b8ecc51:332">测试连接</button>
                 <button class="api-submit-btn" onclick="saveApiConfig()" data-inspector-id="html:3b8ecc51:333">保存配置</button>
             </div>
         </div>
@@ -20062,64 +20061,57 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             navigator.storage.persist().catch(() => {});
         }
 
-        // 静音保活：只在用户首次触摸/点击后再播放，避免启动阶段音频会话阻塞交互
+        // 静音保活机制
         try {
             const silentAudio = new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA");
             silentAudio.loop = true;
             silentAudio.volume = 0;
             const playSilent = () => { silentAudio.play().catch(() => {}); };
+            playSilent();
             document.addEventListener('touchstart', playSilent, { once: true });
             document.addEventListener('click', playSilent, { once: true });
         } catch (e) {}
 
         await renderApps(); await applyGlobalFont();
         applyGlobalChatCSS(); // 初始化全局 CSS
+
+        const wallpaperImg = await getImageFromDB('app_wallpaper');
+        if (wallpaperImg) { document.body.style.backgroundImage = `url(${wallpaperImg})`; const preview = document.getElementById('wallpaper-preview'); if(preview) preview.style.backgroundImage = `url(${wallpaperImg})`; }
+        const savedLabel = localStorage.getItem('wallpaper_custom_label');
+        if(savedLabel) { const labelEl = document.getElementById('wallpaper-label'); if(labelEl) labelEl.innerText = savedLabel; }
+        const avatarImg = await getImageFromDB('other_img_avatar-img'); if (avatarImg) document.getElementById('avatar-img').style.backgroundImage = `url(${avatarImg})`;
+        for (let i = 1; i <= 3; i++) { const widgetImg = await getImageFromDB(`other_img_widget-img-${i}`); if (widgetImg) document.getElementById(`widget-img-${i}`).style.backgroundImage = `url(${widgetImg})`; }
         await initDesktopComponents();
-        document.body.classList.add('app-ready');
+        const xyAvatarImg = await getImageFromDB('xunyan_avatar'); if (xyAvatarImg) document.getElementById('xy-avatar').style.backgroundImage = `url(${xyAvatarImg})`;
+        const badgeSvg = `<svg style="width:16px;height:16px;fill:#007aff;margin-left:4px;vertical-align:middle;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`;
+        document.getElementById('verify-badge').innerHTML = badgeSvg;
 
-        // 非首屏必需的图片和次级列表延后到首帧可交互后再加载，避免刚进入页面时整段初始化卡住点击
-        setTimeout(initSecondaryAppData, 30);
-    }
+        renderContactList();
+        renderXunyanMessages();
+        renderXunyanProfile();
+        renderBlogPage();
 
-    async function initSecondaryAppData() {
-        try {
-            const wallpaperImg = await getImageFromDB('app_wallpaper');
-            if (wallpaperImg) { document.body.style.backgroundImage = `url(${wallpaperImg})`; const preview = document.getElementById('wallpaper-preview'); if(preview) preview.style.backgroundImage = `url(${wallpaperImg})`; }
-            const savedLabel = localStorage.getItem('wallpaper_custom_label');
-            if(savedLabel) { const labelEl = document.getElementById('wallpaper-label'); if(labelEl) labelEl.innerText = savedLabel; }
-            const avatarImg = await getImageFromDB('other_img_avatar-img'); if (avatarImg) document.getElementById('avatar-img').style.backgroundImage = `url(${avatarImg})`;
-            for (let i = 1; i <= 3; i++) { const widgetImg = await getImageFromDB(`other_img_widget-img-${i}`); if (widgetImg) document.getElementById(`widget-img-${i}`).style.backgroundImage = `url(${widgetImg})`; }
-            const xyAvatarImg = await getImageFromDB('xunyan_avatar'); if (xyAvatarImg) document.getElementById('xy-avatar').style.backgroundImage = `url(${xyAvatarImg})`;
-            const badgeSvg = `<svg style="width:16px;height:16px;fill:#007aff;margin-left:4px;vertical-align:middle;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`;
-            const badgeEl = document.getElementById('verify-badge'); if (badgeEl) badgeEl.innerHTML = badgeSvg;
+        const mgrWidgetImg = await getImageFromDB('manager_widget_img');
+        if (mgrWidgetImg) {
+            const el = document.getElementById('mgr-widget-img');
+            if(el) el.style.backgroundImage = `url(${mgrWidgetImg})`;
 
-            renderContactList();
-            renderXunyanMessages();
-            renderXunyanProfile();
-            renderBlogPage();
-
-            const mgrWidgetImg = await getImageFromDB('manager_widget_img');
-            if (mgrWidgetImg) {
-                const el = document.getElementById('mgr-widget-img');
-                if(el) el.style.backgroundImage = `url(${mgrWidgetImg})`;
-
-                let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
-                if (!appleIcon) {
-                    appleIcon = document.createElement('link');
-                    appleIcon.rel = 'apple-touch-icon';
-                    document.head.appendChild(appleIcon);
-                }
-                appleIcon.href = mgrWidgetImg;
-
-                let favicon = document.querySelector('link[rel="shortcut icon"]');
-                if (!favicon) {
-                    favicon = document.createElement('link');
-                    favicon.rel = 'shortcut icon';
-                    document.head.appendChild(favicon);
-                }
-                favicon.href = mgrWidgetImg;
+            let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+            if (!appleIcon) {
+                appleIcon = document.createElement('link');
+                appleIcon.rel = 'apple-touch-icon';
+                document.head.appendChild(appleIcon);
             }
-        } catch (e) {}
+            appleIcon.href = mgrWidgetImg;
+
+            let favicon = document.querySelector('link[rel="shortcut icon"]');
+            if (!favicon) {
+                favicon = document.createElement('link');
+                favicon.rel = 'shortcut icon';
+                document.head.appendChild(favicon);
+            }
+            favicon.href = mgrWidgetImg;
+        }
     }
 
     /* ==================== 群聊模块 ==================== */
@@ -22273,113 +22265,6 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         twRenderDm();
         setTimeout(() => { const box = document.getElementById('tw-dm-messages'); if (box) box.scrollTop = box.scrollHeight; }, 20);
     }
-</script>
-<script>
-/* 去掉页面里的“豆包AI生成”角标：深度扫描 shadow DOM / iframe，只处理小尺寸浮层，不碰聊天正文 */
-(function(){
-    const BADGE_TEXT = '豆包AI生成';
-    function isBadge(el){
-        if(!el || el.nodeType !== 1 || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return false;
-        const text = (el.textContent || '').trim();
-        if(!text || text.length > 40 || !text.includes(BADGE_TEXT)) return false;
-        const cls = String(el.className || '') + ' ' + String(el.id || '') + ' ' + String(el.getAttribute('data-testid') || '') + ' ' + String(el.getAttribute('data-role') || '');
-        if(/badge|watermark|logo|brand|ai-?label|aigc|mi-?aoda/i.test(cls)) return true;
-        let p = el;
-        for(let i = 0; i < 5 && p; i++, p = p.parentElement){
-            try {
-                const cs = getComputedStyle(p);
-                const r = p.getBoundingClientRect();
-                if((cs.position === 'fixed' || cs.position === 'absolute') && r.width < 280 && r.height < 100) return true;
-            } catch(e) {}
-        }
-        // 角标本体：文本极短且带“×”关闭字符
-        if(text.replace(/[×✕✖️\s]/g, '') === BADGE_TEXT && text.length <= 20) return true;
-        return false;
-    }
-    function hide(el){
-        if(!el || el.nodeType !== 1) return;
-        const tag = el.tagName;
-        if(tag === 'HTML' || tag === 'BODY' || el.id === 'root') return;
-        // 只隐藏当前浮层元素，禁止向上隐藏 body/html 或主屏幕，避免整页白屏
-        el.style.setProperty('display', 'none', 'important');
-        el.style.setProperty('visibility', 'hidden', 'important');
-        el.style.setProperty('opacity', '0', 'important');
-        el.style.setProperty('pointer-events', 'none', 'important');
-        el.setAttribute('aria-hidden', 'true');
-    }
-    function collect(root, out, depth){
-        if(!root || depth > 6) return;
-        out.push(root);
-        let nodes;
-        try { nodes = root.querySelectorAll('*'); } catch(e) { return; }
-        nodes.forEach(el => {
-            try {
-                if(el.shadowRoot) collect(el.shadowRoot, out, depth + 1);
-                if(el.tagName === 'IFRAME' && el.contentDocument) collect(el.contentDocument, out, depth + 1);
-            } catch(e) {}
-        });
-    }
-    function sweep(){
-        try {
-            const roots = [];
-            collect(document, roots, 0);
-            // 如果页面被包在 doubao.link 的外层容器里，角标可能画在父窗口
-            try { if(window.top && window.top !== window.self) collect(window.top.document, roots, 0); } catch(e) {}
-            try { for(let i = 0; i < window.frames.length; i++){ try { collect(window.frames[i].document, roots, 0); } catch(e) {} } } catch(e) {}
-            roots.forEach(root => {
-                let nodes;
-                try { nodes = root.querySelectorAll('*'); } catch(e) { return; }
-                nodes.forEach(el => {
-                    if(isBadge(el)) hide(el);
-                    // 右下角小浮层（即使文字在跨域子层/画布里）也一并隐藏
-                    try {
-                        const cs = getComputedStyle(el);
-                        const r = el.getBoundingClientRect();
-                        if((cs.position === 'fixed' || cs.position === 'absolute') &&
-                           r.width > 20 && r.width < 340 && r.height > 10 && r.height < 160 &&
-                           (window.innerWidth - r.right) < 50 && (window.innerHeight - r.bottom) < 120 &&
-                           (el.tagName === 'IFRAME' || el.tagName === 'CANVAS' || el.tagName === 'IMG' || el.children.length <= 3)){
-                            hide(el);
-                        }
-                    } catch(e) {}
-                    // 右下角小尺寸 iframe（跨域角标容器）也藏掉
-                    try {
-                        if(el.tagName === 'IFRAME'){
-                            const cs = getComputedStyle(el);
-                            const r = el.getBoundingClientRect();
-                            if((cs.position === 'fixed' || cs.position === 'absolute') && r.width > 40 && r.width < 320 && r.height > 16 && r.height < 140 && (window.innerWidth - r.right) < 40 && (window.innerHeight - r.bottom) < 80){
-                                el.style.setProperty('display','none','important');
-                                el.style.setProperty('visibility','hidden','important');
-                            }
-                        }
-                    } catch(e) {}
-                });
-            });
-        } catch(e) {}
-    }
-    function start(){
-        sweep();
-        try {
-            new MutationObserver(sweep).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
-        } catch(e) {}
-        try {
-            const orig = Element.prototype.attachShadow;
-            if(orig && !orig.__badgePatched && !orig.__badgeOpenPatched){
-                Element.prototype.attachShadow = function(){
-                    const sr = orig.apply(this, arguments);
-                    setTimeout(sweep, 0);
-                    return sr;
-                };
-                Element.prototype.attachShadow.__badgePatched = true;
-            }
-        } catch(e) {}
-        window.addEventListener('load', sweep);
-        document.addEventListener('visibilitychange', sweep);
-        setInterval(sweep, 600);
-    }
-    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-    else start();
-})();
 </script>
 <style>
 [class*="doubao-badge"], [class*="aigc-badge"], [class*="ai-badge"], [id*="aigc-badge"], [class*="watermark"] { display: none !important; visibility: hidden !important; }
