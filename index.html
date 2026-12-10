@@ -7564,6 +7564,28 @@
             if (input && state.draft && state.charId === currentChatCharId && state.groupId === currentChatGroupId) input.value = state.draft;
         } catch (e) {}
     }
+    function showBackgroundNotification(title, body) {
+        try {
+            if (localStorage.getItem('settings_bg_keepalive') !== 'true') return;
+            if (!('Notification' in window)) return;
+            const fallback = () => {
+                try { if (navigator.vibrate) navigator.vibrate([80, 60, 80]); } catch (e) {}
+            };
+            if (Notification.permission === 'default') {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        const n = new Notification(title, { body, tag: `lzj-${title}`, renotify: true });
+                        n.onclick = () => { window.focus(); n.close(); };
+                    }
+                });
+                return;
+            }
+            if (Notification.permission !== 'granted') { fallback(); return; }
+            const n = new Notification(title, { body, tag: `lzj-${title}`, renotify: true });
+            n.onclick = () => { window.focus(); n.close(); };
+            fallback();
+        } catch (e) {}
+    }
     async function toggleBackgroundKeepAlive() {
         const el = document.getElementById('toggle-bg-keepalive');
         if (!el) return;
@@ -9776,7 +9798,8 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 
             if (document.visibilityState === 'hidden') {
                 playRingtone();
-                if (localStorage.getItem('settings_bg_keepalive') === 'true' && Notification.permission === 'granted') { new Notification(`${char.remark || char.name || '新消息'}`, { body: messagesToSend.length > 0 ? messagesToSend[0].text || messagesToSend[0] : '新消息' }); }
+                const notifyBody = messagesToSend.length > 0 ? (messagesToSend[0].text || messagesToSend[0]) : '新消息';
+                showBackgroundNotification(char.remark || char.name || '新消息', notifyBody);
             }
         } catch (err) { 
             if(container.contains(loadingRow)) container.removeChild(loadingRow); 
@@ -20039,58 +20062,64 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             navigator.storage.persist().catch(() => {});
         }
 
-        // 静音保活机制
+        // 静音保活：只在用户首次触摸/点击后再播放，避免启动阶段音频会话阻塞交互
         try {
             const silentAudio = new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA");
             silentAudio.loop = true;
             silentAudio.volume = 0;
             const playSilent = () => { silentAudio.play().catch(() => {}); };
-            playSilent();
             document.addEventListener('touchstart', playSilent, { once: true });
             document.addEventListener('click', playSilent, { once: true });
         } catch (e) {}
 
-        await renderApps(); await applyGlobalFont(); 
+        await renderApps(); await applyGlobalFont();
         applyGlobalChatCSS(); // 初始化全局 CSS
-        
-        const wallpaperImg = await getImageFromDB('app_wallpaper');
-        if (wallpaperImg) { document.body.style.backgroundImage = `url(${wallpaperImg})`; const preview = document.getElementById('wallpaper-preview'); if(preview) preview.style.backgroundImage = `url(${wallpaperImg})`; }
-        const savedLabel = localStorage.getItem('wallpaper_custom_label');
-        if(savedLabel) { const labelEl = document.getElementById('wallpaper-label'); if(labelEl) labelEl.innerText = savedLabel; }
-        const avatarImg = await getImageFromDB('other_img_avatar-img'); if (avatarImg) document.getElementById('avatar-img').style.backgroundImage = `url(${avatarImg})`;
-        for (let i = 1; i <= 3; i++) { const widgetImg = await getImageFromDB(`other_img_widget-img-${i}`); if (widgetImg) document.getElementById(`widget-img-${i}`).style.backgroundImage = `url(${widgetImg})`; }
         await initDesktopComponents();
-        const xyAvatarImg = await getImageFromDB('xunyan_avatar'); if (xyAvatarImg) document.getElementById('xy-avatar').style.backgroundImage = `url(${xyAvatarImg})`;
-        const badgeSvg = `<svg style="width:16px;height:16px;fill:#007aff;margin-left:4px;vertical-align:middle;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`;
-        document.getElementById('verify-badge').innerHTML = badgeSvg;
-        
-        renderContactList(); 
-        renderXunyanMessages(); 
-        renderXunyanProfile(); 
-        renderBlogPage();
+        document.body.classList.add('app-ready');
 
-        const mgrWidgetImg = await getImageFromDB('manager_widget_img');
-        if (mgrWidgetImg) {
-            const el = document.getElementById('mgr-widget-img');
-            if(el) el.style.backgroundImage = `url(${mgrWidgetImg})`;
-            
-            // 初始化时同步网页的 apple-touch-icon
-            let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
-            if (!appleIcon) {
-                appleIcon = document.createElement('link');
-                appleIcon.rel = 'apple-touch-icon';
-                document.head.appendChild(appleIcon);
+        // 非首屏必需的图片和次级列表延后到首帧可交互后再加载，避免刚进入页面时整段初始化卡住点击
+        setTimeout(initSecondaryAppData, 30);
+    }
+
+    async function initSecondaryAppData() {
+        try {
+            const wallpaperImg = await getImageFromDB('app_wallpaper');
+            if (wallpaperImg) { document.body.style.backgroundImage = `url(${wallpaperImg})`; const preview = document.getElementById('wallpaper-preview'); if(preview) preview.style.backgroundImage = `url(${wallpaperImg})`; }
+            const savedLabel = localStorage.getItem('wallpaper_custom_label');
+            if(savedLabel) { const labelEl = document.getElementById('wallpaper-label'); if(labelEl) labelEl.innerText = savedLabel; }
+            const avatarImg = await getImageFromDB('other_img_avatar-img'); if (avatarImg) document.getElementById('avatar-img').style.backgroundImage = `url(${avatarImg})`;
+            for (let i = 1; i <= 3; i++) { const widgetImg = await getImageFromDB(`other_img_widget-img-${i}`); if (widgetImg) document.getElementById(`widget-img-${i}`).style.backgroundImage = `url(${widgetImg})`; }
+            const xyAvatarImg = await getImageFromDB('xunyan_avatar'); if (xyAvatarImg) document.getElementById('xy-avatar').style.backgroundImage = `url(${xyAvatarImg})`;
+            const badgeSvg = `<svg style="width:16px;height:16px;fill:#007aff;margin-left:4px;vertical-align:middle;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`;
+            const badgeEl = document.getElementById('verify-badge'); if (badgeEl) badgeEl.innerHTML = badgeSvg;
+
+            renderContactList();
+            renderXunyanMessages();
+            renderXunyanProfile();
+            renderBlogPage();
+
+            const mgrWidgetImg = await getImageFromDB('manager_widget_img');
+            if (mgrWidgetImg) {
+                const el = document.getElementById('mgr-widget-img');
+                if(el) el.style.backgroundImage = `url(${mgrWidgetImg})`;
+
+                let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+                if (!appleIcon) {
+                    appleIcon = document.createElement('link');
+                    appleIcon.rel = 'apple-touch-icon';
+                    document.head.appendChild(appleIcon);
+                }
+                appleIcon.href = mgrWidgetImg;
+
+                let favicon = document.querySelector('link[rel="shortcut icon"]');
+                if (!favicon) {
+                    favicon = document.createElement('link');
+                    favicon.rel = 'shortcut icon';
+                    document.head.appendChild(favicon);
+                }
+                favicon.href = mgrWidgetImg;
             }
-            appleIcon.href = mgrWidgetImg;
-            
-            let favicon = document.querySelector('link[rel="shortcut icon"]');
-            if (!favicon) {
-                favicon = document.createElement('link');
-                favicon.rel = 'shortcut icon';
-                document.head.appendChild(favicon);
-            }
-            favicon.href = mgrWidgetImg;
-        }
+        } catch (e) {}
     }
 
     /* ==================== 群聊模块 ==================== */
@@ -20370,10 +20399,13 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             let content = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
             let parts = content.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 3);
             parts = parts.map(s => s.replace(/^\[char的消息[:：]\s*/,'').replace(/^\[\S+\]\s*/,'').replace(/\]$/,'').replace(new RegExp('^' + charName.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '[:：]'), '').trim()).filter(Boolean);
+            const shouldNotify = document.visibilityState === 'hidden';
+            if (shouldNotify) playRingtone();
             for (const part of parts) {
                 await new Promise(r => setTimeout(r, 380));
                 if (currentChatGroupId !== gid) return;
                 await appendGroupMessage(gid, { id: Date.now().toString() + Math.random().toString(36).slice(2, 4), senderId: responder.id, text: part, time: Date.now() });
+                if (shouldNotify) showBackgroundNotification(`${g.name || '群聊'} · ${charName}`, part);
             }
             renderXunyanMessages();
         } catch (e) { console.warn('群聊回复失败', e); }
