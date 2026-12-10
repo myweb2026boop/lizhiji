@@ -23,22 +23,38 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="梨汁机">
+<meta name="apple-touch-fullscreen" content="yes">
 <meta name="theme-color" content="#f5f5f7">
-<link rel="manifest" href='data:application/manifest+json;charset=utf-8,{"name":"梨汁机","short_name":"梨汁机","description":"手机端角色扮演聊天应用","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#f5f5f7","theme_color":"#f5f5f7"}'>
 <title>梨汁机</title>
 <script>
 (function(){
-    try {
-        var mq = window.matchMedia ? window.matchMedia('(display-mode: standalone)') : null;
-        var sync = function() {
-            var isStandalone = navigator.standalone === true || (mq && mq.matches);
-            document.documentElement.classList.toggle('app-standalone', !!isStandalone);
+    try{
+        var manifest = {
+            name: '梨汁机',
+            short_name: '梨汁机',
+            start_url: '.',
+            scope: '.',
+            display: 'fullscreen',
+            orientation: 'portrait',
+            background_color: '#f5f5f7',
+            theme_color: '#f5f5f7'
         };
-        sync();
-        if (mq && mq.addEventListener) mq.addEventListener('change', sync);
-        else if (mq && mq.addListener) mq.addListener(sync);
-    } catch (e) {}
+        var blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        var manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(blob);
+        document.head.appendChild(manifestLink);
+    }catch(e){}
+})();
+</script>
+<script>
+(function(){
+    try{
+        var standalone = (window.navigator.standalone === true)
+            || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+            || (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches);
+        if(standalone) document.documentElement.classList.add('app-standalone');
+    }catch(e){}
 })();
 </script>
 <style>
@@ -68,42 +84,43 @@
     /* 彻底禁止外层滑动，使用 dvh 适配移动端地址栏动态高度 */
     html {
         margin: 0; padding: 0;
-        position: fixed; inset: 0;
-        width: 100%; height: auto; min-height: 100%; min-height: 100dvh;
-        overflow: hidden;
-        overscroll-behavior: none;
-        background-color: var(--bg-color);
+        width: 100%; height: 100%; height: 100dvh;
+        overflow: hidden; 
+        overscroll-behavior: none; 
+        background-color: var(--bg-color); 
         font-family: var(--global-font);
-        color: var(--text-main);
+        color: var(--text-main); 
     }
-
+    
     html:fullscreen, html:-webkit-full-screen { background: var(--bg-color); }
     body {
         margin: 0; padding: 0;
-        position: fixed; inset: 0;
-        width: 100%; height: auto; min-height: 100%; min-height: 100dvh;
-        overflow: hidden;
+        width: 100%; height: 100%; height: 100dvh;
+        overflow: hidden; 
         overscroll-behavior: none;
-        background-color: var(--bg-color);
-        background-image: none;
-        background-size: cover;
-        background-position: center;
+        background-color: transparent; 
+        background-image: none; 
+        background-size: cover; 
+        background-position: center; 
         background-repeat: no-repeat;
         transition: background-image 0.3s ease;
+        /* 开启硬件加速防止渲染丢失 */
+        transform: translateZ(0); 
+        -webkit-transform: translateZ(0);
     }
 
     /* --- 基础桌面样式 --- */
-    .app-container {
+    .app-container { 
         width: 100%; max-width: 400px; height: 100%; margin: 0 auto;
-        display: flex; flex-direction: column; padding: calc(36px + env(safe-area-inset-top, 0px)) 12px calc(20px + env(safe-area-inset-bottom, 0px));
-        overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
+        display: flex; flex-direction: column; padding: 20px 12px calc(20px + env(safe-area-inset-bottom, 0px)); 
+        overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; 
     }
 
     /* 桌面分页 */
     .home-pager { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     .home-pager .editable[contenteditable="true"], .home-pager input, .home-pager textarea { -webkit-user-select: text; user-select: text; }
-    .home-pager { position: fixed; inset: 0; width: 200vw; height: auto; min-height: 100vh; min-height: 100dvh; display: flex; z-index: 0; transition: transform 0.32s cubic-bezier(.22,.61,.36,1); will-change: transform; }
-    .home-page { width: 100vw; height: auto; min-height: 100vh; min-height: 100dvh; flex: 0 0 100vw; position: relative; overflow: hidden; display: flex; }
+    .home-pager { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 200vw; display: flex; z-index: 0; transition: transform 0.32s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+    .home-page { width: 100vw; height: 100%; flex: 0 0 100vw; position: relative; overflow: hidden; display: flex; }
     .page2-empty { text-align: center; color: #b0b0b8; font-size: 13px; line-height: 1.9; padding: 60px 0 20px; }
     .dragging { will-change: left, top; }
 
@@ -176,20 +193,20 @@
     .search-bar { background-color: #e5e5ea; color: #8e8e93; border-radius: 20px; padding: 6px 16px; font-size: 14px; display: inline-flex; align-items: center; gap: 4px; }
     .svg-icon-search { width: 16px; height: 16px; fill: #8e8e93; }
     /* 修复 Dock 栏在 iOS 切后台时的毛玻璃变灰问题 */
-    .dock {
-        background-color: rgba(209, 209, 214, 0.85);
-        backdrop-filter: blur(10px);
+    .dock { 
+        background-color: rgba(209, 209, 214, 0.85); 
+        backdrop-filter: blur(10px); 
         -webkit-backdrop-filter: blur(10px);
-        border-radius: 32px; padding: 12px; display: flex; justify-content: center; gap: 20px; margin-bottom: 10px;
+        border-radius: 32px; padding: 12px; display: flex; justify-content: center; gap: 20px; margin-bottom: 10px; 
         transform: translateZ(0);
     }
     .dock-icon { width: 64px; height: 64px; border-radius: 16px; background-color: var(--placeholder-bg); background-size: cover; background-position: center; cursor: pointer; }
 
     /* --- 通用全屏界面样式 --- */
-    .fullscreen-screen {
-        position: fixed; inset: 0; width: 100vw; width: 100%; height: auto; min-height: 100vh; min-height: 100dvh;
-        background-color: var(--bg-color); z-index: 1000; display: none; flex-direction: column;
-        overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
+    .fullscreen-screen { 
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100vw;
+        background-color: var(--bg-color); z-index: 1000; display: none; flex-direction: column; 
+        overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; 
         transform: translateZ(0);
         box-sizing: border-box;
     }
@@ -470,7 +487,7 @@
     /* ==================================================== */
     /* --- 弹窗样式 --- */
     /* ==================================================== */
-    .modal-overlay { position: fixed; inset: 0; width: 100vw; height: auto; min-height: 100vh; min-height: 100dvh; background-color: rgba(0,0,0,0.4); z-index: 3500; display: none; justify-content: center; align-items: center; overscroll-behavior: none; transform: translateZ(0); }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background-color: rgba(0,0,0,0.4); z-index: 3500; display: none; justify-content: center; align-items: center; overscroll-behavior: none; transform: translateZ(0); }
     .modal-overlay.active { display: flex; }
     .modal-content { width: 85%; max-width: 340px; background-color: #ffffff; border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: flex; flex-direction: column; max-height: 80vh; }
     .modal-title { font-size: 18px; font-weight: 600; text-align: center; margin-bottom: 16px; }
@@ -503,14 +520,13 @@
     /* ==================================================== */
     /* 🌟 聊天界面样式 */
     /* ==================================================== */
-    #chat-screen {
-        position: fixed; inset: 0; width: 100%; height: auto; min-height: 100vh; min-height: 100dvh;
-        background-color: #ffffff; z-index: 4000; padding: 0;
-        background-size: cover; background-position: center;
+    #chat-screen { 
+        background-color: #ffffff; z-index: 4000; padding: 0; 
+        background-size: cover; background-position: center; 
         overflow: hidden; /* 禁止全屏页面外部滚动 */
         box-sizing: border-box;
     }
-    .chat-header { display: flex; align-items: center; justify-content: space-between; padding: calc(15px + env(safe-area-inset-top, 44px)) 20px; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #eaeaea; flex-shrink: 0; z-index: 10; transform: translateZ(0); }
+    .chat-header { display: flex; align-items: center; justify-content: space-between; padding: calc(15px + env(safe-area-inset-top, 0px)) 20px; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #eaeaea; flex-shrink: 0; z-index: 10; transform: translateZ(0); }
     .chat-back-btn { background: none; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; }
     .chat-back-btn svg { width: 24px; height: 24px; stroke: #333; stroke-width: 2; fill: none; }
     .chat-title { font-size: 18px; font-weight: 600; color: #333; display: flex; align-items: center; gap: 4px; }
@@ -625,7 +641,7 @@
 
     /* 🌟 底栏变回图二样式 (加入 iOS 安全区适配) */
     .chat-input-bar {
-        flex-shrink: 0; background-color: #ffffff; padding: 10px 15px calc(15px + env(safe-area-inset-bottom, 20px)); 
+        flex-shrink: 0; background-color: #ffffff; padding: 10px 15px calc(15px + env(safe-area-inset-bottom)); 
         display: flex; align-items: center; gap: 8px; 
         z-index: 4005; position: relative; transform: translateZ(0);
     }
@@ -855,7 +871,7 @@
 
     /* ===== 设置页 · 排版版 ===== */
     #settings-screen { background: #fbfaf8; padding: 0 0 40px; }
-    .st-head { display: flex; align-items: flex-end; gap: 14px; padding: 12px 22px 4px; flex-shrink: 0; }
+    .st-head { display: flex; align-items: flex-end; gap: 14px; padding: 22px 22px 4px; flex-shrink: 0; }
     .st-back { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 1px solid #eae3dd; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; margin-bottom: 4px; }
     .st-back svg { width: 17px; height: 17px; stroke: #6f6259; stroke-width: 2; fill: none; }
     .st-headtext { display: flex; flex-direction: column; }
@@ -1100,7 +1116,7 @@
 
     .group-chat-screen { background: #ededed !important; }
     .group-chat-screen .chat-container { gap: 0; padding: 8px 14px 20px; }
-    .group-chat-screen .chat-header { position: relative; background: #ffffff; border-bottom: 1px solid #e4e4e4; box-shadow: none; padding: calc(15px + env(safe-area-inset-top, 44px)) 18px; }
+    .group-chat-screen .chat-header { position: relative; background: #ffffff; border-bottom: 1px solid #e4e4e4; box-shadow: none; padding: 15px 18px; }
     .group-chat-screen .chat-back-btn svg { stroke: #111; fill: none; }
     .group-chat-screen .chat-more-btn svg { fill: none; stroke: #111; }
     .group-chat-screen .chat-title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64%; font-size: 17px; font-weight: 600; color: #111; display: block; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1732,7 +1748,7 @@
     /* 🌟 通话相关界面样式 */
     /* ==================================================== */
     /* 图2：来电弹窗 (参考图1样式) */
-    .incoming-call-overlay { position: fixed; inset: 0; width: 100vw; height: auto; min-height: 100vh; min-height: 100dvh; background-color: rgba(0,0,0,0.4); z-index: 7000; display: none; justify-content: center; align-items: center; overscroll-behavior: none; transform: translateZ(0); }
+    .incoming-call-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background-color: rgba(0,0,0,0.4); z-index: 7000; display: none; justify-content: center; align-items: center; overscroll-behavior: none; transform: translateZ(0); }
     .incoming-call-overlay.active { display: flex; }
     .incoming-call-card { background: #ffffff; border-radius: 24px; padding: 30px 20px 20px; width: 85%; max-width: 320px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; }
     .incoming-call-header { display: flex; align-items: center; justify-content: flex-start; gap: 16px; margin-bottom: 30px; padding: 0 10px; }
@@ -3508,10 +3524,10 @@
 
     /* ===== 添加到桌面后：微信主题顶栏适配 ===== */
     html.app-standalone #chat-screen.theme-wechat:not(.group-chat-screen) #chat-room-header-default{
-        height: calc(56px + env(safe-area-inset-top, 44px)) !important;
-        min-height: calc(56px + env(safe-area-inset-top, 44px)) !important;
-        max-height: calc(56px + env(safe-area-inset-top, 44px)) !important;
-        padding: env(safe-area-inset-top, 44px) 14px 0 !important;
+        height: 56px !important;
+        min-height: 56px !important;
+        max-height: 56px !important;
+        padding: 0 14px !important;
         top: 0 !important;
         left: 0 !important;
         right: 0 !important;
@@ -3522,7 +3538,7 @@
         align-items: center !important;
     }
     html.app-standalone #chat-screen.theme-wechat:not(.group-chat-screen) #chat-container{
-        padding-top: calc(56px + env(safe-area-inset-top, 44px)) !important;
+        padding-top: 56px !important;
     }
     html.app-standalone #chat-screen.theme-wechat:not(.group-chat-screen) #chat-room-header-default .back-btn{
         top: 50% !important;
@@ -3549,10 +3565,9 @@
 
     /* ===== 添加到桌面后：頁ノート主题顶栏适配 ===== */
     html.app-standalone #chat-screen.theme-uwu:not(.group-chat-screen) #chat-room-header-default{
-        height: calc(130px + env(safe-area-inset-top, 44px)) !important;
-        min-height: calc(130px + env(safe-area-inset-top, 44px)) !important;
-        max-height: calc(130px + env(safe-area-inset-top, 44px)) !important;
-        padding-top: env(safe-area-inset-top, 44px) !important;
+        height: 130px !important;
+        min-height: 130px !important;
+        max-height: 130px !important;
         width: 100% !important;
         max-width: 100vw !important;
         --hdr-top: 12px !important;
@@ -3822,10 +3837,10 @@
 
     <div class="st-label" data-inspector-id="html:3b8ecc51:233"><span data-inspector-id="html:3b8ecc51:234">通用</span><em data-inspector-id="html:3b8ecc51:235">GENERAL</em></div>
     <div class="st-list" data-inspector-id="html:3b8ecc51:236">
-        <div class="st-row" onclick="toggleBackgroundKeepAlive()" data-inspector-id="html:3b8ecc51:237">
-            <div class="st-ico" data-inspector-id="html:3b8ecc51:238"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:239"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2z" data-inspector-id="html:3b8ecc51:240"></path></svg></div>
-            <div class="st-text" data-inspector-id="html:3b8ecc51:241"><div class="st-title" data-inspector-id="html:3b8ecc51:242">后台保活</div><div class="st-desc" data-inspector-id="html:3b8ecc51:243">切后台时保留草稿、通知和屏幕唤醒状态</div></div>
-            <div class="settings-switch" id="toggle-bg-keepalive" data-inspector-id="html:3b8ecc51:244"></div>
+        <div class="st-row" onclick="toggleFullscreenMode()" data-inspector-id="html:3b8ecc51:237">
+            <div class="st-ico" data-inspector-id="html:3b8ecc51:238"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:239"><path d="M8 4H5a1 1 0 0 0-1 1v3M16 4h3a1 1 0 0 1 1 1v3M8 20H5a1 1 0 0 1-1-1v-3M16 20h3a1 1 0 0 0 1-1v-3" data-inspector-id="html:3b8ecc51:240"></path></svg></div>
+            <div class="st-text" data-inspector-id="html:3b8ecc51:241"><div class="st-title" data-inspector-id="html:3b8ecc51:242">全屏模式</div><div class="st-desc" data-inspector-id="html:3b8ecc51:243">隐藏浏览器栏，更像一个真正的 App</div></div>
+            <div class="settings-switch" id="toggle-fullscreen" data-inspector-id="html:3b8ecc51:244"></div>
         </div>
     </div>
 
@@ -3926,8 +3941,9 @@
                 <button class="api-preset-btn" onclick="openPresetManageModal()" data-inspector-id="html:3b8ecc51:330">管理预设</button>
             </div>
 
-            <!-- 操作按钮行 -->
+            <!-- 操作按钮行 (保存 & 测试) -->
             <div class="api-action-btns" data-inspector-id="html:3b8ecc51:331">
+                <button class="api-submit-btn outline" onclick="testApiConnection(this)" data-inspector-id="html:3b8ecc51:332">测试连接</button>
                 <button class="api-submit-btn" onclick="saveApiConfig()" data-inspector-id="html:3b8ecc51:333">保存配置</button>
             </div>
         </div>
@@ -7237,6 +7253,8 @@
     // ==========================================
     async function openSettingsApp() {
         openScreen('settings-screen');
+        const fsState = localStorage.getItem('settings_fullscreen') !== 'false';
+        document.getElementById('toggle-fullscreen').classList.toggle('on', fsState);
         const bgState = localStorage.getItem('settings_bg_keepalive') === 'true';
         document.getElementById('toggle-bg-keepalive')?.classList.toggle('on', bgState);
         const apiConf = safeParseJSON(localStorage.getItem('settings_api_config'), null);
@@ -7533,81 +7551,16 @@
         }
     }
 
-    let bgWakeLock = null;
-    async function acquireBgWakeLock() {
-        try {
-            if ('wakeLock' in navigator) {
-                bgWakeLock = await navigator.wakeLock.request('screen');
-                if (bgWakeLock && bgWakeLock.addEventListener) bgWakeLock.addEventListener('release', () => { bgWakeLock = null; });
-            }
-        } catch (e) {}
-    }
-    function releaseBgWakeLock() {
-        try { if (bgWakeLock && bgWakeLock.release) bgWakeLock.release(); } catch (e) {}
-        bgWakeLock = null;
-    }
-    function saveBackgroundDraft() {
-        try {
-            const input = document.getElementById('chat-input-field');
-            const draft = input ? input.value : '';
-            const state = { charId: currentChatCharId, groupId: currentChatGroupId, draft, ts: Date.now() };
-            localStorage.setItem('background_chat_draft', JSON.stringify(state));
-        } catch (e) {}
-    }
-    function restoreBackgroundDraft() {
-        try {
-            const raw = localStorage.getItem('background_chat_draft');
-            if (!raw) return;
-            const state = JSON.parse(raw);
-            const input = document.getElementById('chat-input-field');
-            if (input && state.draft && state.charId === currentChatCharId && state.groupId === currentChatGroupId) input.value = state.draft;
-        } catch (e) {}
-    }
-    function showBackgroundNotification(title, body) {
-        try {
-            if (localStorage.getItem('settings_bg_keepalive') !== 'true') return;
-            if (!('Notification' in window)) return;
-            const fallback = () => {
-                try { if (navigator.vibrate) navigator.vibrate([80, 60, 80]); } catch (e) {}
-            };
-            if (Notification.permission === 'default') {
-                Notification.requestPermission().then(permission => {
-                    if (permission === 'granted') {
-                        const n = new Notification(title, { body, tag: `lzj-${title}`, renotify: true });
-                        n.onclick = () => { window.focus(); n.close(); };
-                    }
-                });
-                return;
-            }
-            if (Notification.permission !== 'granted') { fallback(); return; }
-            const n = new Notification(title, { body, tag: `lzj-${title}`, renotify: true });
-            n.onclick = () => { window.focus(); n.close(); };
-            fallback();
-        } catch (e) {}
-    }
-    async function toggleBackgroundKeepAlive() {
+    function toggleBackgroundKeepAlive() {
         const el = document.getElementById('toggle-bg-keepalive');
-        if (!el) return;
-        const turnOn = !el.classList.contains('on');
-        if (turnOn) {
-            let permission = 'granted';
-            if ('Notification' in window) permission = await Notification.requestPermission();
-            el.classList.add('on');
-            localStorage.setItem('settings_bg_keepalive', 'true');
-            await acquireBgWakeLock();
-            saveBackgroundDraft();
-            if (permission !== 'granted') alert('通知权限未开启：后台消息提醒可能不可用，但草稿和屏幕唤醒状态仍会保留。');
-        } else {
-            el.classList.remove('on');
-            localStorage.setItem('settings_bg_keepalive', 'false');
-            releaseBgWakeLock();
-        }
+        if (!el.classList.contains('on')) {
+            if (!("Notification" in window)) { alert("当前浏览器不支持桌面通知！"); return; }
+            Notification.requestPermission().then(permission => {
+                if (permission === "granted") { el.classList.add('on'); localStorage.setItem('settings_bg_keepalive', 'true'); } 
+                else { alert("你拒绝了通知权限！"); }
+            });
+        } else { el.classList.remove('on'); localStorage.setItem('settings_bg_keepalive', 'false'); }
     }
-    document.addEventListener('visibilitychange', () => {
-        if (localStorage.getItem('settings_bg_keepalive') !== 'true') return;
-        if (document.hidden) saveBackgroundDraft();
-        else { acquireBgWakeLock(); restoreBackgroundDraft(); }
-    });
     document.getElementById('ringtone-upload').addEventListener('change', async function(e) {
         const file = e.target.files[0]; if (!file) return;
         if (!file.type.includes('audio')) { alert("请上传 MP3 音频文件！"); return; }
@@ -9797,8 +9750,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 
             if (document.visibilityState === 'hidden') {
                 playRingtone();
-                const notifyBody = messagesToSend.length > 0 ? (messagesToSend[0].text || messagesToSend[0]) : '新消息';
-                showBackgroundNotification(char.remark || char.name || '新消息', notifyBody);
+                if (localStorage.getItem('settings_bg_keepalive') === 'true' && Notification.permission === 'granted') { new Notification(`${char.remark || char.name || '新消息'}`, { body: messagesToSend.length > 0 ? messagesToSend[0].text || messagesToSend[0] : '新消息' }); }
             }
         } catch (err) { 
             if(container.contains(loadingRow)) container.removeChild(loadingRow); 
@@ -10855,7 +10807,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 .quote-block { background-color: rgba(0,0,0,0.04); color: #888; border-left: 3px solid #ccc; }
 
 /* 底栏 */
-.chat-input-bar { background-color: #ffffff; padding: 10px 15px calc(25px + env(safe-area-inset-bottom, 20px)); }
+.chat-input-bar { background-color: #ffffff; padding: 10px 15px 25px; }
 .chat-input-wrapper { background-color: #F2F2F7; border-radius: 20px; }
 .chat-input-field { color: #333; }
 .chat-input-icon-btn svg { fill: #333; }
@@ -10966,9 +10918,8 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
     top: 0 !important;
     left: 0 !important;
     right: 0 !important;
-    height: calc(100px + env(safe-area-inset-top, 44px)) !important;
-    min-height: calc(100px + env(safe-area-inset-top, 44px)) !important;
-    padding-top: env(safe-area-inset-top, 44px) !important;
+    height: 100px !important;
+    min-height: 100px !important;
     position: fixed !important;
     z-index: 100 !important;
     background: var(--wc-bg-header) !important;
@@ -10981,7 +10932,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 }
 
 #chat-screen:not(.group-chat-screen) #chat-container{
-    padding-top: calc(100px + env(safe-area-inset-top, 44px)) !important;
+    padding-top: 100px !important;
 }
 
 #chat-screen:not(.group-chat-screen) #chat-room-header-default .back-btn{
@@ -12796,10 +12747,10 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 #chat-screen:not(.group-chat-screen)[style*="url("]:not([style*="none"])::before{
     content: "" !important;
     position: fixed !important;
-    inset: 0 !important;
+    top: 0 !important;
+    left: 0 !important;
     width: 100vw !important;
-    height: auto !important;
-    min-height: 100vh !important;
+    height: 100vh !important;
     background-color: rgba(0, 0, 0, 0.5) !important;
     pointer-events: none !important;
     z-index: 0 !important;
@@ -12814,9 +12765,8 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
     top: 0 !important;
     left: 0 !important;
     right: 0 !important;
-    height: calc(100px + env(safe-area-inset-top, 44px)) !important;
-    min-height: calc(100px + env(safe-area-inset-top, 44px)) !important;
-    padding-top: env(safe-area-inset-top, 44px) !important;
+    height: 100px !important;
+    min-height: 100px !important;
     position: fixed !important;
     z-index: 100 !important;
     background: var(--wc-bg-header) !important;
@@ -12829,7 +12779,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 }
 
 #chat-screen:not(.group-chat-screen) #chat-container{
-    padding-top: calc(100px + env(safe-area-inset-top, 44px)) !important;
+    padding-top: 100px !important;
 }
 
 #chat-screen:not(.group-chat-screen) #chat-room-header-default .back-btn{
@@ -16516,7 +16466,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 #chat-screen:not(.group-chat-screen) .chat-msg-content img.sticker-img{ width:120px !important; height:120px !important; border-radius:12px !important; }
 
 /* 底栏 */
-#chat-screen:not(.group-chat-screen) .chat-input-bar{ height:calc(80px + env(safe-area-inset-bottom, 20px)) !important; min-height:calc(80px + env(safe-area-inset-bottom, 20px)) !important; padding:0 15px env(safe-area-inset-bottom, 20px) !important; background:#ffffff !important; align-items:center !important; }
+#chat-screen:not(.group-chat-screen) .chat-input-bar{ height:80px !important; min-height:80px !important; padding:0 15px !important; background:#ffffff !important; align-items:center !important; }
 #chat-screen:not(.group-chat-screen) .chat-input-wrapper{ margin-bottom:27px !important; }
 #chat-screen:not(.group-chat-screen) .chat-input-wrapper:focus-within::before,
 #chat-screen:not(.group-chat-screen) .chat-input-wrapper:has(.chat-input-field:not(:placeholder-shown))::before{
@@ -20060,6 +20010,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         if (navigator.storage && navigator.storage.persist) {
             navigator.storage.persist().catch(() => {});
         }
+        bootstrapFullscreenOnGesture();
 
         // 静音保活机制
         try {
@@ -20072,9 +20023,9 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             document.addEventListener('click', playSilent, { once: true });
         } catch (e) {}
 
-        await renderApps(); await applyGlobalFont();
+        await renderApps(); await applyGlobalFont(); 
         applyGlobalChatCSS(); // 初始化全局 CSS
-
+        
         const wallpaperImg = await getImageFromDB('app_wallpaper');
         if (wallpaperImg) { document.body.style.backgroundImage = `url(${wallpaperImg})`; const preview = document.getElementById('wallpaper-preview'); if(preview) preview.style.backgroundImage = `url(${wallpaperImg})`; }
         const savedLabel = localStorage.getItem('wallpaper_custom_label');
@@ -20085,17 +20036,18 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         const xyAvatarImg = await getImageFromDB('xunyan_avatar'); if (xyAvatarImg) document.getElementById('xy-avatar').style.backgroundImage = `url(${xyAvatarImg})`;
         const badgeSvg = `<svg style="width:16px;height:16px;fill:#007aff;margin-left:4px;vertical-align:middle;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`;
         document.getElementById('verify-badge').innerHTML = badgeSvg;
-
-        renderContactList();
-        renderXunyanMessages();
-        renderXunyanProfile();
+        
+        renderContactList(); 
+        renderXunyanMessages(); 
+        renderXunyanProfile(); 
         renderBlogPage();
 
         const mgrWidgetImg = await getImageFromDB('manager_widget_img');
         if (mgrWidgetImg) {
             const el = document.getElementById('mgr-widget-img');
             if(el) el.style.backgroundImage = `url(${mgrWidgetImg})`;
-
+            
+            // 初始化时同步网页的 apple-touch-icon
             let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
             if (!appleIcon) {
                 appleIcon = document.createElement('link');
@@ -20103,7 +20055,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
                 document.head.appendChild(appleIcon);
             }
             appleIcon.href = mgrWidgetImg;
-
+            
             let favicon = document.querySelector('link[rel="shortcut icon"]');
             if (!favicon) {
                 favicon = document.createElement('link');
@@ -20391,13 +20343,10 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             let content = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
             let parts = content.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 3);
             parts = parts.map(s => s.replace(/^\[char的消息[:：]\s*/,'').replace(/^\[\S+\]\s*/,'').replace(/\]$/,'').replace(new RegExp('^' + charName.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '[:：]'), '').trim()).filter(Boolean);
-            const shouldNotify = document.visibilityState === 'hidden';
-            if (shouldNotify) playRingtone();
             for (const part of parts) {
                 await new Promise(r => setTimeout(r, 380));
                 if (currentChatGroupId !== gid) return;
                 await appendGroupMessage(gid, { id: Date.now().toString() + Math.random().toString(36).slice(2, 4), senderId: responder.id, text: part, time: Date.now() });
-                if (shouldNotify) showBackgroundNotification(`${g.name || '群聊'} · ${charName}`, part);
             }
             renderXunyanMessages();
         } catch (e) { console.warn('群聊回复失败', e); }
@@ -22265,6 +22214,113 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         twRenderDm();
         setTimeout(() => { const box = document.getElementById('tw-dm-messages'); if (box) box.scrollTop = box.scrollHeight; }, 20);
     }
+</script>
+<script>
+/* 去掉页面里的“豆包AI生成”角标：深度扫描 shadow DOM / iframe，只处理小尺寸浮层，不碰聊天正文 */
+(function(){
+    const BADGE_TEXT = '豆包AI生成';
+    function isBadge(el){
+        if(!el || el.nodeType !== 1 || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return false;
+        const text = (el.textContent || '').trim();
+        if(!text || text.length > 40 || !text.includes(BADGE_TEXT)) return false;
+        const cls = String(el.className || '') + ' ' + String(el.id || '') + ' ' + String(el.getAttribute('data-testid') || '') + ' ' + String(el.getAttribute('data-role') || '');
+        if(/badge|watermark|logo|brand|ai-?label|aigc|mi-?aoda/i.test(cls)) return true;
+        let p = el;
+        for(let i = 0; i < 5 && p; i++, p = p.parentElement){
+            try {
+                const cs = getComputedStyle(p);
+                const r = p.getBoundingClientRect();
+                if((cs.position === 'fixed' || cs.position === 'absolute') && r.width < 280 && r.height < 100) return true;
+            } catch(e) {}
+        }
+        // 角标本体：文本极短且带“×”关闭字符
+        if(text.replace(/[×✕✖️\s]/g, '') === BADGE_TEXT && text.length <= 20) return true;
+        return false;
+    }
+    function hide(el){
+        if(!el || el.nodeType !== 1) return;
+        const tag = el.tagName;
+        if(tag === 'HTML' || tag === 'BODY' || el.id === 'root') return;
+        // 只隐藏当前浮层元素，禁止向上隐藏 body/html 或主屏幕，避免整页白屏
+        el.style.setProperty('display', 'none', 'important');
+        el.style.setProperty('visibility', 'hidden', 'important');
+        el.style.setProperty('opacity', '0', 'important');
+        el.style.setProperty('pointer-events', 'none', 'important');
+        el.setAttribute('aria-hidden', 'true');
+    }
+    function collect(root, out, depth){
+        if(!root || depth > 6) return;
+        out.push(root);
+        let nodes;
+        try { nodes = root.querySelectorAll('*'); } catch(e) { return; }
+        nodes.forEach(el => {
+            try {
+                if(el.shadowRoot) collect(el.shadowRoot, out, depth + 1);
+                if(el.tagName === 'IFRAME' && el.contentDocument) collect(el.contentDocument, out, depth + 1);
+            } catch(e) {}
+        });
+    }
+    function sweep(){
+        try {
+            const roots = [];
+            collect(document, roots, 0);
+            // 如果页面被包在 doubao.link 的外层容器里，角标可能画在父窗口
+            try { if(window.top && window.top !== window.self) collect(window.top.document, roots, 0); } catch(e) {}
+            try { for(let i = 0; i < window.frames.length; i++){ try { collect(window.frames[i].document, roots, 0); } catch(e) {} } } catch(e) {}
+            roots.forEach(root => {
+                let nodes;
+                try { nodes = root.querySelectorAll('*'); } catch(e) { return; }
+                nodes.forEach(el => {
+                    if(isBadge(el)) hide(el);
+                    // 右下角小浮层（即使文字在跨域子层/画布里）也一并隐藏
+                    try {
+                        const cs = getComputedStyle(el);
+                        const r = el.getBoundingClientRect();
+                        if((cs.position === 'fixed' || cs.position === 'absolute') &&
+                           r.width > 20 && r.width < 340 && r.height > 10 && r.height < 160 &&
+                           (window.innerWidth - r.right) < 50 && (window.innerHeight - r.bottom) < 120 &&
+                           (el.tagName === 'IFRAME' || el.tagName === 'CANVAS' || el.tagName === 'IMG' || el.children.length <= 3)){
+                            hide(el);
+                        }
+                    } catch(e) {}
+                    // 右下角小尺寸 iframe（跨域角标容器）也藏掉
+                    try {
+                        if(el.tagName === 'IFRAME'){
+                            const cs = getComputedStyle(el);
+                            const r = el.getBoundingClientRect();
+                            if((cs.position === 'fixed' || cs.position === 'absolute') && r.width > 40 && r.width < 320 && r.height > 16 && r.height < 140 && (window.innerWidth - r.right) < 40 && (window.innerHeight - r.bottom) < 80){
+                                el.style.setProperty('display','none','important');
+                                el.style.setProperty('visibility','hidden','important');
+                            }
+                        }
+                    } catch(e) {}
+                });
+            });
+        } catch(e) {}
+    }
+    function start(){
+        sweep();
+        try {
+            new MutationObserver(sweep).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+        } catch(e) {}
+        try {
+            const orig = Element.prototype.attachShadow;
+            if(orig && !orig.__badgePatched && !orig.__badgeOpenPatched){
+                Element.prototype.attachShadow = function(){
+                    const sr = orig.apply(this, arguments);
+                    setTimeout(sweep, 0);
+                    return sr;
+                };
+                Element.prototype.attachShadow.__badgePatched = true;
+            }
+        } catch(e) {}
+        window.addEventListener('load', sweep);
+        document.addEventListener('visibilitychange', sweep);
+        setInterval(sweep, 600);
+    }
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+})();
 </script>
 <style>
 [class*="doubao-badge"], [class*="aigc-badge"], [class*="ai-badge"], [id*="aigc-badge"], [class*="watermark"] { display: none !important; visibility: hidden !important; }
