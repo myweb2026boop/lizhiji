@@ -3822,10 +3822,10 @@
 
     <div class="st-label" data-inspector-id="html:3b8ecc51:233"><span data-inspector-id="html:3b8ecc51:234">通用</span><em data-inspector-id="html:3b8ecc51:235">GENERAL</em></div>
     <div class="st-list" data-inspector-id="html:3b8ecc51:236">
-        <div class="st-row" onclick="toggleFullscreenMode()" data-inspector-id="html:3b8ecc51:237">
-            <div class="st-ico" data-inspector-id="html:3b8ecc51:238"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:239"><path d="M8 4H5a1 1 0 0 0-1 1v3M16 4h3a1 1 0 0 1 1 1v3M8 20H5a1 1 0 0 1-1-1v-3M16 20h3a1 1 0 0 0 1-1v-3" data-inspector-id="html:3b8ecc51:240"></path></svg></div>
-            <div class="st-text" data-inspector-id="html:3b8ecc51:241"><div class="st-title" data-inspector-id="html:3b8ecc51:242">全屏模式</div><div class="st-desc" data-inspector-id="html:3b8ecc51:243">隐藏浏览器栏，更像一个真正的 App</div></div>
-            <div class="settings-switch" id="toggle-fullscreen" data-inspector-id="html:3b8ecc51:244"></div>
+        <div class="st-row" onclick="toggleBackgroundKeepAlive()" data-inspector-id="html:3b8ecc51:237">
+            <div class="st-ico" data-inspector-id="html:3b8ecc51:238"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:239"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2z" data-inspector-id="html:3b8ecc51:240"></path></svg></div>
+            <div class="st-text" data-inspector-id="html:3b8ecc51:241"><div class="st-title" data-inspector-id="html:3b8ecc51:242">后台保活</div><div class="st-desc" data-inspector-id="html:3b8ecc51:243">切后台时保留草稿、通知和屏幕唤醒状态</div></div>
+            <div class="settings-switch" id="toggle-bg-keepalive" data-inspector-id="html:3b8ecc51:244"></div>
         </div>
     </div>
 
@@ -7238,8 +7238,6 @@
     // ==========================================
     async function openSettingsApp() {
         openScreen('settings-screen');
-        const fsState = localStorage.getItem('settings_fullscreen') === 'true';
-        document.getElementById('toggle-fullscreen').classList.toggle('on', fsState);
         const bgState = localStorage.getItem('settings_bg_keepalive') === 'true';
         document.getElementById('toggle-bg-keepalive')?.classList.toggle('on', bgState);
         const apiConf = safeParseJSON(localStorage.getItem('settings_api_config'), null);
@@ -7536,16 +7534,59 @@
         }
     }
 
-    function toggleBackgroundKeepAlive() {
-        const el = document.getElementById('toggle-bg-keepalive');
-        if (!el.classList.contains('on')) {
-            if (!("Notification" in window)) { alert("当前浏览器不支持桌面通知！"); return; }
-            Notification.requestPermission().then(permission => {
-                if (permission === "granted") { el.classList.add('on'); localStorage.setItem('settings_bg_keepalive', 'true'); } 
-                else { alert("你拒绝了通知权限！"); }
-            });
-        } else { el.classList.remove('on'); localStorage.setItem('settings_bg_keepalive', 'false'); }
+    let bgWakeLock = null;
+    async function acquireBgWakeLock() {
+        try {
+            if ('wakeLock' in navigator) {
+                bgWakeLock = await navigator.wakeLock.request('screen');
+                if (bgWakeLock && bgWakeLock.addEventListener) bgWakeLock.addEventListener('release', () => { bgWakeLock = null; });
+            }
+        } catch (e) {}
     }
+    function releaseBgWakeLock() {
+        try { if (bgWakeLock && bgWakeLock.release) bgWakeLock.release(); } catch (e) {}
+        bgWakeLock = null;
+    }
+    function saveBackgroundDraft() {
+        try {
+            const input = document.getElementById('chat-input-field');
+            const draft = input ? input.value : '';
+            const state = { charId: currentChatCharId, groupId: currentChatGroupId, draft, ts: Date.now() };
+            localStorage.setItem('background_chat_draft', JSON.stringify(state));
+        } catch (e) {}
+    }
+    function restoreBackgroundDraft() {
+        try {
+            const raw = localStorage.getItem('background_chat_draft');
+            if (!raw) return;
+            const state = JSON.parse(raw);
+            const input = document.getElementById('chat-input-field');
+            if (input && state.draft && state.charId === currentChatCharId && state.groupId === currentChatGroupId) input.value = state.draft;
+        } catch (e) {}
+    }
+    async function toggleBackgroundKeepAlive() {
+        const el = document.getElementById('toggle-bg-keepalive');
+        if (!el) return;
+        const turnOn = !el.classList.contains('on');
+        if (turnOn) {
+            let permission = 'granted';
+            if ('Notification' in window) permission = await Notification.requestPermission();
+            el.classList.add('on');
+            localStorage.setItem('settings_bg_keepalive', 'true');
+            await acquireBgWakeLock();
+            saveBackgroundDraft();
+            if (permission !== 'granted') alert('通知权限未开启：后台消息提醒可能不可用，但草稿和屏幕唤醒状态仍会保留。');
+        } else {
+            el.classList.remove('on');
+            localStorage.setItem('settings_bg_keepalive', 'false');
+            releaseBgWakeLock();
+        }
+    }
+    document.addEventListener('visibilitychange', () => {
+        if (localStorage.getItem('settings_bg_keepalive') !== 'true') return;
+        if (document.hidden) saveBackgroundDraft();
+        else { acquireBgWakeLock(); restoreBackgroundDraft(); }
+    });
     document.getElementById('ringtone-upload').addEventListener('change', async function(e) {
         const file = e.target.files[0]; if (!file) return;
         if (!file.type.includes('audio')) { alert("请上传 MP3 音频文件！"); return; }
