@@ -95,7 +95,7 @@
     /* --- 基础桌面样式 --- */
     .app-container {
         width: 100%; max-width: 400px; height: 100%; margin: 0 auto;
-        display: flex; flex-direction: column; padding: calc(56px + env(safe-area-inset-top, 44px)) 12px calc(20px + env(safe-area-inset-bottom, 20px));
+        display: flex; flex-direction: column; padding: calc(36px + env(safe-area-inset-top, 0px)) 12px calc(20px + env(safe-area-inset-bottom, 0px));
         overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
     }
 
@@ -855,7 +855,7 @@
 
     /* ===== 设置页 · 排版版 ===== */
     #settings-screen { background: #fbfaf8; padding: 0 0 40px; }
-    .st-head { display: flex; align-items: flex-end; gap: 14px; padding: 22px 22px 4px; flex-shrink: 0; }
+    .st-head { display: flex; align-items: flex-end; gap: 14px; padding: 12px 22px 4px; flex-shrink: 0; }
     .st-back { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 1px solid #eae3dd; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; margin-bottom: 4px; }
     .st-back svg { width: 17px; height: 17px; stroke: #6f6259; stroke-width: 2; fill: none; }
     .st-headtext { display: flex; flex-direction: column; }
