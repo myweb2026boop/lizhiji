@@ -19905,6 +19905,61 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         empty.style.display = page2.querySelector('[data-comp]') ? 'none' : 'block';
     }
 
+    // ===== 桌面 App 自由摆放 =====
+    const FREE_POS_KEY = 'desktop_app_pos';
+    function loadFreePos() { return safeParseJSON(localStorage.getItem(FREE_POS_KEY), {}); }
+    function saveFreePos(comp, page, x, y) {
+        const map = loadFreePos();
+        map[comp] = { page: page === 2 ? 2 : 1, x: Math.round(x), y: Math.round(y) };
+        try { localStorage.setItem(FREE_POS_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+    function gridFreeMode(grid) { return grid && grid.dataset.freeMode === '1'; }
+    // 第一次自由拖动时，把网格里所有 App 按当前实测坐标冻结成绝对定位，视觉上完全不动
+    function explodeGrid(grid, persist) {
+        if (!grid || gridFreeMode(grid)) return;
+        grid.dataset.freeMode = '1';
+        grid.style.position = 'relative';
+        const page = grid.id === 'page2-app-grid' ? 2 : 1;
+        const gr = grid.getBoundingClientRect();
+        const snapshot = Array.prototype.map.call(grid.querySelectorAll(':scope > .app-item'), function (el) {
+            return [el, el.getBoundingClientRect()];
+        });
+        let maxBottom = 0;
+        snapshot.forEach(function (pair) {   // 先全部量完再改，否则前一个脱离流会带走后面的位置
+            const el = pair[0], r = pair[1];
+            const nx = r.left - gr.left, ny = r.top - gr.top;
+            el.style.position = 'absolute';
+            el.style.left = nx + 'px';
+            el.style.top = ny + 'px';
+            el.style.width = r.width + 'px';   // 绝对定位会收缩到内容宽度，必须锁住
+            el.style.margin = '0';
+            if (persist !== false) saveFreePos(el.dataset.comp, page, nx, ny);
+            maxBottom = Math.max(maxBottom, r.bottom - gr.top);
+        });
+        grid.style.height = Math.ceil(maxBottom) + 'px';
+    }
+    function growGrid(grid, needed) {
+        if (!grid) return;
+        const cur = parseInt(grid.style.height, 10) || 0;
+        if (needed > cur) grid.style.height = Math.ceil(needed) + 'px';
+    }
+    function applyFreeAppPositions() {
+        const map = loadFreePos();
+        Object.keys(map).forEach(function (comp) {
+            const el = getDesktopCompEl(comp); if (!el) return;
+            const grid = map[comp].page === 2 ? document.getElementById('page2-app-grid') : document.getElementById('app-grid-1');
+            if (!grid) return;
+            explodeGrid(grid, false);
+            if (el.parentNode !== grid) grid.appendChild(el);
+            el.style.position = 'absolute';
+            el.style.left = Math.round(map[comp].x) + 'px';
+            el.style.top = Math.round(map[comp].y) + 'px';
+            el.style.margin = '0';
+            el.dataset.page = String(map[comp].page === 2 ? 2 : 1);
+            growGrid(grid, map[comp].y + el.offsetHeight + 16);
+        });
+    }
+
     function placeCompOnPage(el, page, x, y) {
         if (page === 1 && (el.dataset.comp === 'post-card' || el.dataset.comp === 'search-bar')) { moveCompToPage(el, 1); return; }
         const target = homePageTargetFor(el, page);
@@ -19973,13 +20028,17 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 
         const startDrag = (el) => {
             const r = el.getBoundingClientRect();
-            const ph = document.createElement('div');
-            ph.className = 'drag-placeholder';
-            ph.style.width = r.width + 'px';
-            ph.style.height = r.height + 'px';
-            if (el.parentNode) el.parentNode.insertBefore(ph, el);
+            let ph = null;
+            const srcGrid = el.parentNode;
+            if (!(el.classList.contains('app-item') && el.parentNode && el.parentNode.dataset && el.parentNode.dataset.freeMode === '1')) {
+                ph = document.createElement('div');
+                ph.className = 'drag-placeholder';
+                ph.style.width = r.width + 'px';
+                ph.style.height = r.height + 'px';
+                if (el.parentNode) el.parentNode.insertBefore(ph, el);
+            }
             document.body.appendChild(el); // 离开 .home-pager（transform 容器），否则 fixed 定位会整体偏移
-            drag = { el: el, offX: startX - r.left, offY: startY - r.top, ph: ph };
+            drag = { el: el, offX: startX - r.left, offY: startY - r.top, ph: ph, w0: r.width, h0: r.height };
             el.classList.add('dragging');
             el.style.position = 'fixed';
             el.style.left = r.left + 'px';
@@ -20043,11 +20102,36 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             Array.prototype.forEach.call(document.querySelectorAll('.home-pager [data-comp]'), function (n) {
                 if (n !== el) siblings.push([n, n.getBoundingClientRect()]);
             });
-            if (ph) ph.remove();
             clearDragStyles(el);
-            placeCompOnPage(el, page, x, y);
-            saveCompPage(el, page);
-            saveDesktopOrder();
+            if (wasApp) {
+                // App：松手就停在那，不再往格子里塞
+                const grid = page === 2 ? document.getElementById('page2-app-grid') : document.getElementById('app-grid-1');
+                if (grid) {
+                    explodeGrid(grid);   // 趁占位块还在，兄弟保持原位
+                    if (ph) ph.remove();
+                    if (el.parentNode !== grid) grid.appendChild(el);
+                    const gr = grid.getBoundingClientRect();
+                    const w = drag.w0, h = drag.h0;
+                    el.style.width = w + 'px';
+                    let nx = x - drag.offX - gr.left;
+                    let ny = y - drag.offY - gr.top;
+                    nx = Math.min(Math.max(0, nx), Math.max(0, gr.width - w));
+                    ny = Math.max(0, Math.min(ny, window.innerHeight - gr.top - h - 4));
+                    el.style.position = 'absolute';
+                    el.style.left = nx + 'px';
+                    el.style.top = ny + 'px';
+                    el.style.margin = '0';
+                    el.dataset.page = String(page);
+                    growGrid(grid, ny + h + 16);
+                    saveFreePos(el.dataset.comp, page, nx, ny);
+                    saveCompPage(el, page);
+                }
+            } else {
+                if (ph) ph.remove();
+                placeCompOnPage(el, page, x, y);
+                saveCompPage(el, page);
+                saveDesktopOrder();
+            }
             if (el.animate) {
                 const to = el.getBoundingClientRect();
                 el.animate([
@@ -20142,6 +20226,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         await renderCustomDesktopComps();
         applySavedDesktopPages();
         applyDesktopOrder();
+        applyFreeAppPositions();
         applyDesktopCompVisibility();
         renderManagerCompList();
         initDesktopComponentGestures();
