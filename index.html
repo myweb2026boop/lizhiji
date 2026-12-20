@@ -749,9 +749,10 @@
     #attachment-panel.active { display: flex; transform: translateY(0); }
     .attach-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 10px; justify-items: center; }
     .attach-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
-    .attach-icon { width: 60px; height: 60px; background: #fff; border-radius: 16px; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-    .attach-icon svg { width: 28px; height: 28px; fill: #333; stroke: #333; stroke-width: 1.5; } /* 统一改为深灰色/黑色 */
-    .attach-label { font-size: 12px; color: #666; margin-top: 8px; }
+    .attach-icon { width: 58px; height: 58px; background: #fff; border-radius: 18px; display: flex; justify-content: center; align-items: center;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.03), 0 8px 20px rgba(0,0,0,0.045); }
+    .attach-icon svg { width: 26px; height: 26px; fill: none; stroke: #9a9aa0; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+    .attach-label { font-size: 11.5px; color: #9a9aa0; letter-spacing: .2px; margin-top: 9px; font-weight: 400; }
 
     /* --- 🌟 聊天详情弹窗 --- */
     #chat-detail-modal { z-index: 5000; } 
@@ -4833,40 +4834,35 @@
 <div id="attachment-panel" data-inspector-id="html:3b8ecc51:1062">
     <div class="attach-grid" data-inspector-id="html:3b8ecc51:1063">
         <div class="attach-item" onclick="document.getElementById('chat-photo-upload').click()" data-inspector-id="html:3b8ecc51:1064">
-            <div class="attach-icon" data-inspector-id="html:3b8ecc51:1065"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:1066"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" data-inspector-id="html:3b8ecc51:1067"/></svg></div>
+            <div class="attach-icon"><svg viewBox="0 0 24 24"><path d="M4.5 7.5A2.5 2.5 0 0 1 7 5h10a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 17 19H7a2.5 2.5 0 0 1-2.5-2.5z"/><circle cx="8.8" cy="9.4" r="1.4"/><path d="M4.6 16.4l4.2-4.2 3 3 2.6-2.6 5 5"/></svg></div>
             <span class="attach-label" data-inspector-id="html:3b8ecc51:1068">照片</span>
         </div>
         <div class="attach-item" onclick="document.getElementById('chat-camera-upload').click()" data-inspector-id="html:3b8ecc51:1069">
-            <div class="attach-icon" data-inspector-id="html:3b8ecc51:1070"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:1071"><path d="M12 15.2c1.77 0 3.2-1.43 3.2-3.2s-1.43-3.2-3.2-3.2-3.2 1.43-3.2 3.2 1.43 3.2 3.2 3.2zM9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9z" data-inspector-id="html:3b8ecc51:1072"/></svg></div>
+            <div class="attach-icon"><svg viewBox="0 0 24 24"><path d="M3.5 9.2A2.7 2.7 0 0 1 6.2 6.5h2L9.4 4.6h5.2l1.2 1.9h2A2.7 2.7 0 0 1 20.5 9.2v7.3a2.7 2.7 0 0 1-2.7 2.7H6.2a2.7 2.7 0 0 1-2.7-2.7z"/><circle cx="12" cy="12.8" r="3.1"/></svg></div>
             <span class="attach-label" data-inspector-id="html:3b8ecc51:1073">拍摄</span>
         </div>
         <div class="attach-item" onclick="startOutgoingCall()" data-inspector-id="html:3b8ecc51:1074">
-            <div class="attach-icon" data-inspector-id="html:3b8ecc51:1075"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:1076"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z" data-inspector-id="html:3b8ecc51:1077"/></svg></div>
+            <div class="attach-icon"><svg viewBox="0 0 24 24"><path d="M7.6 4.2h2.6l1.5 3.4-1.9 1.3a11.4 11.4 0 0 0 4.9 4.9l1.3-1.9 3.4 1.5v2.6a2 2 0 0 1-2 2A15.4 15.4 0 0 1 5.6 6.2a2 2 0 0 1 2-2z"/></svg></div>
             <span class="attach-label" data-inspector-id="html:3b8ecc51:1078">通话</span>
         </div>
         <div class="attach-item" onclick="openLocationModal()" data-inspector-id="html:3b8ecc51:1079">
-            <div class="attach-icon" data-inspector-id="html:3b8ecc51:1080"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:1081"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" data-inspector-id="html:3b8ecc51:1082"/></svg></div>
+            <div class="attach-icon"><svg viewBox="0 0 24 24"><path d="M12 20.6s6.4-5.9 6.4-10.2A6.4 6.4 0 1 0 5.6 10.4c0 4.3 6.4 10.2 6.4 10.2z"/><circle cx="12" cy="10.2" r="2.4"/></svg></div>
             <span class="attach-label" data-inspector-id="html:3b8ecc51:1083">位置</span>
         </div>
         <div class="attach-item" onclick="openPaymentModal('redpacket')" data-inspector-id="html:3b8ecc51:1084">
-            <div class="attach-icon" data-inspector-id="html:3b8ecc51:1085"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:1086"><path d="M20 6h-2v2h2v10H4V8h2V6H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM9 4h6v2H9z" data-inspector-id="html:3b8ecc51:1087"/></svg></div>
+            <div class="attach-icon"><svg viewBox="0 0 24 24"><path d="M5.6 3.8h12.8a2 2 0 0 1 2 2v12.4a2 2 0 0 1-2 2H5.6a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2z"/><path d="M3.6 8.2c3 1.7 5.2 2.6 8.4 2.6s5.4-.9 8.4-2.6"/><path d="M12 10.8v8.8"/></svg></div>
             <span class="attach-label" data-inspector-id="html:3b8ecc51:1088">红包</span>
         </div>
         <div class="attach-item" onclick="openPaymentModal('transfer')" data-inspector-id="html:3b8ecc51:1089">
-            <div class="attach-icon" data-inspector-id="html:3b8ecc51:1090">
-                <svg viewBox="0 0 24 24" style="width: 32px; height: 32px;" data-inspector-id="html:3b8ecc51:1091">
-                    <circle cx="12" cy="12" r="10" fill="#333" data-inspector-id="html:3b8ecc51:1092" />
-                    <path d="M12.5 6v2.2c-1.4 0-2.5.9-2.5 2.1s.9 1.9 2.5 2.3c1 .3 1.5.6 1.5 1.3 0 .6-.5 1.1-1.4 1.1s-1.6-.5-1.6-1.4h-1.8c0 1.6 1.1 2.7 2.8 2.9V18h1.5v-2.2c1.5 0 2.6-.9 2.6-2.2s-.9-2-2.6-2.4c-.9-.2-1.4-.5-1.4-1.2 0-.6.5-1 1.3-1s1.5.4 1.5 1.3h1.8c0-1.5-1-2.6-2.7-2.8V6h-1.5z" fill="white" data-inspector-id="html:3b8ecc51:1093"/>
-                </svg>
-            </div>
+            <div class="attach-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M9.2 7.6l2.8 4 2.8-4"/><path d="M12 11.6v5.6"/><path d="M8.8 13.2h6.4"/><path d="M8.8 16h6.4"/></svg></div>
             <span class="attach-label" data-inspector-id="html:3b8ecc51:1094">转账</span>
         </div>
         <div class="attach-item" onclick="openGiftCreateScreen()" data-inspector-id="html:3b8ecc51:1095">
-            <div class="attach-icon" data-inspector-id="html:3b8ecc51:1096"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:1097"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 0h-4V4h4v2z" data-inspector-id="html:3b8ecc51:1098"/></svg></div>
+            <div class="attach-icon"><svg viewBox="0 0 24 24"><path d="M4.4 8.6h15.2v3.2H4.4z"/><path d="M6.2 11.8h11.6v7.4a1 1 0 0 1-1 1H7.2a1 1 0 0 1-1-1z"/><path d="M12 8.6v11.6"/><path d="M12 8.6C10.4 8.6 8 7.9 8 6.2 8 4.6 10.6 4.4 12 8.6z"/><path d="M12 8.6c1.6 0 4-.7 4-2.4 0-1.6-2.6-1.8-4 2.4z"/></svg></div>
             <span class="attach-label" data-inspector-id="html:3b8ecc51:1099">礼物</span>
         </div>
         <div class="attach-item" onclick="openChatBeautifyModal()" data-inspector-id="html:3b8ecc51:1100">
-            <div class="attach-icon" data-inspector-id="html:3b8ecc51:1101"><svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" data-inspector-id="html:3b8ecc51:1102"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z" fill="#333" stroke="none" data-inspector-id="html:3b8ecc51:1103"/></svg></div>
+            <div class="attach-icon"><svg viewBox="0 0 24 24"><path d="M10.4 4.4l1.5 4.1 4.1 1.5-4.1 1.5-1.5 4.1-1.5-4.1L4.8 10l4.1-1.5z"/><path d="M17.6 14.4l.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9z"/></svg></div>
             <span class="attach-label" data-inspector-id="html:3b8ecc51:1104">美化</span>
         </div>
     </div>
