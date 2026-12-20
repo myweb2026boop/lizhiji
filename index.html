@@ -529,7 +529,7 @@
     /* --- 通用编辑界面 --- */
     #contact-edit-screen { background-color: #f5f5f7; z-index: 2100; padding: 0; }
     #user-persona-edit-screen { background-color: #f5f5f7; z-index: 3000; padding: 0; } 
-    .ce-header { display: flex; justify-content: space-between; align-items: center; padding: calc(20px + var(--sat)) 24px; }
+    .ce-header { display: flex; justify-content: space-between; align-items: center; padding: calc(5px + var(--sat)) 24px 6px; }  /* 底边原本也是 20+sat，白白撑出 67px 空白 */
     .ce-icon-btn { width: 36px; height: 36px; border-radius: 50%; background-color: #ffffff; display: flex; justify-content: center; align-items: center; cursor: pointer; }
     .ce-icon-btn svg { width: 20px; height: 20px; stroke: #1c1c1e; stroke-width: 2; fill: none; }
     .ce-icon-btn.check-btn svg { stroke: #cccccc; transition: stroke 0.2s; }
@@ -22426,7 +22426,8 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
    主题层把 #chat-room-header-default 写死 100px（独立窗口又另写一版 56px），
    两版都不对：100px 时内容挤在上半截，56px 时内容直接压进状态栏。
    统一成 iOS 标准导航条：总高 = 状态栏 + 44px，内容垂直居中在状态栏下方。 */
-html body #chat-screen:not(.group-chat-screen) #chat-room-header-default {
+html body #chat-screen:not(.group-chat-screen) #chat-room-header-default,
+html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-screen) #chat-room-header-default {
     height: calc(44px + var(--sat)) !important;
     min-height: calc(44px + var(--sat)) !important;
     max-height: calc(44px + var(--sat)) !important;
@@ -22434,26 +22435,32 @@ html body #chat-screen:not(.group-chat-screen) #chat-room-header-default {
     box-sizing: border-box !important;
 }
 /* 返回键与「更多」是流内元素（relative/static），交给 flex 在 padding 之后的 44px 里居中 */
-html body #chat-screen:not(.group-chat-screen) #chat-room-header-default .back-btn {
+html body #chat-screen:not(.group-chat-screen) #chat-room-header-default .back-btn,
+html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-screen) #chat-room-header-default .back-btn {
     position: relative !important;
     top: auto !important;
     transform: none !important;
 }
-html body #chat-screen:not(.group-chat-screen) #chat-room-header-default .action-btn-group {
+html body #chat-screen:not(.group-chat-screen) #chat-room-header-default .action-btn-group,
+html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-screen) #chat-room-header-default .action-btn-group {
     top: auto !important;
     transform: none !important;
 }
-html body #chat-screen:not(.group-chat-screen) #chat-room-header-default .title-container {
+html body #chat-screen:not(.group-chat-screen) #chat-room-header-default .title-container,
+html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-screen) #chat-room-header-default .title-container {
     top: calc(50% + var(--sat) / 2) !important;
     transform: translate(-50%, -50%) !important;
 }
-html body #chat-screen:not(.group-chat-screen) #chat-room-header-default .title {
+html body #chat-screen:not(.group-chat-screen) #chat-room-header-default .title,
+html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-screen) #chat-room-header-default .title {
     transform: none !important;
 }
-html body #chat-screen:not(.group-chat-screen) #chat-container {
+html body #chat-screen:not(.group-chat-screen) #chat-container,
+html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-screen) #chat-container {
     padding-top: calc(44px + var(--sat)) !important;
 }
-html body #chat-screen:not(.group-chat-screen) #typing-indicator[style*="block"] {
+html body #chat-screen:not(.group-chat-screen) #typing-indicator[style*="block"],
+html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-screen) #typing-indicator[style*="block"] {
     height: calc(44px + var(--sat)) !important;
 }
 </style>
