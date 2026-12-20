@@ -100,7 +100,7 @@
 (function iosStatusBarFallback(){
     try{
         if(window.navigator.standalone === true) return;
-        if(!/iPhone|iPod|iPad/.test(navigator.userAgent)) return;
+        if(!/iPhone|iPod/.test(navigator.userAgent)) return;
         var sw = window.screen.width || 0, sh = window.screen.height || 0;
         var long = Math.max(sw, sh), short = Math.min(sw, sh);
         if(!long || !short) return;
