@@ -63,6 +63,29 @@
 })();
 </script>
 <script>
+/* 状态栏安全区取值：先探一次 env()，能读到就用真值；读到 0（独立窗口也可能报 0）
+   再按机型补 --sat-fb 兜底。只写一次，不挂 resize 监听。 */
+(function satResolve(){
+    try{
+        var probe = document.createElement('div');
+        probe.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:0;padding-top:env(safe-area-inset-top,0px);';
+        document.documentElement.appendChild(probe);
+        var v = parseFloat(getComputedStyle(probe).paddingTop) || 0;
+        probe.parentNode.removeChild(probe);
+        if(v > 0) return;                                  // env() 有效，交给 CSS 里的 max() 去用
+        if(!/iPhone|iPod/i.test(navigator.userAgent)) return;
+        var s = window.screen || {};
+        var long = Math.max(s.width || 0, s.height || 0), short = Math.min(s.width || 0, s.height || 0);
+        if(!long || !short) return;
+        var sat = 20;
+        if(long / short > 1.95 && short >= 360){
+            sat = (long >= 926) ? 59 : (long >= 890) ? 48 : (long >= 850) ? 54 : 47;
+        }
+        document.documentElement.style.setProperty('--sat-fb', sat + 'px');
+    }catch(e){}
+})();
+</script>
+<script>
 /* 独立窗口底部灰带兜底：只在主屏幕打开时做一次，绝不在 resize 里反复改写高度 */
 (function screenFillOnce(){
     function isStandalone(){
@@ -94,23 +117,7 @@
 })();
 </script>
 <script>
-/* Safari 标签页里 env(safe-area-inset-top) 会报 0，但页面其实已经画到状态栏下面，
-   导致顶栏顶进状态栏。这里按机型补一个兜底值写进 --sat-fb，只有独立窗口才完全依赖 env()。
-   只写一次，不挂 resize 监听。 */
-(function iosStatusBarFallback(){
-    try{
-        if(window.navigator.standalone === true) return;
-        if(!/iPhone|iPod/.test(navigator.userAgent)) return;
-        var sw = window.screen.width || 0, sh = window.screen.height || 0;
-        var long = Math.max(sw, sh), short = Math.min(sw, sh);
-        if(!long || !short) return;
-        var sat = 20;
-        if(long / short > 1.95 && short >= 360){
-            sat = (long >= 852) ? 54 : 47;   // 刘海机型：13/14 ≈47，14 Pro 起 ≈54
-        }
-        document.documentElement.style.setProperty('--sat-fb', sat + 'px');
-    }catch(e){}
-})();
+/* 兜底值统一由上面的 satResolve 写入 --sat-fb，这里不再重复判断 */
 </script>
 <style>
     :root {
@@ -22389,6 +22396,31 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 </script>
 <style>
 [class*="doubao-badge"], [class*="aigc-badge"], [class*="ai-badge"], [id*="aigc-badge"], [class*="watermark"] { display: none !important; visibility: hidden !important; }
+</style>
+<style id="safe-area-patch">
+/* ===== 安全区补丁（2026-12-20）=====
+   下面这些顶栏此前完全没有让开状态栏，独立窗口打开时会被时间/电量压住。
+   --sat 由 CSS 的 max(env(), --sat-fb) 给出，读不到 env() 时由脚本按机型兜底。
+   只加顶部，不动左右下、不动任何间距数值。 */
+.app-container { padding-top: calc(20px + var(--sat)) !important; }
+.st-head { padding-top: calc(22px + var(--sat)) !important; }
+.dashboard-top-nav { margin-top: calc(15px + var(--sat)) !important; }
+.om-topbar { padding-top: calc(14px + var(--sat)) !important; }
+.os-topbar { padding-top: calc(11px + var(--sat)) !important; }
+.gi-topbar { padding-top: calc(18px + var(--sat)) !important; }
+.call-screen-back { padding-top: calc(15px + var(--sat)) !important; }
+.tw-sub-header, .tw-compose-top {
+    height: calc(52px + var(--sat)) !important;
+    padding-top: var(--sat) !important;
+    box-sizing: border-box !important;
+}
+.tw-topbar-row {
+    height: calc(52px + var(--sat)) !important;
+    padding-top: var(--sat) !important;
+    box-sizing: border-box !important;
+}
+.music-top-bar { padding-top: calc(20px + var(--sat)) !important; }
+#sticker-manage-screen > div:first-child { padding-top: calc(15px + var(--sat)) !important; }
 </style>
 </body>
 </html>
