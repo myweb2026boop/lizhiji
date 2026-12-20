@@ -189,7 +189,8 @@
     .home-pager { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 200vw; display: flex; z-index: 0; transition: transform 0.32s cubic-bezier(.22,.61,.36,1); will-change: transform; }
     .home-page { width: 100vw; height: 100%; flex: 0 0 100vw; position: relative; overflow: hidden; display: flex; }
     .page2-empty { text-align: center; color: #b0b0b8; font-size: 13px; line-height: 1.9; padding: 60px 0 20px; }
-    .dragging { will-change: left, top; }
+    .dragging { will-change: transform; }
+    .drag-placeholder { border-radius: 16px; background: rgba(120,120,128,0.10); }
 
     /* 组件 App 新建面板 */
     .widget-row { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; margin-bottom: 20px; padding: 0 10px; }
@@ -19875,6 +19876,28 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         updatePageEmpty();
     }
 
+    const DESKTOP_CONTAINERS = ['app-grid-1', 'page2-app-grid', 'widget-row', 'page2-widget-row', 'custom-widget-area', 'page2-stack'];
+    function saveDesktopOrder() {
+        const map = {};
+        DESKTOP_CONTAINERS.forEach(function (id) {
+            const c = document.getElementById(id); if (!c) return;
+            const arr = Array.prototype.map.call(c.querySelectorAll(':scope > [data-comp]'), function (e) { return e.dataset.comp; });
+            if (arr.length) map[id] = arr;
+        });
+        try { localStorage.setItem('desktop_order', JSON.stringify(map)); } catch (e) {}
+    }
+    function applyDesktopOrder() {
+        const map = safeParseJSON(localStorage.getItem('desktop_order'), {});
+        Object.keys(map).forEach(function (id) {
+            const c = document.getElementById(id); if (!c) return;
+            (map[id] || []).forEach(function (comp) {
+                const el = getDesktopCompEl(comp);
+                if (el) c.appendChild(el);
+            });
+        });
+        updatePageEmpty();
+    }
+
     function updatePageEmpty() {
         const page2 = document.getElementById('home-page-2');
         const empty = document.getElementById('page2-empty');
@@ -19883,15 +19906,22 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
     }
 
     function placeCompOnPage(el, page, x, y) {
-        const isWidget = el.classList.contains('widget-item') || el.classList.contains('app-item');
         if (page === 1 && (el.dataset.comp === 'post-card' || el.dataset.comp === 'search-bar')) { moveCompToPage(el, 1); return; }
         const target = homePageTargetFor(el, page);
         if (!target) return;
+        const gridLike = target.classList.contains('app-grid') || target.classList.contains('widget-row');
         let inserted = false;
         const items = Array.prototype.slice.call(target.querySelectorAll('[data-comp]')).filter(function (s) { return s !== el; });
         for (const s of items) {
             const r = s.getBoundingClientRect();
-            const before = isWidget ? (x < r.left + r.width / 2) : (y < r.top + r.height / 2);
+            let before;
+            if (gridLike) {
+                // 多行网格：先比行中线、再比列中线。只比 x 会把所有位置都判成第一行
+                const midY = r.top + r.height / 2;
+                before = Math.abs(y - midY) <= r.height * 0.55 ? (x < r.left + r.width / 2) : (y < midY);
+            } else {
+                before = y < r.top + r.height / 2;
+            }
             if (before) { target.insertBefore(el, s); inserted = true; break; }
         }
         if (!inserted) target.appendChild(el);
@@ -19903,7 +19933,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         if (!root || root.dataset.compGestureBound === '1') return;
         root.dataset.compGestureBound = '1';
 
-        const LONG_PRESS = 450;
+        const LONG_PRESS = 380;
         let suppressAppClickUntil = 0;
         document.addEventListener('click', function (e) {
             if (Date.now() < suppressAppClickUntil && e.target.closest && e.target.closest('.app-item')) {
@@ -19934,11 +19964,22 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             el.style.opacity = '';
             el.style.boxShadow = '';
             el.style.borderRadius = '';
+            el.style.transform = '';
+            el.style.willChange = '';
         };
+
+        let rafMove = 0, lastX = 0, lastY = 0;
+        const liftShadow = '0 16px 36px rgba(0,0,0,0.22)';
 
         const startDrag = (el) => {
             const r = el.getBoundingClientRect();
-            drag = { el: el, offX: startX - r.left, offY: startY - r.top };
+            const ph = document.createElement('div');
+            ph.className = 'drag-placeholder';
+            ph.style.width = r.width + 'px';
+            ph.style.height = r.height + 'px';
+            if (el.parentNode) el.parentNode.insertBefore(ph, el);
+            document.body.appendChild(el); // 离开 .home-pager（transform 容器），否则 fixed 定位会整体偏移
+            drag = { el: el, offX: startX - r.left, offY: startY - r.top, ph: ph };
             el.classList.add('dragging');
             el.style.position = 'fixed';
             el.style.left = r.left + 'px';
@@ -19948,40 +19989,73 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             el.style.margin = '0';
             el.style.zIndex = '9300';
             el.style.pointerEvents = 'none';
-            el.style.transition = 'none';
-            el.style.opacity = '0.96';
-            el.style.boxShadow = '0 16px 36px rgba(0,0,0,0.22)';
+            el.style.transition = 'transform .16s cubic-bezier(.2,.8,.3,1), box-shadow .16s';
+            el.style.opacity = '0.97';
+            el.style.boxShadow = liftShadow;
             el.style.borderRadius = '16px';
-            moved = false;
+            el.style.willChange = 'transform';
+            el.style.transform = 'scale(1.04)';
+            lastX = startX; lastY = startY; moved = false;
             if (navigator.vibrate) { try { navigator.vibrate(10); } catch (e) {} }
+        };
+
+        const applyMove = () => {
+            rafMove = 0;
+            if (!drag) return;
+            drag.el.style.transform = 'translate3d(' + (lastX - startX) + 'px,' + (lastY - startY) + 'px,0) scale(1.04)';
         };
 
         const moveDrag = (x, y) => {
             if (!drag) return;
             if (Math.abs(x - startX) + Math.abs(y - startY) > 6) moved = true;
-            drag.el.style.left = (x - drag.offX) + 'px';
-            drag.el.style.top = (y - drag.offY) + 'px';
+            lastX = x; lastY = y;
+            if (!rafMove) rafMove = requestAnimationFrame(applyMove); // 合成层位移，不再每帧改 left/top
             const w = window.innerWidth;
             if (x > w - 26 && currentHomePage === 1) setHomePage(2);
             else if (x < 26 && currentHomePage === 2) setHomePage(1);
         };
 
+        const flipTo = (node, fromRect) => {
+            if (!node.animate) return;
+            const to = node.getBoundingClientRect();
+            const dx = fromRect.left - to.left, dy = fromRect.top - to.top;
+            if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+            node.animate([{ transform: 'translate3d(' + dx + 'px,' + dy + 'px,0)' }, { transform: 'none' }],
+                { duration: 240, easing: 'cubic-bezier(.2,.8,.3,1)' });
+        };
+
         const endDrag = (x, y) => {
             clearTimer();
             if (!drag) { activeEl = null; return; }
-            const el = drag.el;
+            const el = drag.el, ph = drag.ph;
+            const wasApp = el.classList.contains('app-item');
             if (!moved) {
                 clearDragStyles(el);
-                const wasApp = el.classList.contains('app-item');
+                if (ph && ph.parentNode) ph.parentNode.insertBefore(el, ph);
+                if (ph) ph.remove();
                 drag = null; activeEl = null;
                 if (!wasApp) openComponentDeleteModal(el);
                 return;
             }
-            clearDragStyles(el);
             const page = currentHomePage;
-            const wasApp = el.classList.contains('app-item');
+            const fromRect = el.getBoundingClientRect();
+            const siblings = [];
+            Array.prototype.forEach.call(document.querySelectorAll('.home-pager [data-comp]'), function (n) {
+                if (n !== el) siblings.push([n, n.getBoundingClientRect()]);
+            });
+            if (ph) ph.remove();
+            clearDragStyles(el);
             placeCompOnPage(el, page, x, y);
             saveCompPage(el, page);
+            saveDesktopOrder();
+            if (el.animate) {
+                const to = el.getBoundingClientRect();
+                el.animate([
+                    { transform: 'translate3d(' + (fromRect.left - to.left) + 'px,' + (fromRect.top - to.top) + 'px,0) scale(1.04)', boxShadow: liftShadow },
+                    { transform: 'none', boxShadow: '0 0 0 rgba(0,0,0,0)' }
+                ], { duration: 240, easing: 'cubic-bezier(.2,.8,.3,1)' });
+            }
+            siblings.forEach(function (pair) { if (pair[0].isConnected) flipTo(pair[0], pair[1]); });
             if (wasApp) suppressAppClickUntil = Date.now() + 600;
             drag = null; activeEl = null;
             updatePageEmpty();
@@ -20067,6 +20141,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
     async function initDesktopComponents() {
         await renderCustomDesktopComps();
         applySavedDesktopPages();
+        applyDesktopOrder();
         applyDesktopCompVisibility();
         renderManagerCompList();
         initDesktopComponentGestures();
