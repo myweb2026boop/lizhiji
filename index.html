@@ -189,7 +189,7 @@
     .home-pager { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 200vw; display: flex; z-index: 0; transition: transform 0.32s cubic-bezier(.22,.61,.36,1); will-change: transform; }
     .home-page { width: 100vw; height: 100%; flex: 0 0 100vw; position: relative; overflow: hidden; display: flex; }
     .page2-empty { text-align: center; color: #b0b0b8; font-size: 13px; line-height: 1.9; padding: 60px 0 20px; }
-    .dragging { will-change: transform; }
+    .dragging { will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; pointer-events: none; }
     .drag-placeholder { border-radius: 16px; background: rgba(120,120,128,0.10); }
 
     /* 组件 App 新建面板 */
@@ -19988,7 +19988,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         if (!root || root.dataset.compGestureBound === '1') return;
         root.dataset.compGestureBound = '1';
 
-        const LONG_PRESS = 380;
+        const LONG_PRESS = 320;
         let suppressAppClickUntil = 0;
         document.addEventListener('click', function (e) {
             if (Date.now() < suppressAppClickUntil && e.target.closest && e.target.closest('.app-item')) {
@@ -20024,7 +20024,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         };
 
         let rafMove = 0, lastX = 0, lastY = 0;
-        const liftShadow = '0 16px 36px rgba(0,0,0,0.22)';
+        const liftShadow = '0 10px 22px rgba(0,0,0,0.16)';
 
         const startDrag = (el) => {
             const r = el.getBoundingClientRect();
@@ -20038,22 +20038,28 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
                 if (el.parentNode) el.parentNode.insertBefore(ph, el);
             }
             document.body.appendChild(el); // 离开 .home-pager（transform 容器），否则 fixed 定位会整体偏移
-            drag = { el: el, offX: startX - r.left, offY: startY - r.top, ph: ph, w0: r.width, h0: r.height };
+            drag = { el: el, offX: startX - r.left, offY: startY - r.top, ph: ph, w0: r.width, h0: r.height, bx: r.left, by: r.top };
             el.classList.add('dragging');
             el.style.position = 'fixed';
-            el.style.left = r.left + 'px';
-            el.style.top = r.top + 'px';
+            el.style.left = '0';
+            el.style.top = '0';   // 位移全部交给 transform，避免布局参与
             el.style.width = r.width + 'px';
             el.style.height = r.height + 'px';
             el.style.margin = '0';
             el.style.zIndex = '9300';
             el.style.pointerEvents = 'none';
-            el.style.transition = 'transform .16s cubic-bezier(.2,.8,.3,1), box-shadow .16s';
+            el.style.transition = 'none';   // 关键：位移必须零延迟跟手，不能带 transition
             el.style.opacity = '0.97';
             el.style.boxShadow = liftShadow;
             el.style.borderRadius = '16px';
             el.style.willChange = 'transform';
-            el.style.transform = 'scale(1.04)';
+            el.style.transform = 'translate3d(' + r.left + 'px,' + r.top + 'px,0) scale(1.04)';
+            if (el.animate) {
+                el.animate([
+                    { transform: 'translate3d(' + r.left + 'px,' + r.top + 'px,0) scale(1)' },
+                    { transform: 'translate3d(' + r.left + 'px,' + r.top + 'px,0) scale(1.04)' }
+                ], { duration: 150, easing: 'cubic-bezier(.2,.8,.3,1)' });
+            }
             lastX = startX; lastY = startY; moved = false;
             if (navigator.vibrate) { try { navigator.vibrate(10); } catch (e) {} }
         };
@@ -20061,7 +20067,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         const applyMove = () => {
             rafMove = 0;
             if (!drag) return;
-            drag.el.style.transform = 'translate3d(' + (lastX - startX) + 'px,' + (lastY - startY) + 'px,0) scale(1.04)';
+            drag.el.style.transform = 'translate3d(' + (drag.bx + lastX - startX) + 'px,' + (drag.by + lastY - startY) + 'px,0) scale(1.04)';
         };
 
         const moveDrag = (x, y) => {
@@ -20194,6 +20200,22 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             if (drag) endDrag(startX, startY);
             clearTimer(); activeEl = null; swipe = null;
         });
+
+        // 元素拖起后会离开 #home-pager，触摸事件就不再经过它，必须收在 document 上
+        document.addEventListener('touchmove', function (e) {
+            if (!drag) return;
+            e.preventDefault();
+            const t = e.touches[0];
+            moveDrag(t.clientX, t.clientY);
+        }, { passive: false });
+        document.addEventListener('touchend', function (e) {
+            if (!drag) return;
+            const t = e.changedTouches && e.changedTouches[0];
+            endDrag(t ? t.clientX : lastX, t ? t.clientY : lastY);
+        }, { passive: true });
+        document.addEventListener('touchcancel', function () {
+            if (drag) endDrag(lastX, lastY);
+        }, { passive: true });
 
         // 鼠标（电脑上预览时也能拖）
         root.addEventListener('mousedown', function (e) {
