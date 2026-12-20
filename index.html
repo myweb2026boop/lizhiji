@@ -497,7 +497,7 @@
     /* --- 通讯录/用户人设 列表界面 --- */
     #contact-list-screen { background-color: #ffffff; z-index: 2000; padding: 0; }
     #user-persona-list-screen { background-color: #ffffff; z-index: 2500; padding: 0; }
-    .cl-header { display: flex; justify-content: space-between; align-items: center; padding: calc(20px + var(--sat)) 24px; }
+    .cl-header { display: flex; justify-content: space-between; align-items: center; padding: calc(5px + var(--sat)) 24px 6px; }  /* 底边原本也吃 20+sat，白白撑出 67px 空白 */
     .cl-header-btn { font-size: 16px; color: var(--blue); background: none; border: none; cursor: pointer; font-weight: 500; }
     .cl-title { font-size: 18px; font-weight: 600; }
     .cl-list { flex-grow: 1; overflow-y: auto; padding-bottom: 80px; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; }
@@ -22402,7 +22402,8 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
    下面这些顶栏此前完全没有让开状态栏，独立窗口打开时会被时间/电量压住。
    --sat 由 CSS 的 max(env(), --sat-fb) 给出，读不到 env() 时由脚本按机型兜底。
    只加顶部，不动左右下、不动任何间距数值。 */
-.app-container { padding-top: calc(20px + var(--sat)) !important; }
+.app-container { padding-top: calc(20px + var(--sat)) !important;
+                padding-bottom: 12px !important; }  /* 底栏不该被整条安全区顶高，只留一点呼吸位 */
 .st-head { padding-top: calc(22px + var(--sat)) !important; }
 .dashboard-top-nav { margin-top: calc(15px + var(--sat)) !important; }
 .om-topbar { padding-top: calc(14px + var(--sat)) !important; }
