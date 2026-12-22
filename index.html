@@ -556,6 +556,7 @@
     /* ==================================================== */
     .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: auto; height: auto; background-color: rgba(0,0,0,0.4); z-index: 3500; display: none; justify-content: center; align-items: center; overscroll-behavior: none; transform: translateZ(0); }
     .modal-overlay.active { display: flex; }
+    #offline-char-modal { z-index: 4800; }
     .modal-content { width: 85%; max-width: 340px; background-color: #ffffff; border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: flex; flex-direction: column; max-height: 80vh; }
     .modal-title { font-size: 18px; font-weight: 600; text-align: center; margin-bottom: 16px; }
     .modal-list { flex-grow: 1; overflow-y: auto; margin-bottom: 16px; border: 1px solid #f0f0f0; border-radius: 12px; min-height: 100px; overscroll-behavior-y: contain; }
@@ -3933,7 +3934,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.14</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.15</div>
         </div>
     </div>
 
@@ -3951,9 +3952,17 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.14 · 共 24 次改动</div>
+        <div class="chg-sub">v2.1 → v3.15 · 共 25 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.15</span></div>
+            <div class="chg-name">选 Char 不再跳出线下设置页</div>
+            <ul class="chg-notes">
+                    <li>点「选择 Char 开启线下」弹窗就地盖在设置页上，确认后仍停在设置页，不钻进线下聊天界面</li>
+                    <li class="chg-fix"><span class="chg-tag">修复</span>弹窗层级低于设置页，旧逻辑只能先关掉设置页才显示弹窗，于是看起来像被强行带进了线下</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.14</span></div>
             <div class="chg-name">线下页去播放条、补返回键，美化入口搬回线下</div>
@@ -8458,7 +8467,7 @@
         styleEl.innerHTML = cssContent; alert("自定义 CSS 已保存并生效！");
     }
     function openOfflineCharSelectModal() {
-        closeScreen('offline-detail-screen'); const listContainer = document.getElementById('offline-char-list'); listContainer.innerHTML = '';
+        const listContainer = document.getElementById('offline-char-list'); listContainer.innerHTML = '';
         const validIds = selectedBoutIds.filter(id => contacts.some(c => c.id === id));
         if(validIds.length === 0) { listContainer.innerHTML = '<div style="text-align:center; padding: 20px; color: #999;">暂无已添加的 Char</div>'; } 
         else {
