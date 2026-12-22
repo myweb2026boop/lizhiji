@@ -4296,6 +4296,7 @@
                     <li>功能栏新增「翻译」：点一下进入翻译模式，再点任意一条 char 气泡就出简体中文，再点一下气泡收起</li>
                     <li>译文只在点了才生成，同一条消息译过一次就缓存，不会重复烧接口额度</li>
                     <li>KakaoTalk 主题恢复成作者原稿：去掉我之前加的适配层，返回键图也还原成带「83」的原始素材</li>
+                    <li>修：译文框会保留「简体中文」小标，翻译失败也能看到提示并再点气泡重试，不再出现空白框</li>
             </ul>
         </div>
         <div class="chg-item">
@@ -5340,7 +5341,7 @@
     <div class="modal-content" role="dialog" aria-label="Char 回复语言">
         <div class="modal-title">Char 回复语言</div>
         <div class="lang-chip-wrap" id="char-lang-chip-wrap"></div>
-        <input class="lang-custom-input" id="char-lang-custom-input" type="text" maxlength="40" placeholder="也可以自己填写，比如 한국어 / Français / 粤语" oninput="onCharLangCustomInput()">
+        <input class="lang-custom-input" id="char-lang-custom-input" type="text" maxlength="40" placeholder="也可以自己填，如 한국어 / 粤语" oninput="onCharLangCustomInput()">
         <p class="lang-hint">设置后这个 Char 的每一条回复都只用这门语言，直到你改回来。清空并保存＝跟随人设原本的语言。</p>
         <div class="modal-actions">
             <button class="modal-btn cancel" onclick="closeCharLangModal()">取消</button>
@@ -12172,7 +12173,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             boxText.textContent = '还没配置 API，去 设置 → API接口 填好再用翻译';
             return;
         }
-        box.textContent = '翻译中…';
+        boxText.textContent = '翻译中…';
         try {
             const res = await fetch(`${config.url.replace(/\/$/, '')}/chat/completions`, {
                 method: 'POST',
@@ -12190,7 +12191,8 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             const data = await res.json();
             const out = ((data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '').trim();
             if (!out) throw new Error('返回内容为空');
-            box.textContent = out;
+            boxText.textContent = out;
+            box.classList.remove('msg-translation-fail');
             const cache = loadMsgTrCache();
             cache[raw] = out;
             saveMsgTrCache(cache);
