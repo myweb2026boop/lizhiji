@@ -3933,7 +3933,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.2</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.3</div>
         </div>
     </div>
 
@@ -3951,9 +3951,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.2 · 共 12 次改动</div>
+        <div class="chg-sub">v2.1 → v3.3 · 共 13 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.3</span></div>
+            <div class="chg-name">主页美化卡片</div>
+            <ul class="chg-notes">
+                    <li>讯言主页顶部新增 X 版式主题：@账号 + 三项数字 + 简介 + 圆形快捷入口，按参考图一比一排</li>
+                    <li>主页下方新增「主页美化」缩略图卡片条，左右滑动浏览，每张卡是真实版式的等比缩略</li>
+                    <li>点卡片下的圆圈打勾即应用，选择存在本机，重开仍在；打勾那张卡片描边转黑</li>
+                    <li>原有 Bout / Portfolio / Blog / Contact 与 Messages 全部照旧可用</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.2</span></div>
             <div class="chg-name">表情包 docx 导入修复</div>
@@ -4146,12 +4156,13 @@
 </div>
 
 <!-- 讯言 App 首页 -->
-<div class="fullscreen-screen" id="xunyan-screen" data-inspector-id="html:3b8ecc51:345">
+<div class="fullscreen-screen" id="xunyan-screen" data-beauty="x" data-inspector-id="html:3b8ecc51:345">
     <div class="xy-header" data-inspector-id="html:3b8ecc51:346">
         <svg onclick="closeScreen('xunyan-screen')" viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:347"><path d="M3 12h18M3 6h18M3 18h18" data-inspector-id="html:3b8ecc51:348"></path></svg>
         <!-- 表情包管理按钮 -->
         <svg onclick="openStickerManage()" viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:349"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" data-inspector-id="html:3b8ecc51:350"></path></svg>
     </div>
+    <div class="xy-theme xy-theme-a" id="xy-theme-a">
     <div class="xy-profile-section" data-inspector-id="html:3b8ecc51:351">
         <div class="xy-avatar" id="xy-avatar" onclick="document.getElementById('blog-avatar-upload').click()" data-inspector-id="html:3b8ecc51:352"></div>
         <div class="xy-info" data-inspector-id="html:3b8ecc51:353">
@@ -4171,6 +4182,52 @@
         <div class="xy-action-btn" onclick="openBlog()" data-inspector-id="html:3b8ecc51:378"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:379"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" data-inspector-id="html:3b8ecc51:380"></path><polyline points="14 2 14 8 20 8" data-inspector-id="html:3b8ecc51:381"></polyline><line x1="16" y1="13" x2="8" y2="13" data-inspector-id="html:3b8ecc51:382"></line><line x1="16" y1="17" x2="8" y2="17" data-inspector-id="html:3b8ecc51:383"></line><polyline points="10 9 9 9 8 9" data-inspector-id="html:3b8ecc51:384"></polyline></svg><span data-inspector-id="html:3b8ecc51:385">Blog</span></div>
         <div class="xy-action-btn" onclick="openContactOffline()" data-inspector-id="html:3b8ecc51:386"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:387"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" data-inspector-id="html:3b8ecc51:388"></path><polyline points="22,6 12,13 2,6" data-inspector-id="html:3b8ecc51:389"></polyline></svg><span data-inspector-id="html:3b8ecc51:390">Contact</span></div>
     </div>
+    </div>
+    <div class="xy-theme xy-theme-x" id="xy-theme-x">
+        <div class="xp-top">
+            <div class="xp-handle"><span class="xp-at">@</span><span class="xp-handle-t" data-xk="handle">No more tears</span>
+                <svg class="xp-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="xp-top-right">
+                <div class="xp-ic" onclick="openUserPersonaList()"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+                <div class="xp-ic" onclick="closeScreen('xunyan-screen')"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></div>
+            </div>
+        </div>
+
+        <div class="xp-head">
+            <div class="xp-avatar" id="xy-avatar-b" onclick="document.getElementById('blog-avatar-upload').click()"></div>
+            <div class="xp-stats">
+                <div class="xp-stat"><b data-xk="posts">608</b><span>Posts</span></div>
+                <div class="xp-stat"><b data-xk="followers">11.6K</b><span>Followers</span></div>
+                <div class="xp-stat"><b data-xk="following">68</b><span>Following</span></div>
+            </div>
+        </div>
+
+        <div class="xp-name"><b data-xk="name">Non</b><span data-xk="pronoun">she/her</span></div>
+        <div class="xp-bio" data-xk="bio">我总是会想。我们离那么远，你有没有好好吃饭呀，你不要生病，不要伤心，不要流泪呀，我们离得那么远，你哭的话我心疼也没办法给你擦呀。</div>
+        <div class="xp-line" data-xk="athandle">@つω&lt;。</div>
+        <div class="xp-line xp-link"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span data-xk="link">u are all i need.page</span></div>
+
+        <div class="xp-dash">
+            <b data-xk="dash_t">Professional dashboard</b>
+            <span data-xk="dash_s">8K accounts reached in the last 30 days.</span>
+        </div>
+
+        <div class="xp-pill" data-xk="editbtn">Edit profile</div>
+
+        <div class="xp-rings">
+            <div class="xp-ring-item"><div class="xp-ring" onclick="openBout()"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><span>Bout</span></div>
+            <div class="xp-ring-item"><div class="xp-ring" onclick="openGlobalPromptModal()"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><span>Portfolio</span></div>
+            <div class="xp-ring-item"><div class="xp-ring" onclick="openBlog()"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><span>Blog</span></div>
+            <div class="xp-ring-item"><div class="xp-ring" onclick="openContactOffline()"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><span>Contact</span></div>
+        </div>
+    </div>
+
+    <div class="xyb-wrap">
+        <div class="xyb-head"><span>主页美化</span><em>BEAUTIFY</em></div>
+        <div class="xyb-row" id="xyb-row"></div>
+    </div>
+
     <div class="xy-messages-section" data-inspector-id="html:3b8ecc51:391">
         <div class="xy-msg-header" data-inspector-id="html:3b8ecc51:392"><h2 data-inspector-id="html:3b8ecc51:393">Messages</h2><div class="xy-msg-header-right" data-inspector-id="html:3b8ecc51:394"><span onclick="openCreateGroupModal()" data-inspector-id="html:3b8ecc51:395">See all</span></div></div>
         <div id="xy-msg-list" data-inspector-id="html:3b8ecc51:396"></div>
@@ -5510,7 +5567,114 @@
     }
     function openManager() { openScreen('manager-screen'); }
     function openComponentsApp() { openScreen('components-screen'); renderManagerCompList(); }
-    function openXunyan() { renderXunyanMessages(); renderXunyanProfile(); openScreen('xunyan-screen'); }
+    function openXunyan() { renderXunyanMessages(); renderXunyanProfile(); openScreen('xunyan-screen'); try { initXyBeauty(); } catch (e) { console.warn(e); } }
+
+    /* ===== 主页美化：主题切换 + 缩略图卡片（2026-12-22） ===== */
+    const XY_BEAUTY_THEMES = [
+        { id: 'a', name: '简约', sel: '#xy-theme-a' },
+        { id: 'x', name: 'X 主页', sel: '#xy-theme-x' }
+    ];
+
+    function applyXyBeauty(id) {
+        if (!XY_BEAUTY_THEMES.some(t => t.id === id)) id = 'x';
+        localStorage.setItem('xy_beauty_theme', id);
+        const root = document.getElementById('xunyan-screen');
+        if (root) root.setAttribute('data-beauty', id);
+        XY_BEAUTY_THEMES.forEach(t => {
+            const el = document.querySelector(t.sel);
+            if (el) el.style.display = (t.id === id ? '' : 'none');
+        });
+        const row = document.getElementById('xyb-row');
+        if (row) {
+            row.querySelectorAll('.xyb-card').forEach(c => {
+                const on = c.dataset.theme === id;
+                c.classList.toggle('on', on);
+                const ck = c.querySelector('.xyb-check');
+                if (ck) ck.classList.toggle('on', on);
+            });
+        }
+    }
+
+    function renderXyBeautyStrip() {
+        const row = document.getElementById('xyb-row');
+        if (!row) return;
+        row.innerHTML = '';
+        XY_BEAUTY_THEMES.forEach(t => {
+            const src = document.querySelector(t.sel);
+            if (!src) return;
+            const card = document.createElement('div');
+            card.className = 'xyb-card';
+            card.dataset.theme = t.id;
+
+            const shot = document.createElement('div');
+            shot.className = 'xyb-shot';
+            const inner = document.createElement('div');
+            inner.className = 'xyb-shot-inner';
+            const clone = src.cloneNode(true);
+            clone.removeAttribute('id');
+            clone.removeAttribute('style');
+            clone.classList.remove('active');
+            clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+            clone.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
+            clone.querySelectorAll('[data-inspector-id]').forEach(n => n.removeAttribute('data-inspector-id'));
+            inner.appendChild(clone);
+            shot.appendChild(inner);
+
+            const nm = document.createElement('div');
+            nm.className = 'xyb-name';
+            nm.textContent = t.name;
+
+            const ck = document.createElement('div');
+            ck.className = 'xyb-check';
+            ck.setAttribute('role', 'button');
+            ck.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+            ck.onclick = function () {
+                applyXyBeauty(t.id);
+                if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+            };
+
+            card.appendChild(shot);
+            card.appendChild(nm);
+            card.appendChild(ck);
+            row.appendChild(card);
+        });
+        applyXyBeauty(localStorage.getItem('xy_beauty_theme') || 'x');
+    }
+
+    function bindXyBeautyEditable() {
+        if (window._xybBound) return;
+        window._xybBound = true;
+        document.querySelectorAll('#xy-theme-x [data-xk]').forEach(el => {
+            const key = 'xyb_' + el.dataset.xk;
+            const saved = localStorage.getItem(key);
+            if (saved !== null && saved !== '') el.innerHTML = saved;
+            el.addEventListener('dblclick', function (e) {
+                e.stopPropagation();
+                this.contentEditable = 'true';
+                this.focus();
+                const r = document.createRange(), sel = window.getSelection();
+                r.selectNodeContents(this); r.collapse(false);
+                sel.removeAllRanges(); sel.addRange(r);
+            });
+            el.addEventListener('blur', function () {
+                this.contentEditable = 'false';
+                localStorage.setItem(key, this.innerText);
+            });
+            el.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' && this.dataset.xk !== 'bio') { e.preventDefault(); this.blur(); }
+            });
+        });
+    }
+
+    async function initXyBeauty() {
+        bindXyBeautyEditable();
+        let img = null;
+        try { img = await getImageFromDB('xunyan_avatar'); } catch (e) {}
+        const av = document.getElementById('xy-avatar-b');
+        if (av) av.style.backgroundImage = img ? 'url(' + img + ')' : 'none';
+        renderXyBeautyStrip();
+    }
+
     function openContactList() { renderContactList(); openScreen('contact-list-screen'); }
 
     const defaultApps = [ { id: '1', name: '讯言', isDock: false }, { id: '2', name: 'Book', isDock: false }, { id: '3', name: '通讯录', isDock: false }, { id: '4', name: '桌面', isDock: false }, { id: '5', name: '组件', isDock: false }, { id: '6', name: '线下', isDock: false }, { id: '7', name: '𝕏', isDock: false }, { id: 'd1', name: '', isDock: true }, { id: 'd2', name: '', isDock: true } ];
@@ -22957,6 +23121,63 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 #changelog-screen .chg-notes li.chg-fix::before { content: none; }
 #changelog-screen .chg-tag { display: inline-block; margin-right: 7px; padding: 1.5px 4px 1px; border: 1px solid #111; font-size: 8.5px; font-weight: 700; letter-spacing: 1px; line-height: 1.2; vertical-align: 1px; color: #111; }
 #changelog-screen .chg-foot { margin-top: 30px; text-align: center; font-size: 10px; letter-spacing: .18em; color: #b3b3b3; }
+
+
+/* ===== 讯言主页美化：主题容器 + X 版式 + 缩略图卡片（2026-12-22） ===== */
+#xunyan-screen[data-beauty="x"] .xy-header { display: none !important; }
+#xunyan-screen .xy-theme-a { display: block; }
+
+/* --- X 版式（1:1 参考图） --- */
+#xunyan-screen .xp-top { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 8px) 20px 0; }
+#xunyan-screen .xp-handle { display: flex; align-items: center; min-width: 0; }
+#xunyan-screen .xp-at { font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; }
+#xunyan-screen .xp-handle-t { font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; outline: none; }
+#xunyan-screen .xp-chev { width: 18px; height: 18px; margin-left: 6px; fill: none; stroke: #0f1419; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+#xunyan-screen .xp-top-right { display: flex; align-items: center; gap: 14px; flex: 0 0 auto; }
+#xunyan-screen .xp-ic { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#xunyan-screen .xp-ic svg { width: 23px; height: 23px; fill: none; stroke: #0f1419; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+#xunyan-screen .xp-head { display: flex; align-items: center; padding: 18px 20px 0; gap: 10px; }
+#xunyan-screen .xp-avatar { width: 78px; height: 78px; border-radius: 50%; border: 3px solid #eceff1; background-color: #e9edf0; background-size: cover; background-position: center; flex: 0 0 auto; cursor: pointer; box-sizing: border-box; }
+#xunyan-screen .xp-stats { flex: 1; display: flex; justify-content: space-around; align-items: center; }
+#xunyan-screen .xp-stat { text-align: center; }
+#xunyan-screen .xp-stat b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; outline: none; }
+#xunyan-screen .xp-stat span { display: block; margin-top: 2px; font-size: 13.5px; color: #536471; letter-spacing: -.1px; }
+
+#xunyan-screen .xp-name { padding: 16px 20px 0; display: flex; align-items: baseline; gap: 7px; }
+#xunyan-screen .xp-name b { font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; outline: none; }
+#xunyan-screen .xp-name span { font-size: 15px; color: #536471; outline: none; }
+#xunyan-screen .xp-bio { padding: 9px 20px 0; font-size: 15.5px; line-height: 1.74; letter-spacing: -.1px; color: #0f1419; outline: none; }
+#xunyan-screen .xp-line { padding: 7px 20px 0; font-size: 15.5px; color: #0b6e75; outline: none; }
+#xunyan-screen .xp-link { display: flex; align-items: center; gap: 7px; }
+#xunyan-screen .xp-link svg { width: 17px; height: 17px; flex: 0 0 auto; fill: none; stroke: #0b6e75; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+#xunyan-screen .xp-dash { margin: 14px 20px 0; padding: 12px 14px 13px; background: #f2f3f4; border-radius: 12px; }
+#xunyan-screen .xp-dash b { display: block; font-size: 14.5px; font-weight: 700; color: #0f1419; outline: none; }
+#xunyan-screen .xp-dash span { display: block; margin-top: 3px; font-size: 13px; color: #536471; outline: none; }
+#xunyan-screen .xp-pill { margin: 11px 20px 0; height: 42px; border-radius: 999px; background: #f0f1f1; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #0f1419; outline: none; }
+#xunyan-screen .xp-rings { display: flex; justify-content: space-between; padding: 18px 22px 16px; }
+#xunyan-screen .xp-ring-item { display: flex; flex-direction: column; align-items: center; }
+#xunyan-screen .xp-ring { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #ebedee; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#xunyan-screen .xp-ring:active { background: #f6f7f7; }
+#xunyan-screen .xp-ring svg { width: 24px; height: 24px; fill: none; stroke: #2c3033; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#xunyan-screen .xp-ring-item span { margin-top: 7px; font-size: 12.5px; color: #2c3033; letter-spacing: -.1px; }
+
+/* --- 缩略图卡片条 --- */
+#xunyan-screen .xyb-wrap { margin-top: 2px; }
+#xunyan-screen .xyb-head { display: flex; align-items: baseline; justify-content: space-between; padding: 16px 24px 10px; }
+#xunyan-screen .xyb-head span { font-size: 13px; font-weight: 700; letter-spacing: .2px; color: #111; }
+#xunyan-screen .xyb-head em { font-style: normal; font-size: 9px; font-weight: 700; letter-spacing: 2.4px; color: #b3b3b3; }
+#xunyan-screen .xyb-row { display: flex; gap: 12px; overflow-x: auto; padding: 0 24px 16px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+#xunyan-screen .xyb-row::-webkit-scrollbar { display: none; }
+#xunyan-screen .xyb-card { flex: 0 0 auto; width: 170px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; }
+#xunyan-screen .xyb-shot { width: 170px; height: 228px; border: 1px solid #e4e4e4; border-radius: 12px; overflow: hidden; position: relative; background: #fff; box-sizing: border-box; }
+#xunyan-screen .xyb-shot-inner { position: absolute; top: 0; left: 0; width: 390px; height: 522px; transform: scale(0.4359); transform-origin: 0 0; pointer-events: none; }
+#xunyan-screen .xyb-card.on .xyb-shot { border-color: #111; }
+#xunyan-screen .xyb-name { margin-top: 10px; font-size: 11.5px; color: #8a8a8a; letter-spacing: .2px; max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#xunyan-screen .xyb-check { width: 24px; height: 24px; margin-top: 10px; border-radius: 50%; border: 1px solid #111; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+#xunyan-screen .xyb-check svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+#xunyan-screen .xyb-check.on { background: #111; }
+#xunyan-screen .xyb-check.on svg { opacity: 1; }
 
 </style>
 
