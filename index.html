@@ -531,9 +531,9 @@
     #contact-edit-screen .ed-action:active { opacity: .5; }
     #contact-edit-screen .ed-plus { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #d8d8d8; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
     #contact-edit-screen .ed-plus svg { width: 12px; height: 12px; fill: none; stroke: #111; stroke-width: 1.8; stroke-linecap: round; }
-    #contact-edit-screen .ce-textarea.ed-bio { width: 100%; min-height: 240px; border: none; outline: none; resize: none; background: transparent; padding: 0 2px; font-size: 15px; line-height: 1.95; letter-spacing: .4px; color: #222; }
+    #contact-edit-screen .ce-textarea.ed-bio { width: 100%; min-height: 190px; border: none; outline: none; resize: none; background: transparent; padding: 0 2px; font-size: 15px; line-height: 1.95; letter-spacing: .4px; color: #222; }
     #contact-edit-screen .ce-textarea.ed-bio::placeholder { color: #c6c6c6; }
-    #contact-edit-screen .ce-delete-btn { margin-top: 34px; padding: 14px 0; text-align: center; font-size: 13px; letter-spacing: 1.4px; color: #b0b0b0; border-top: 1px solid #f2f2f2; cursor: pointer; }
+    #contact-edit-screen .ce-delete-btn { background-color: transparent; border-radius: 0; margin-top: 28px; padding: 16px 0 6px; text-align: center; font-size: 13px; letter-spacing: 1.4px; color: #b0b0b0; cursor: pointer; }
 
     /* --- 人设页（通讯录）极简重绘 --- */
     #contact-list-screen .cx-head { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 8px) 14px 0; }
@@ -3988,7 +3988,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.18</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.19</div>
         </div>
     </div>
 
@@ -4006,9 +4006,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.18 · 共 28 次改动</div>
+        <div class="chg-sub">v2.1 → v3.19 · 共 29 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.19</span></div>
+            <div class="chg-name">编辑人设页字段顺序调整</div>
+            <ul class="chg-notes">
+                    <li>去掉添加关联人入口，改由别处维护关联</li>
+                    <li>上传人设文件移到页面最下方，生平之后单独一行</li>
+                    <li>备注改为网名，并和名字对调，名字在前网名在后</li>
+                    <li>删除联系人去掉白底卡片，改为发丝线下居中的浅灰字</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.18</span></div>
             <div class="chg-name">编辑人设页按全局风格重绘</div>
@@ -5023,24 +5033,23 @@
         <div class="ed-avatar-wrap"><div class="ce-avatar" id="ce-avatar" onclick="document.getElementById('ce-avatar-upload').click()"></div></div>
 
         <div class="ed-fields">
-            <div class="ed-row"><span class="ed-k">备注</span><input type="text" class="ce-input" id="ce-remark" placeholder="添加备注"></div>
             <div class="ed-row"><span class="ed-k">名字</span><input type="text" class="ce-input" id="ce-name" placeholder="名字"></div>
+            <div class="ed-row"><span class="ed-k">网名</span><input type="text" class="ce-input" id="ce-remark" placeholder="网名"></div>
             <div class="ed-row"><span class="ed-k">性别</span><input type="text" class="ce-input" id="ce-gender" placeholder="性别"></div>
             <div class="ed-row"><span class="ed-k">身份</span><input type="text" class="ce-input" id="ce-identity" placeholder="身份"></div>
         </div>
+
+        <div id="relation-display"></div>
+
+        <div class="ed-label ed-label-inline">生平</div>
+        <textarea class="ce-textarea ed-bio" id="ce-bio" placeholder="写下这个人的生平…"></textarea>
 
         <div class="ed-actions">
             <div class="ed-action" onclick="document.getElementById('ce-docx-upload').click()">
                 <span class="ed-plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>上传人设文件
             </div>
-            <div class="ed-action" onclick="openRelationModal()">
-                <span class="ed-plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>添加关联人
-            </div>
         </div>
-        <div id="relation-display"></div>
 
-        <div class="ed-label ed-label-inline">生平</div>
-        <textarea class="ce-textarea ed-bio" id="ce-bio" placeholder="写下这个人的生平…"></textarea>
         <div class="ce-delete-btn" id="ce-delete-btn" onclick="deleteContact()" style="display: none;">删除联系人</div>
     </div>
 </div>
