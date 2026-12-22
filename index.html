@@ -3933,7 +3933,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.13</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.14</div>
         </div>
     </div>
 
@@ -3951,9 +3951,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.13 · 共 23 次改动</div>
+        <div class="chg-sub">v2.1 → v3.14 · 共 24 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.14</span></div>
+            <div class="chg-name">线下页去播放条、补返回键，美化入口搬回线下</div>
+            <ul class="chg-notes">
+                    <li>删掉线下页底部的时间码、进度条与三个控制键</li>
+                    <li>MINIPLAY 顶栏补上返回键和右侧「⋮」，⋮ 直接进线下设置（背景图、字体、CSS、文风、世界书、总结、预设都在里面）</li>
+                    <li>「线下美化」卡片条从 Book 页搬进线下设置页顶部，勾选即切换线下页版式</li>
+                    <li class="chg-fix"><span class="chg-tag">修复</span>MINIPLAY 版式隐藏了原导航，导致线下设置与世界书入口找不到</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.13</span></div>
             <div class="chg-name">线下页 MINIPLAY 版式 + 线下美化切换</div>
@@ -4340,11 +4350,6 @@
         <div class="xyb-row" id="xyb-row"></div>
     </div>
 
-    <div class="xyb-wrap">
-        <div class="xyb-head"><span>线下美化</span><em>LAYOUT</em></div>
-        <div class="xyb-row" id="ofb-row"></div>
-    </div>
-
     <!-- 🌟 重新设计的便利贴美化代码区 (极简卡片风) -->
     <div class="beautify-sticky-note" data-inspector-id="html:3b8ecc51:422">
         <div class="beautify-header" data-inspector-id="html:3b8ecc51:423">
@@ -4442,7 +4447,11 @@
 
 <!-- Contact 线下界面 -->
 <div class="fullscreen-screen" id="contact-offline-screen" data-inspector-id="html:3b8ecc51:496">
-    <div class="ofmp-top">MINIPLAY</div>
+    <div class="ofmp-bar">
+        <div class="ofmp-bar-btn" onclick="closeScreen('contact-offline-screen')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
+        <div class="ofmp-bar-lbl">MINIPLAY</div>
+        <div class="ofmp-bar-btn" onclick="openOfflineDetailScreen()"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg></div>
+    </div>
     <div class="ofmp-hero">
         <div class="ofmp-hero-img" id="ofmp-hero-img"></div>
         <div class="ofmp-hero-txt">
@@ -4466,18 +4475,6 @@
         </div>
     </div>
     <div class="dashboard-content-area" id="offline-content-area" data-inspector-id="html:3b8ecc51:519"></div>
-    <div class="ofmp-player" id="ofmp-player">
-        <div class="ofmp-prog">
-            <span id="ofmp-time-l">--:--</span>
-            <div class="ofmp-track"><div class="ofmp-dot" id="ofmp-dot" style="left:0%"></div></div>
-            <span id="ofmp-time-r">0%</span>
-        </div>
-        <div class="ofmp-ctrl">
-            <div class="ofmp-btn" onclick="ofmpToTop()"><svg viewBox="0 0 24 24"><path d="M13 6l-9 6 9 6z"/><path d="M22 6l-9 6 9 6z"/></svg></div>
-            <div class="ofmp-btn play" id="ofmp-play-btn" onclick="ofmpTogglePlay()"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></div>
-            <div class="ofmp-btn" onclick="ofmpToBottom()"><svg viewBox="0 0 24 24"><path d="M11 6l9 6-9 6z"/><path d="M2 6l9 6-9 6z"/></svg></div>
-        </div>
-    </div>
     <div class="offline-input-bar" data-inspector-id="html:3b8ecc51:520">
         <input type="text" class="offline-input-field" id="offline-input-field" placeholder="输入内容..." data-inspector-id="html:3b8ecc51:521">
         <button class="dashboard-icon-btn" onclick="sendOfflineMessage()" data-inspector-id="html:3b8ecc51:522"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:523"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" data-inspector-id="html:3b8ecc51:524"></path></svg></button>
@@ -4491,6 +4488,10 @@
         <div class="ce-icon-btn check-btn active" onclick="closeScreen('offline-detail-screen')" data-inspector-id="html:3b8ecc51:530"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:531"><path d="M20 6L9 17l-5-5" data-inspector-id="html:3b8ecc51:532"></path></svg></div>
     </div>
     <div class="ce-body" data-inspector-id="html:3b8ecc51:533">
+        <div class="xyb-wrap xyb-in-detail">
+            <div class="xyb-head"><span>线下美化</span><em>LAYOUT</em></div>
+            <div class="xyb-row" id="ofb-row"></div>
+        </div>
         <div class="ce-card" data-inspector-id="html:3b8ecc51:534">
             <div class="chat-detail-item" onclick="document.getElementById('offline-bg-upload').click()" data-inspector-id="html:3b8ecc51:535"><span data-inspector-id="html:3b8ecc51:536">上传线下背景图</span></div>
             <div class="chat-detail-item" onclick="openOfflineCharSelectModal()" data-inspector-id="html:3b8ecc51:537"><span data-inspector-id="html:3b8ecc51:538">选择 Char 开启线下</span></div>
@@ -5812,7 +5813,7 @@
             });
         }
         try { if (typeof renderOfflineContent === 'function') renderOfflineContent(); } catch (e) {}
-        if (id === 'mp') { try { ofmpApplyHero(); ofmpTick(); } catch (e) {} }
+        if (id === 'mp') { try { ofmpApplyHero(); } catch (e) {} }
     }
 
     async function ofmpApplyHero() {
@@ -5857,40 +5858,6 @@
         });
     }
 
-    let ofmpTimer = null;
-    function ofmpTick() {
-        const area = document.getElementById('offline-content-area');
-        const l = document.getElementById('ofmp-time-l');
-        const r = document.getElementById('ofmp-time-r');
-        const dot = document.getElementById('ofmp-dot');
-        if (l) { const d = new Date(); l.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
-        if (area) {
-            const max = area.scrollHeight - area.clientHeight;
-            const pct = max > 4 ? Math.min(100, Math.round(area.scrollTop / max * 100)) : 100;
-            if (r) r.textContent = pct + '%';
-            if (dot) dot.style.left = pct + '%';
-        }
-    }
-    function ofmpToTop() { const a = document.getElementById('offline-content-area'); if (a) { a.scrollTop = 0; ofmpTick(); } }
-    function ofmpToBottom() { const a = document.getElementById('offline-content-area'); if (a) { a.scrollTop = a.scrollHeight; ofmpTick(); } }
-    function ofmpTogglePlay() {
-        const area = document.getElementById('offline-content-area');
-        const btn = document.getElementById('ofmp-play-btn');
-        if (!area) return;
-        if (ofmpTimer) {
-            clearInterval(ofmpTimer); ofmpTimer = null;
-            if (btn) btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>';
-            return;
-        }
-        if (btn) btn.innerHTML = '<svg viewBox="0 0 24 24"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
-        ofmpTimer = setInterval(() => {
-            const max = area.scrollHeight - area.clientHeight;
-            if (max <= 4 || area.scrollTop >= max - 1) { ofmpTogglePlay(); return; }
-            area.scrollTop += 1;
-            ofmpTick();
-        }, 40);
-    }
-
     function renderOfflineBeautyStrip() {
         const row = document.getElementById('ofb-row');
         if (!row) return;
@@ -5908,8 +5875,7 @@
                 <div class="hero"><div class="ph"></div><div><div class="tt">Forever</div><div class="st">La liberté— Risveglio</div></div></div>
                 <div class="hd">Farewell，where meet again</div>
                 <div class="bd">祝桓熠盯着那扇紧闭的门板。愧疚如受潮的火柴盒搁在抽屉深处，划不出火，只剩下一股散不掉的霉味。</div>
-                <div class="pr"><span>02:55</span><div class="tr"><div class="dt"></div></div><span>01:25</span></div>
-                <div class="ctl"><svg viewBox="0 0 24 24"><path d="M13 6l-9 6 9 6z"/><path d="M22 6l-9 6 9 6z"/></svg><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg viewBox="0 0 24 24"><path d="M11 6l9 6-9 6z"/><path d="M2 6l9 6-9 6z"/></svg></div>
+                <div class="bd">这样才对。祝桓熠在心里对自己说。离远一点，别再招惹她。</div>
             </div>`;
         const map = { a: previewA, mp: previewMp };
         OF_BEAUTY_THEMES.forEach(t => {
@@ -8472,7 +8438,7 @@
         document.getElementById('offline-style-textarea').value = localStorage.getItem('offline_style') || '';
         renderOfflineContent(); applyOfflineFont(); try { initOfflineBeauty(); } catch (e) { console.warn(e); }
     }
-    function openOfflineDetailScreen() { openScreen('offline-detail-screen'); }
+    function openOfflineDetailScreen() { openScreen('offline-detail-screen'); try { initOfflineBeauty(); renderOfflineBeautyStrip(); } catch (e) { console.warn(e); } }
     document.getElementById('offline-bg-upload').addEventListener('change', function(e) {
         const file = e.target.files[0];
         if(file) {
@@ -8544,7 +8510,7 @@
     function sendOfflineMessage() {
         const input = document.getElementById('offline-input-field'); const text = input.value.trim(); if(!text) return;
         let savedContent = localStorage.getItem('offline_content') || ''; if(savedContent) savedContent += '\n\n';
-        savedContent += text; localStorage.setItem('offline_content', savedContent); input.value = ''; renderOfflineContent(); try { ofmpTick(); } catch (e) {}
+        savedContent += text; localStorage.setItem('offline_content', savedContent); input.value = ''; renderOfflineContent();
     }
     async function summarizeOfflineScene(btnElement) {
         const session = getOfflineSession(currentOfflineSessionId);
@@ -8687,7 +8653,7 @@
         loadBlogBeautify();
         renderXunyanProfile();
     }
-    function openBlog() { renderBlogPage(); openScreen('blog-screen'); try { initXyBeauty(); renderXyBeautyStrip(); initOfflineBeauty(); renderOfflineBeautyStrip(); } catch (e) { console.warn(e); } }
+    function openBlog() { renderBlogPage(); openScreen('blog-screen'); try { initXyBeauty(); renderXyBeautyStrip(); } catch (e) { console.warn(e); } }
 
     document.getElementById('xyb-avatar-upload').addEventListener('change', function(e) {
         const file = e.target.files[0];
@@ -23467,26 +23433,27 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 .xyb-check.on svg { opacity: 1; }
 
 /* --- 线下美化：MINIPLAY 版式 --- */
-.ofmp-top, .ofmp-hero, .ofmp-head, .ofmp-player { display: none; }
+.ofmp-bar, .ofmp-hero, .ofmp-head { display: none; }
 #contact-offline-screen[data-beauty="mp"] { background-color: #f2f2f3 !important; background-image: none !important; }
 #contact-offline-screen[data-beauty="mp"] .dashboard-top-nav { display: none !important; }
-#contact-offline-screen[data-beauty="mp"] .ofmp-top { display: block; padding: calc(var(--sat) + 16px) 20px 0; text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 3.6px; color: #6b6b6b; }
+#contact-offline-screen[data-beauty="mp"] .ofmp-bar { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 10px) 16px 0; flex-shrink: 0; }
+.ofmp-bar-btn { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ofmp-bar-btn svg { width: 21px; height: 21px; fill: none; stroke: #6b6b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ofmp-bar-btn svg circle { fill: #6b6b6b; stroke: none; }
+.ofmp-bar-lbl { font-size: 11px; font-weight: 800; letter-spacing: 3.6px; color: #6b6b6b; }
 #contact-offline-screen[data-beauty="mp"] .ofmp-hero { display: flex; align-items: center; gap: 18px; padding: 22px 20px 0; }
 .ofmp-hero-img { width: 126px; height: 126px; border-radius: 6px; background: #dedee0 center/cover no-repeat; flex: 0 0 auto; }
 .ofmp-hero-txt { min-width: 0; }
 .ofmp-title { font-size: 19px; font-weight: 800; letter-spacing: -.2px; color: #2f2f2f; outline: none; }
 .ofmp-sub { margin-top: 9px; font-size: 12.5px; font-weight: 700; letter-spacing: .2px; color: #8b8b8b; outline: none; }
 #contact-offline-screen[data-beauty="mp"] .ofmp-head { display: block; padding: 26px 20px 0; font-size: 15px; font-weight: 800; letter-spacing: .1px; color: #3a3a3a; outline: none; }
-#contact-offline-screen[data-beauty="mp"] #offline-content-area { padding: 12px 20px 6px; }
+#contact-offline-screen[data-beauty="mp"] #offline-content-area { padding: 12px 20px 24px; }
 #contact-offline-screen[data-beauty="mp"] #offline-content-area > div { background: transparent !important; padding: 0 !important; border-radius: 0 !important; font-size: 14px !important; line-height: 1.95 !important; letter-spacing: .8px !important; color: #9a9a9a !important; text-align: justify; box-shadow: none !important; }
-#contact-offline-screen[data-beauty="mp"] .ofmp-player { display: block; padding: 8px 20px 0; flex-shrink: 0; }
-.ofmp-prog { display: flex; align-items: center; gap: 12px; font-size: 11px; letter-spacing: 1px; color: #9a9a9a; }
-.ofmp-track { position: relative; flex: 1; height: 2px; background: #d8d8da; border-radius: 2px; }
-.ofmp-dot { position: absolute; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: #7d7d7d; transform: translate(-50%, 0); }
-.ofmp-ctrl { display: flex; align-items: center; justify-content: center; gap: 46px; padding: 18px 0 4px; }
-.ofmp-btn { display: flex; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.ofmp-btn svg { width: 21px; height: 21px; fill: #3a3a3a; }
-.ofmp-btn.play svg { width: 26px; height: 26px; }
+
+/* --- 线下详情页内的卡片条 --- */
+.xyb-in-detail { margin: 6px -20px 18px; }
+.xyb-in-detail .xyb-head { padding: 4px 20px 10px; }
+.xyb-in-detail .xyb-row { padding: 0 20px 2px; }
 
 /* --- 线下美化卡片预览小样 --- */
 .ofpv-host { position: absolute; inset: 0; }
