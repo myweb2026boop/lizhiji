@@ -3934,7 +3934,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.15</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.16</div>
         </div>
     </div>
 
@@ -3952,9 +3952,18 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.15 · 共 25 次改动</div>
+        <div class="chg-sub">v2.1 → v3.16 · 共 26 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.16</span></div>
+            <div class="chg-name">MINIPLAY 方图可换图，预览去掉正文</div>
+            <ul class="chg-notes">
+                    <li>线下页左侧方图点一下就打开相册，选好即保存，下次进来还是这张</li>
+                    <li>美化卡片里的 MINIPLAY 预览去掉正文段落，只留标题、副标题和小节标题</li>
+                    <li>换了方图，卡片预览里的方图也会同步</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.15</span></div>
             <div class="chg-name">选 Char 不再跳出线下设置页</div>
@@ -4462,7 +4471,7 @@
         <div class="ofmp-bar-btn" onclick="openOfflineDetailScreen()"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg></div>
     </div>
     <div class="ofmp-hero">
-        <div class="ofmp-hero-img" id="ofmp-hero-img"></div>
+        <div class="ofmp-hero-img" id="ofmp-hero-img" onclick="document.getElementById('ofmp-hero-upload').click()"></div>
         <div class="ofmp-hero-txt">
             <div class="ofmp-title" id="ofmp-title" data-ofk="title">Forever</div>
             <div class="ofmp-sub" id="ofmp-sub" data-ofk="sub">La liberté— Risveglio</div>
@@ -5538,6 +5547,7 @@
 <input type="file" id="ce-docx-upload" accept=".docx" data-inspector-id="html:3b8ecc51:1343">
 <input type="file" id="blog-avatar-upload" accept="image/*" data-inspector-id="html:3b8ecc51:1344">
 <input type="file" id="xyb-avatar-upload" accept="image/*" style="display:none;">
+<input type="file" id="ofmp-hero-upload" accept="image/*" style="display:none;">
 <input type="file" id="user-avatar-upload" accept="image/*" data-inspector-id="html:3b8ecc51:1345">
 <input type="file" id="user-docx-upload" accept=".docx" data-inspector-id="html:3b8ecc51:1346">
 <input type="file" id="chat-char-avatar-upload" accept="image/*" data-inspector-id="html:3b8ecc51:1347">
@@ -5831,7 +5841,8 @@
         const sEl = document.getElementById('ofmp-sub');
         if (!imgEl) return;
         let img = null;
-        try { img = await getImageFromDB('offline_bg'); } catch (e) {}
+        try { img = await getImageFromDB('ofmp_img'); } catch (e) {}
+        if (!img) { try { img = await getImageFromDB('offline_bg'); } catch (e) {} }
         if (!img) {
             const cid = localStorage.getItem('offline_bound_char_id');
             if (cid) { try { img = await getImageFromDB('contact_avatar_' + cid); } catch (e) {} }
@@ -5883,8 +5894,6 @@
                 <div class="lbl">MINIPLAY</div>
                 <div class="hero"><div class="ph"></div><div><div class="tt">Forever</div><div class="st">La liberté— Risveglio</div></div></div>
                 <div class="hd">Farewell，where meet again</div>
-                <div class="bd">祝桓熠盯着那扇紧闭的门板。愧疚如受潮的火柴盒搁在抽屉深处，划不出火，只剩下一股散不掉的霉味。</div>
-                <div class="bd">这样才对。祝桓熠在心里对自己说。离远一点，别再招惹她。</div>
             </div>`;
         const map = { a: previewA, mp: previewMp };
         OF_BEAUTY_THEMES.forEach(t => {
@@ -5912,6 +5921,15 @@
             row.appendChild(card);
         });
         applyOfflineBeauty(localStorage.getItem('offline_beauty_theme') || 'a');
+        ofmpPaintPreview();
+    }
+
+    async function ofmpPaintPreview(src) {
+        const ph = document.querySelector('#ofb-row .ofpv-mp .ph');
+        if (!ph) return;
+        let img = src;
+        if (!img) { try { img = await getImageFromDB('ofmp_img'); } catch (e) {} }
+        if (img) { ph.style.backgroundImage = 'url(' + img + ')'; ph.style.backgroundSize = 'cover'; ph.style.backgroundPosition = 'center'; }
     }
 
     function initOfflineBeauty() {
@@ -8664,6 +8682,20 @@
     }
     function openBlog() { renderBlogPage(); openScreen('blog-screen'); try { initXyBeauty(); renderXyBeautyStrip(); } catch (e) { console.warn(e); } }
 
+    document.getElementById('ofmp-hero-upload').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = async function (event) {
+                await saveImageToDB('ofmp_img', event.target.result);
+                const el = document.getElementById('ofmp-hero-img');
+                if (el) el.style.backgroundImage = 'url(' + event.target.result + ')';
+                try { ofmpPaintPreview(event.target.result); } catch (err) {}
+            };
+            reader.readAsDataURL(file);
+        }
+        this.value = '';
+    });
     document.getElementById('xyb-avatar-upload').addEventListener('change', function(e) {
         const file = e.target.files[0];
         if (file) {
@@ -23451,7 +23483,7 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 .ofmp-bar-btn svg circle { fill: #6b6b6b; stroke: none; }
 .ofmp-bar-lbl { font-size: 11px; font-weight: 800; letter-spacing: 3.6px; color: #6b6b6b; }
 #contact-offline-screen[data-beauty="mp"] .ofmp-hero { display: flex; align-items: center; gap: 18px; padding: 22px 20px 0; }
-.ofmp-hero-img { width: 126px; height: 126px; border-radius: 6px; background: #dedee0 center/cover no-repeat; flex: 0 0 auto; }
+.ofmp-hero-img { width: 126px; height: 126px; border-radius: 6px; background: #dedee0 center/cover no-repeat; flex: 0 0 auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ofmp-hero-txt { min-width: 0; }
 .ofmp-title { font-size: 19px; font-weight: 800; letter-spacing: -.2px; color: #2f2f2f; outline: none; }
 .ofmp-sub { margin-top: 9px; font-size: 12.5px; font-weight: 700; letter-spacing: .2px; color: #8b8b8b; outline: none; }
