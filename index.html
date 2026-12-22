@@ -609,23 +609,35 @@
     #music-app-screen .mu-empty-e { margin-top: 6px; font-size: 10.5px; letter-spacing: 1.6px; color: rgba(255,255,255,.62); }
     #music-app-screen .mw-tabempty { display: none; padding: 54px 20px; text-align: center; font-size: 13px; letter-spacing: .3px; color: rgba(255,255,255,.75); }
 
-    #music-app-screen .mw-search { position: absolute; left: 0; right: 0; top: 0; z-index: 8; padding: calc(var(--sat) + 10px) 14px 14px; border-radius: 0 0 22px 22px; background: rgba(244,244,246,.95); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 14px 34px rgba(0,0,0,.18); transform: translateY(-105%); transition: transform .3s cubic-bezier(.22,.7,.25,1); color: #111; }
+#music-app-screen .mw-search { position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; background: linear-gradient(180deg, #fdfdfe 0%, #f4f4f6 46%, #eaeaee 100%); color: #111; transform: translateY(101%); transition: transform .32s cubic-bezier(.22,.7,.25,1); }
     #music-app-screen .mw-search.open { transform: translateY(0); }
-    #music-app-screen .mw-search-head { display: flex; align-items: center; margin-bottom: 10px; }
-    #music-app-screen .mw-search-head .mw-ico { width: 28px; height: 28px; margin-left: auto; }
-    #music-app-screen .mw-search-head .mw-ico svg { stroke: #333; width: 17px; height: 17px; }
-    #music-app-screen .mw-search-title { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #8f8f95; }
-    #music-app-screen .mu-search-row { display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 6px 0 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px #ececef; }
+    #music-app-screen .mws-head { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: calc(var(--sat) + 4px) 14px 0; }
+    #music-app-screen .mws-back { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border: none; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    #music-app-screen .mws-back svg { width: 21px; height: 21px; fill: none; stroke: #111; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    #music-app-screen .mws-back:active { opacity: .5; }
+    #music-app-screen .mws-title { font-size: 17px; font-weight: 800; letter-spacing: 1.6px; color: #111; }
+    #music-app-screen .mws-brand { margin-left: auto; font-size: 8.5px; font-weight: 700; letter-spacing: 1.9px; color: #b6b6bc; }
+    #music-app-screen .mws-box { flex: 0 0 auto; display: flex; align-items: center; gap: 9px; margin: 15px 14px 0; height: 46px; padding: 0 6px 0 13px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px #ebebef, 0 8px 22px rgba(0,0,0,.05); }
     #music-app-screen .mu-search-ico { width: 15px; height: 15px; flex: 0 0 auto; fill: none; stroke: #9c9c9c; stroke-width: 2; stroke-linecap: round; }
-    #music-app-screen .music-gd-input { flex: 1 1 auto; min-width: 0; height: 100%; border: none; background: transparent; padding: 0; font-size: 14.5px; color: #111; outline: none; }
+    #music-app-screen .music-gd-input { flex: 1 1 auto; min-width: 0; height: 100%; border: none; background: transparent; padding: 0; font-size: 15px; color: #111; outline: none; -webkit-appearance: none; }
     #music-app-screen .music-gd-input::placeholder { color: #b0b0b4; }
-    #music-app-screen .music-gd-btn { flex: 0 0 auto; height: 32px; padding: 0 15px; border: none; border-radius: 999px; background: #111; color: #fff; font-size: 12.5px; font-weight: 650; letter-spacing: .3px; }
-    #music-app-screen .mu-src-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
-    #music-app-screen .music-gd-sources { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; overflow-x: auto; }
-    #music-app-screen .music-gd-source, #music-app-screen .music-gd-back, #music-app-screen .music-gd-fav-filter { flex-shrink: 0; border: none; border-radius: 999px; background: #e8e8ec; color: #76767c; font-size: 12px; font-weight: 600; letter-spacing: .2px; padding: 6px 12px; }
-    #music-app-screen .music-gd-source.active, #music-app-screen .music-gd-fav-filter.active { background: #111; color: #fff; }
-    #music-app-screen .music-gd-status { margin-top: 9px; min-height: 13px; font-size: 10.5px; letter-spacing: .2px; color: #90909a; }
-    #music-app-screen .music-gd-credit { margin-top: 2px; font-size: 9px; letter-spacing: .2px; color: #bcbcc2; }
+    #music-app-screen .music-gd-btn { flex: 0 0 auto; height: 34px; padding: 0 16px; border: none; border-radius: 999px; background: #111; color: #fff; font-family: inherit; font-size: 12.5px; font-weight: 650; letter-spacing: .3px; }
+    #music-app-screen .mws-meta { flex: 0 0 auto; padding: 10px 16px 0; }
+    #music-app-screen .music-gd-status { min-height: 13px; font-size: 11px; letter-spacing: .2px; line-height: 1.6; color: #8d8d95; }
+    #music-app-screen .music-gd-credit { margin-top: 4px; font-size: 8.5px; letter-spacing: .2px; color: #bcbcc2; }
+    #music-app-screen .mws-results { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; padding: 12px 14px 26px; }
+    #music-app-screen .mw-search .music-gd-item { background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.05); margin-bottom: 8px; padding: 8px 10px; border-radius: 14px; }
+    #music-app-screen .mw-search .music-gd-item:active { background: #fafafa; }
+    #music-app-screen .mw-search .music-gd-title { color: #111; font-weight: 650; }
+    #music-app-screen .mw-search .music-gd-sub { color: #8e8e94; }
+    #music-app-screen .mw-search .music-gd-cover { background-color: #f1f1f4; color: #c2c2c8; border-radius: 8px; }
+    #music-app-screen .mw-search .music-gd-play { border-color: #d8d8dd; }
+    #music-app-screen .mw-search .music-gd-play svg { fill: #111; }
+    #music-app-screen .mw-search .music-fav-btn { color: #c3c3c9; }
+    #music-app-screen .mw-search .music-fav-btn.faved { color: #111; }
+    #music-app-screen .mw-search .music-gd-empty { color: #9a9aa0; }
+    #music-app-screen .mw-search .music-gd-empty strong { color: #222 !important; }
+    #music-app-screen .mw-search .music-gd-more { background: #fff; border: 1px solid #e8e8ec; color: #555; }
 
     #music-app-screen .music-now-bar { position: relative; z-index: 3; flex: 0 0 auto; display: flex; align-items: center; gap: 10px; margin: 8px 10px 6px; padding: 6px 8px; border-radius: 13px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.30); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); cursor: pointer; min-height: 0; }
     #music-app-screen .music-now-bar.empty { opacity: 1; }
@@ -4063,24 +4075,23 @@
         </div>
 
         <div class="mw-search" id="mw-search">
-            <div class="mw-search-head">
-                <span class="mw-search-title">ONLINE SEARCH</span>
-                <button class="mw-ico" onclick="toggleMusicSearchPanel(false)" aria-label="关闭搜索">
-                    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            <div class="mws-head">
+                <button class="mws-back" onclick="toggleMusicSearchPanel(false)" aria-label="返回">
+                    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
                 </button>
+                <div class="mws-title">搜索</div>
+                <div class="mws-brand">GD MUSIC</div>
             </div>
-            <div class="mu-search-row">
+            <div class="mws-box">
                 <svg class="mu-search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
                 <input class="music-gd-input" id="music-gd-input" type="search" placeholder="搜索歌曲、歌手或专辑" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();searchGdMusic();}">
                 <button class="music-gd-btn" id="music-gd-btn" onclick="searchGdMusic()">搜索</button>
             </div>
-            <div class="mu-src-row">
-                <div class="music-gd-sources" id="music-gd-sources"></div>
-                <button class="music-gd-back" id="music-gd-back" onclick="exitGdSearch()">我的音乐</button>
-                <button class="music-gd-fav-filter" id="music-favorite-filter" onclick="toggleMusicFavoriteFilter()" aria-label="查看收藏"><span>收藏</span></button>
+            <div class="mws-meta">
+                <div class="music-gd-status" id="music-gd-status">输入歌名、歌手或专辑开始搜索</div>
+                <div class="music-gd-credit">Powered by GD音乐台(music.gdstudio.xyz) · 仅供学习</div>
             </div>
-            <div class="music-gd-status" id="music-gd-status">输入关键词开始搜索</div>
-            <div class="music-gd-credit">Powered by GD音乐台(music.gdstudio.xyz) · 仅供学习</div>
+            <div class="mws-results" id="mw-search-results"></div>
         </div>
 
         <div class="music-now-bar empty" id="music-now-bar" onclick="openNowPlayingDetail()">
@@ -4228,7 +4239,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.25</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.26</div>
         </div>
     </div>
 
@@ -4246,9 +4257,20 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.25 · 共 35 次改动</div>
+        <div class="chg-sub">v2.1 → v3.26 · 共 36 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.26</span></div>
+            <div class="chg-name">音乐搜索改成全屏，只走 GD 音乐台</div>
+            <ul class="chg-notes">
+                    <li>搜索不再是顶部下拉小面板，改成整屏搜索页：左上返回、标题、右上 GD MUSIC 标识</li>
+                    <li>搜索框独占一行，带搜索图标与黑色「搜索」键，回车也能搜，进入即聚焦弹出键盘</li>
+                    <li>只接入 GD 音乐聚合平台，去掉网易云 / JOOX 切换与「我的音乐」「收藏」那排按钮</li>
+                    <li>结果区是可滚动的白卡列表：封面、歌名、歌手与专辑、收藏心形、播放键，底部「加载更多」</li>
+                    <li>接口限流或维护时状态行直接给提示，页面不报错，重试仍可用</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.25</span></div>
             <div class="chg-name">编辑人设页提亮 + 年龄字段，聊天列表弹窗带头像</div>
@@ -6993,11 +7015,9 @@
     // ==========================================
     const GD_API_ENDPOINT = 'https://music-api.gdstudio.xyz/api.php';
     const GD_SOURCES = [
-        { value: 'netease', label: '网易云' },
-        { value: 'joox', label: 'JOOX' }
+        { value: 'netease', label: 'GD 音乐台' }
     ];
-    let gdSource = localStorage.getItem('music_gd_source') || 'netease';
-    if (!GD_SOURCES.some(s => s.value === gdSource)) gdSource = 'netease';
+    let gdSource = 'netease';
     let gdResults = [];
     let gdQuery = '';
     let gdPage = 1;
@@ -7222,16 +7242,16 @@
             gdQuery = query;
             gdResults = [];
             gdPage = 1;
-            gdMode = true;
+            gdMode = false;
             musicFavoriteMode = false;
             musicModeBeforeFavorites = false;
-            musicListOpen = true;
+            musicListOpen = false;
+            const box = document.getElementById('mw-search-results');
+            if (box) box.innerHTML = '<div class="music-gd-empty">正在搜索「' + escapeHtml(query) + '」…</div>';
         }
-        toggleMusicSearchPanel(false);
         const btn = document.getElementById('music-gd-btn');
         if (btn) { btn.disabled = true; btn.innerText = '搜索中'; }
-        renderGdSources();
-        updateGdStatus(`正在 ${gdSourceLabel(gdSource)} 搜索「${loadMore ? gdQuery : query}」…`);
+        updateGdStatus(`正在通过 GD 音乐台搜索「${loadMore ? gdQuery : query}」…`);
         try {
             const data = await gdJsonp({
                 types: 'search',
@@ -7252,17 +7272,17 @@
             }
             gdPage = page;
             gdHasMore = data.length === 8;
-            gdMode = true;
+            gdMode = false;
             if (gdResults.length) {
-                updateGdStatus(`${gdSourceLabel(gdSource)} · 找到 ${gdResults.length} 首歌`);
+                updateGdStatus(`GD 音乐台 · 找到 ${gdResults.length} 首歌`);
             } else {
-                updateGdStatus(gdSource === 'bilibili' ? 'B站没有找到，试试搜歌手名或合集名' : '没有找到歌曲，换个关键词试试');
+                updateGdStatus('没有找到歌曲，换个关键词试试');
             }
-            await renderMusicAppData();
+            refreshMusicSearchResults();
             loadGdCovers(mapped);
         } catch (e) {
             if (seq === gdSearchSeq) {
-                updateGdStatus('GD 搜索失败，可能是网络或接口限流，稍后再试');
+                updateGdStatus('GD 音乐台暂时连不上（接口限流或维护），稍后再点搜索');
             }
         } finally {
             if (seq === gdSearchSeq) {
@@ -7858,13 +7878,28 @@
         }, 90);
     }
 
+    function refreshMusicSearchResults() {
+        const box = document.getElementById('mw-search-results');
+        if (!box) return;
+        if (!gdResults.length) {
+            box.innerHTML = '<div class="music-gd-empty"><strong>搜索 GD 音乐台</strong><br>输入歌名、歌手或专辑，按键盘上的搜索键。</div>';
+            return;
+        }
+        renderGdResults(box);
+    }
+
     function toggleMusicSearchPanel(open) {
         const el = document.getElementById('mw-search');
         if (!el) return;
         const willOpen = typeof open === 'boolean' ? open : !el.classList.contains('open');
         el.classList.toggle('open', willOpen);
         if (willOpen) {
-            setTimeout(() => { const i = document.getElementById('music-gd-input'); if (i) i.focus(); }, 280);
+            if (!gdResults.length && !gdQuery) updateGdStatus('');
+            refreshMusicSearchResults();
+            setTimeout(() => { const i = document.getElementById('music-gd-input'); if (i && !gdResults.length) i.focus(); }, 300);
+        } else {
+            const i = document.getElementById('music-gd-input');
+            if (i) i.blur();
         }
     }
 
