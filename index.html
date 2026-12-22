@@ -508,82 +508,146 @@
     .cl-remark { font-size: 16px; font-weight: 600; color: #1c1c1e; margin-bottom: 4px; }
     .cl-sub { font-size: 13px; color: #8e8e93; display: flex; align-items: center; gap: 4px; }
 
-    /* --- 音乐 App 卡片风重绘 --- */
-    #music-app-screen .music-main-view { padding: 0; overflow: hidden; }
-    #music-app-screen .mu-head { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 8px) 16px 0; }
-    #music-app-screen .mu-icon { width: 38px; height: 38px; border-radius: 50%; background: #f4f4f5; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    #music-app-screen .mu-icon:active { transform: scale(.94); }
-    #music-app-screen .mu-icon svg { width: 18px; height: 18px; fill: none; stroke: #111; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    #music-app-screen .mu-title { font-size: 23px; font-weight: 800; letter-spacing: -0.2px; color: #111; }
-    #music-app-screen .mu-add { font-size: 12px; font-weight: 700; letter-spacing: .2px; color: #111; background: #f4f4f5; padding: 8px 13px; border-radius: 999px; cursor: pointer; }
-    #music-app-screen .mu-add:active { transform: scale(.96); }
-    #music-app-screen .mu-kicker { display: flex; align-items: baseline; justify-content: space-between; padding: 10px 20px 4px; }
-    #music-app-screen .mu-kicker-t { font-size: 12px; font-weight: 600; letter-spacing: .2px; color: #a2a2a2; }
-    #music-app-screen .mu-count { font-size: 11px; font-weight: 600; letter-spacing: .2px; color: #b6b6b6; }
-    #music-app-screen .mu-rule { display: none; }
-    #music-app-screen .mu-body { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; padding: 0 16px 26px; }
+    /* --- 音乐 App：我的主页（蕾丝灰调）1:1 复刻 --- */
+    #music-app-screen { background: #c8c8c8; }
+    #music-app-screen .music-main-view { position: relative; flex: 1 1 auto; padding: 0; overflow: hidden; color: #fff; display: flex; flex-direction: column; }
+    #music-app-screen .mw-bg { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+    #music-app-screen .mw-bg::before { content: ''; position: absolute; inset: -12%; background:
+        radial-gradient(46% 24% at 50% 10%, rgba(255,255,255,.62), rgba(255,255,255,0) 66%),
+        radial-gradient(44% 28% at 12% 24%, rgba(255,255,255,.5), rgba(255,255,255,0) 72%),
+        radial-gradient(52% 36% at 90% 48%, rgba(255,255,255,.42), rgba(255,255,255,0) 74%),
+        radial-gradient(70% 38% at 48% 100%, rgba(0,0,0,.12), rgba(0,0,0,0) 72%),
+        linear-gradient(176deg, #d4d4d4 0%, #c7c7c7 40%, #bababa 72%, #adadad 100%); }
+    #music-app-screen .mw-bg::after { content: ''; position: absolute; inset: -6%; background: repeating-linear-gradient(94deg, rgba(255,255,255,0) 0 34px, rgba(255,255,255,.30) 34px 44px, rgba(255,255,255,0) 44px 78px); filter: blur(14px); opacity: .75; }
+    #music-app-screen .mw-lace { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-image: url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2730%27%20height=%2718%27%20viewBox=%270%200%2030%2018%27%3E%3Cpath%20d=%27M0%2018a15%2015%200%200%201%2030%200z%27%20fill=%27%23ffffff%27%20opacity=%270.30%27/%3E%3Cpath%20d=%27M0%2018a15%2015%200%200%201%2030%200%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%270.9%27%20opacity=%270.95%27/%3E%3Ccircle%20cx=%2715%27%20cy=%276%27%20r=%271.6%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%270.9%27%20opacity=%270.9%27/%3E%3Ccircle%20cx=%270%27%20cy=%276%27%20r=%271.6%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%270.9%27%20opacity=%270.9%27/%3E%3Ccircle%20cx=%2730%27%20cy=%276%27%20r=%271.6%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%270.9%27%20opacity=%270.9%27/%3E%3C/svg%3E); background-image: url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2746%27%20height=%2726%27%20viewBox=%270%200%2046%2026%27%3E%3Cpath%20d=%27M0%2026a23%2023%200%200%201%2046%200z%27%20fill=%27%23ffffff%27%20opacity=%270.34%27/%3E%3Cpath%20d=%27M0%2026a23%2023%200%200%201%2046%200%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%271%27%20opacity=%270.85%27/%3E%3Ccircle%20cx=%2723%27%20cy=%279%27%20r=%272.4%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%271%27%20opacity=%270.8%27/%3E%3Ccircle%20cx=%270%27%20cy=%279%27%20r=%272.4%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%271%27%20opacity=%270.8%27/%3E%3Ccircle%20cx=%2746%27%20cy=%279%27%20r=%272.4%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%271%27%20opacity=%270.8%27/%3E%3C/svg%3E); background-repeat: repeat-x; background-size: 30px 18px; opacity: .5; filter: blur(.2px); pointer-events: none; }
+    #music-app-screen .mw-lace.a { inset: 0; background-size: 34px 20px; opacity: .13; }
+    #music-app-screen .mw-lace.b { inset: 0; background-size: 34px 20px; background-position: 17px 11px; opacity: .07; }
 
-    #music-app-screen .mu-search { background: #f6f6f7; border-radius: 20px; padding: 12px 14px 14px; margin-top: 14px; }
-    #music-app-screen .mu-search-row { display: flex; align-items: center; gap: 9px; }
+    #music-app-screen .mw-top { position: relative; z-index: 4; flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 6px) 16px 0; }
+    #music-app-screen .mw-ico { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; background: none; border: none; padding: 0; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    #music-app-screen .mw-ico:active { opacity: .55; }
+    #music-app-screen .mw-ico svg { width: 21px; height: 21px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #music-app-screen .mw-ico.dots svg { fill: #fff; stroke: none; }
+    #music-app-screen .mw-top-add { position: absolute; left: 50%; transform: translateX(-50%); font-size: 13.5px; font-weight: 500; letter-spacing: .3px; color: rgba(255,255,255,.96); white-space: nowrap; cursor: pointer; text-shadow: 0 1px 6px rgba(0,0,0,.16); }
+    #music-app-screen .mw-top-add:active { opacity: .6; }
+
+    #music-app-screen .mw-scroll { position: relative; z-index: 2; flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; padding: 0 0 12px; }
+
+    #music-app-screen .mw-hero { position: relative; padding: 4px 0 0; text-align: center; }
+    #music-app-screen .mw-avatar-wrap { position: relative; width: 100px; height: 100px; margin: 0 auto; }
+    #music-app-screen .mw-avatar-wrap::before { content: ''; position: absolute; inset: 0; background-image: url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20132%20132%27%3E%3Ccircle%20cx=%27124.0%27%20cy=%2766.0%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%27123.4%27%20cy=%2774.3%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%27121.7%27%20cy=%2782.3%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%27118.8%27%20cy=%2790.1%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%27114.8%27%20cy=%2797.4%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%27109.8%27%20cy=%27104.0%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%27104.0%27%20cy=%27109.8%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2797.4%27%20cy=%27114.8%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2790.1%27%20cy=%27118.8%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2782.3%27%20cy=%27121.7%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2774.3%27%20cy=%27123.4%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2766.0%27%20cy=%27124.0%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2757.7%27%20cy=%27123.4%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2749.7%27%20cy=%27121.7%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2741.9%27%20cy=%27118.8%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2734.6%27%20cy=%27114.8%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2728.0%27%20cy=%27109.8%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2722.2%27%20cy=%27104.0%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2717.2%27%20cy=%2797.4%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2713.2%27%20cy=%2790.1%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2710.3%27%20cy=%2782.3%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%278.6%27%20cy=%2774.3%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%278.0%27%20cy=%2766.0%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%278.6%27%20cy=%2757.7%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2710.3%27%20cy=%2749.7%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2713.2%27%20cy=%2741.9%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2717.2%27%20cy=%2734.6%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2722.2%27%20cy=%2728.0%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2728.0%27%20cy=%2722.2%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2734.6%27%20cy=%2717.2%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2741.9%27%20cy=%2713.2%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2749.7%27%20cy=%2710.3%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2757.7%27%20cy=%278.6%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2766.0%27%20cy=%278.0%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2774.3%27%20cy=%278.6%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2782.3%27%20cy=%2710.3%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2790.1%27%20cy=%2713.2%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2797.4%27%20cy=%2717.2%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%27104.0%27%20cy=%2722.2%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%27109.8%27%20cy=%2728.0%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%27114.8%27%20cy=%2734.6%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%27118.8%27%20cy=%2741.9%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%27121.7%27%20cy=%2749.7%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%27123.4%27%20cy=%2757.7%27%20r=%274.3%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%2766%27%20cy=%2766%27%20r=%2752%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%271.5%27%20stroke-dasharray=%272%204.4%27/%3E%3Ccircle%20cx=%2766%27%20cy=%2766%27%20r=%2748.5%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%270.8%27%20opacity=%270.8%27/%3E%3Ccircle%20cx=%2766%27%20cy=%2766%27%20r=%2754.5%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%270.7%27%20opacity=%270.7%27/%3E%3C/svg%3E); background-size: 100% 100%; background-repeat: no-repeat; opacity: 1; filter: drop-shadow(0 1px 2px rgba(0,0,0,.10)); }
+    #music-app-screen .mw-halo { position: absolute; top: -12px; left: 50%; width: 38px; height: 13px; margin-left: -19px; border: 1.4px solid rgba(255,255,255,.95); border-radius: 50%; box-shadow: 0 0 7px rgba(255,255,255,.65); }
+    #music-app-screen .mw-avatar { position: absolute; left: 13px; top: 13px; width: 74px; height: 74px; border-radius: 50%; background-color: #f2f2f2; background-image: radial-gradient(circle at 50% 38%, #fbfbfb 0%, #eeeeee 52%, #dcdcdc 100%), url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2730%27%20height=%2718%27%20viewBox=%270%200%2030%2018%27%3E%3Cpath%20d=%27M0%2018a15%2015%200%200%201%2030%200z%27%20fill=%27%23ffffff%27%20opacity=%270.30%27/%3E%3Cpath%20d=%27M0%2018a15%2015%200%200%201%2030%200%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%270.9%27%20opacity=%270.95%27/%3E%3Ccircle%20cx=%2715%27%20cy=%276%27%20r=%271.6%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%270.9%27%20opacity=%270.9%27/%3E%3Ccircle%20cx=%270%27%20cy=%276%27%20r=%271.6%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%270.9%27%20opacity=%270.9%27/%3E%3Ccircle%20cx=%2730%27%20cy=%276%27%20r=%271.6%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%270.9%27%20opacity=%270.9%27/%3E%3C/svg%3E); background-size: cover, 28px 17px; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; color: #c2c2c2; font-size: 23px; overflow: hidden; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255,255,255,.95), 0 8px 22px rgba(0,0,0,.12); }
+    #music-app-screen .mw-avatar:active { transform: scale(.985); }
+    #music-app-screen .mw-name-row { margin-top: 9px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    #music-app-screen .mw-name { font-size: 25px; font-weight: 700; letter-spacing: .6px; color: #fff; outline: none; text-shadow: 0 1px 10px rgba(0,0,0,.20); }
+    #music-app-screen .mw-badge { font-size: 10.5px; font-weight: 600; letter-spacing: .3px; padding: 4px 8px; border-radius: 7px; background: rgba(30,30,30,.72); color: #f3f3f3; white-space: nowrap; }
+    #music-app-screen .mw-script { margin-top: 3px; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 15px; letter-spacing: 1.1px; color: rgba(255,255,255,.9); }
+    #music-app-screen .mw-script-big { margin-top: 2px; font-family: "Snell Roundhand", "Apple Chancery", "Segoe Script", "Brush Script MT", cursive; font-size: 42px; line-height: 1.06; letter-spacing: 1px; color: rgba(255,255,255,.58); text-shadow: 0 2px 20px rgba(255,255,255,.45); }
+    #music-app-screen .mw-stats { position: relative; z-index: 2; margin-top: -6px; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 12.5px; letter-spacing: .2px; color: rgba(255,255,255,.94); text-shadow: 0 1px 6px rgba(0,0,0,.16); }
+    #music-app-screen .mw-stats span { white-space: nowrap; }
+
+    #music-app-screen .mw-chips { display: flex; gap: 7px; padding: 16px 12px 0; }
+    #music-app-screen .mw-chip { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 5px; height: 37px; padding: 0 6px; border: 1px solid rgba(255,255,255,.45); border-radius: 9px; background: rgba(255,255,255,.42); box-shadow: 0 2px 8px rgba(0,0,0,.04); -webkit-backdrop-filter: blur(10px) saturate(120%); backdrop-filter: blur(10px) saturate(120%); color: #fff; font-size: 13px; font-weight: 550; letter-spacing: .2px; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    #music-app-screen .mw-chip:active { background: rgba(255,255,255,.46); }
+    #music-app-screen .mw-chip svg { width: 14px; height: 14px; flex: 0 0 auto; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    #music-app-screen .mw-chip.square { flex: 0 0 37px; width: 37px; padding: 0; }
+
+    #music-app-screen .music-decorations-row { display: flex; gap: 9px; padding: 14px 12px 0; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+    #music-app-screen .music-decoration-item { width: 72px; min-width: 72px; }
+    #music-app-screen .music-decoration-cover { width: 72px; height: 92px; border-radius: 3px; background-color: rgba(255,255,255,.52); background-size: cover; background-position: center; box-shadow: 0 2px 8px rgba(0,0,0,.10); cursor: pointer; }
+    #music-app-screen .music-decoration-cover:active { opacity: .85; }
+    #music-app-screen .music-decoration-title { margin-top: 5px; padding: 4px 2px; border-radius: 3px; background: rgba(255,255,255,.32); color: #fff; font-size: 11px; letter-spacing: .2px; text-align: center; word-break: break-all; outline: none; text-shadow: 0 1px 3px rgba(0,0,0,.16); }
+
+    #music-app-screen .mw-tabs { display: flex; justify-content: center; gap: 52px; margin-top: 18px; padding: 0 12px; }
+    #music-app-screen .mw-tab { position: relative; padding-bottom: 9px; font-size: 16px; letter-spacing: .3px; color: rgba(255,255,255,.66); cursor: pointer; }
+    #music-app-screen .mw-tab.active { color: #fff; font-weight: 650; }
+    #music-app-screen .mw-tab.active::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 28px; height: 2px; margin-left: -14px; border-radius: 2px; background: #fff; }
+
+    #music-app-screen .mw-subrow { display: flex; align-items: center; gap: 12px; padding: 12px 16px 2px; font-size: 13px; color: rgba(255,255,255,.9); }
+    #music-app-screen .mw-subrow .mw-lock { display: flex; align-items: center; gap: 4px; }
+    #music-app-screen .mw-subrow svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    #music-app-screen .mw-subrow .spacer { flex: 1 1 auto; }
+    #music-app-screen #mw-created { color: #fff; font-size: 13px; font-weight: 550; }
+    #music-app-screen .mw-subrow .mw-subico { display: flex; align-items: center; cursor: pointer; }
+
+    #music-app-screen .mw-playlists { padding: 2px 12px 0; }
+    #music-app-screen .mw-pl { display: flex; align-items: center; gap: 12px; padding: 7px 4px; border-radius: 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    #music-app-screen .mw-pl:active { background: rgba(255,255,255,.14); }
+    #music-app-screen .mw-pl-cover { width: 46px; height: 46px; flex: 0 0 auto; border-radius: 5px; background-color: rgba(255,255,255,.5); background-size: cover; background-position: center; }
+    #music-app-screen .mw-pl-info { flex: 1 1 auto; min-width: 0; }
+    #music-app-screen .mw-pl-title { font-size: 16px; font-weight: 550; letter-spacing: .2px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #music-app-screen .mw-pl-sub { margin-top: 4px; font-size: 11.5px; color: rgba(255,255,255,.72); }
+    #music-app-screen .mw-pl-menu { flex: 0 0 auto; display: flex; align-items: center; opacity: .8; }
+    #music-app-screen .mw-pl-menu svg { width: 17px; height: 17px; fill: #fff; stroke: none; }
+
+    #music-app-screen .mw-listhead { display: none; align-items: center; gap: 6px; padding: 10px 12px 4px; }
+    #music-app-screen .mw-listhead .t { font-size: 15px; font-weight: 650; color: #fff; }
+    #music-app-screen .mw-listhead .n { margin-left: auto; font-size: 11.5px; color: rgba(255,255,255,.72); }
+
+    #music-app-screen .music-song-list { display: block; padding: 2px 12px 0; overflow: visible; }
+    #music-app-screen .music-song-swipe-wrapper { position: relative; overflow: hidden; margin-bottom: 7px; border-radius: 10px; background: rgba(255,255,255,.18); }
+    #music-app-screen .music-song-item { display: flex; align-items: center; padding: 7px 10px; background: transparent; }
+    #music-app-screen .music-song-cover { width: 44px; height: 44px; flex: 0 0 auto; margin-right: 11px; border-radius: 4px; background-color: rgba(255,255,255,.5); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.8); font-size: 15px; }
+    #music-app-screen .music-song-info { flex: 1 1 auto; min-width: 0; }
+    #music-app-screen .music-song-title { font-size: 15px; font-weight: 600; letter-spacing: .1px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #music-app-screen .music-song-artist { margin-top: 3px; font-size: 11px; color: rgba(255,255,255,.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #music-app-screen .music-fav-btn { color: rgba(255,255,255,.55); flex: 0 0 auto; }
+    #music-app-screen .music-fav-btn.faved { color: #fff; }
+    #music-app-screen .music-song-delete-btn { top: 5px; bottom: 5px; right: 5px; width: 68px; border-radius: 8px; background: #e2603c; color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .16s; }
+    #music-app-screen .music-song-item.swiped + .music-song-delete-btn { opacity: 1; }
+
+    #music-app-screen .music-gd-item { display: flex; align-items: center; gap: 11px; margin-bottom: 7px; padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,.18); }
+    #music-app-screen .music-gd-item:active { opacity: .85; }
+    #music-app-screen .music-gd-cover { width: 44px; height: 44px; flex: 0 0 auto; border-radius: 4px; background-color: rgba(255,255,255,.5); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.85); font-size: 15px; }
+    #music-app-screen .music-gd-info { flex: 1 1 auto; min-width: 0; }
+    #music-app-screen .music-gd-title { font-size: 15px; font-weight: 600; letter-spacing: .1px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #music-app-screen .music-gd-sub { margin-top: 3px; font-size: 11px; color: rgba(255,255,255,.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #music-app-screen .music-gd-play { width: 28px; height: 28px; flex: 0 0 auto; border-radius: 50%; border: 1.3px solid rgba(255,255,255,.85); display: flex; align-items: center; justify-content: center; }
+    #music-app-screen .music-gd-play svg { width: 10px; height: 10px; fill: #fff; }
+    #music-app-screen .music-gd-more { width: 100%; margin: 6px 0; padding: 10px 0; border: 1px solid rgba(255,255,255,.42); border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; font-size: 12.5px; font-weight: 600; }
+    #music-app-screen .music-gd-empty, #music-app-screen .mu-empty { padding: 34px 20px; text-align: center; font-size: 12.5px; line-height: 1.75; color: rgba(255,255,255,.8); }
+    #music-app-screen .music-gd-empty strong { color: #fff !important; font-weight: 600; }
+    #music-app-screen .mu-empty-t { font-size: 14px; font-weight: 600; color: #fff; }
+    #music-app-screen .mu-empty-e { margin-top: 6px; font-size: 10.5px; letter-spacing: 1.6px; color: rgba(255,255,255,.62); }
+    #music-app-screen .mw-tabempty { display: none; padding: 54px 20px; text-align: center; font-size: 13px; letter-spacing: .3px; color: rgba(255,255,255,.75); }
+
+    #music-app-screen .mw-search { position: absolute; left: 0; right: 0; top: 0; z-index: 8; padding: calc(var(--sat) + 10px) 14px 14px; border-radius: 0 0 22px 22px; background: rgba(244,244,246,.95); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 14px 34px rgba(0,0,0,.18); transform: translateY(-105%); transition: transform .3s cubic-bezier(.22,.7,.25,1); color: #111; }
+    #music-app-screen .mw-search.open { transform: translateY(0); }
+    #music-app-screen .mw-search-head { display: flex; align-items: center; margin-bottom: 10px; }
+    #music-app-screen .mw-search-head .mw-ico { width: 28px; height: 28px; margin-left: auto; }
+    #music-app-screen .mw-search-head .mw-ico svg { stroke: #333; width: 17px; height: 17px; }
+    #music-app-screen .mw-search-title { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #8f8f95; }
+    #music-app-screen .mu-search-row { display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 6px 0 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px #ececef; }
     #music-app-screen .mu-search-ico { width: 15px; height: 15px; flex: 0 0 auto; fill: none; stroke: #9c9c9c; stroke-width: 2; stroke-linecap: round; }
-    #music-app-screen .music-gd-input { flex: 1 1 auto; min-width: 0; height: 30px; border: none; background: transparent; padding: 0; font-size: 14.5px; font-weight: 500; color: #111; outline: none; }
-    #music-app-screen .music-gd-input::placeholder { color: #a9a9a9; font-weight: 400; }
-    #music-app-screen .music-gd-btn { flex: 0 0 auto; height: 32px; border: none; border-radius: 999px; background: #E2603C; color: #fff; font-size: 12.5px; font-weight: 700; letter-spacing: .3px; padding: 0 16px; box-shadow: 0 4px 12px rgba(226,96,60,.28); }
-    #music-app-screen .music-gd-btn:active { transform: scale(.96); opacity: .9; }
-    #music-app-screen .mu-src-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+    #music-app-screen .music-gd-input { flex: 1 1 auto; min-width: 0; height: 100%; border: none; background: transparent; padding: 0; font-size: 14.5px; color: #111; outline: none; }
+    #music-app-screen .music-gd-input::placeholder { color: #b0b0b4; }
+    #music-app-screen .music-gd-btn { flex: 0 0 auto; height: 32px; padding: 0 15px; border: none; border-radius: 999px; background: #111; color: #fff; font-size: 12.5px; font-weight: 650; letter-spacing: .3px; }
+    #music-app-screen .mu-src-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
     #music-app-screen .music-gd-sources { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; overflow-x: auto; }
-    #music-app-screen .music-gd-source { flex-shrink: 0; border: none; border-radius: 999px; background: #ececee; color: #7d7d80; font-size: 12px; font-weight: 650; letter-spacing: .2px; padding: 6px 13px; }
-    #music-app-screen .music-gd-source.active { background: #111; color: #fff; }
-    #music-app-screen .music-gd-back { flex-shrink: 0; border: none; border-radius: 999px; background: #ececee; color: #7d7d80; font-size: 12px; font-weight: 650; padding: 6px 13px; }
-    #music-app-screen .music-gd-fav-filter { flex-shrink: 0; border: none; border-radius: 999px; background: #ececee; color: #7d7d80; font-size: 12px; font-weight: 650; padding: 6px 13px; }
-    #music-app-screen .music-gd-fav-filter.active { background: #E2603C; color: #fff; padding: 6px 13px; }
-    #music-app-screen .music-gd-status { margin-top: 11px; min-height: 14px; font-size: 10.5px; letter-spacing: .2px; color: #9e9ea3; }
-    #music-app-screen .music-gd-credit { margin-top: 2px; font-size: 9px; letter-spacing: .2px; color: #c2c2c6; }
+    #music-app-screen .music-gd-source, #music-app-screen .music-gd-back, #music-app-screen .music-gd-fav-filter { flex-shrink: 0; border: none; border-radius: 999px; background: #e8e8ec; color: #76767c; font-size: 12px; font-weight: 600; letter-spacing: .2px; padding: 6px 12px; }
+    #music-app-screen .music-gd-source.active, #music-app-screen .music-gd-fav-filter.active { background: #111; color: #fff; }
+    #music-app-screen .music-gd-status { margin-top: 9px; min-height: 13px; font-size: 10.5px; letter-spacing: .2px; color: #90909a; }
+    #music-app-screen .music-gd-credit { margin-top: 2px; font-size: 9px; letter-spacing: .2px; color: #bcbcc2; }
 
-    #music-app-screen .mu-sec { display: flex; align-items: baseline; justify-content: space-between; margin: 22px 4px 12px; padding: 0; border: none; }
-    #music-app-screen .mu-sec-t { font-size: 17px; font-weight: 800; letter-spacing: -.1px; color: #111; }
-    #music-app-screen .mu-sec-e { display: none; }
-
-    #music-app-screen .music-decorations-row { display: flex; gap: 12px; padding: 0 0 4px; overflow-x: auto; }
-    #music-app-screen .music-decoration-item { width: 124px; min-width: 124px; display: flex; flex-direction: column; }
-    #music-app-screen .music-decoration-cover { width: 124px; height: 156px; border-radius: 18px; background-color: #ededf0; background-size: cover; background-position: center; margin-bottom: 9px; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
-    #music-app-screen .music-decoration-cover:active { transform: scale(.98); }
-    #music-app-screen .music-decoration-title { font-size: 13px; font-weight: 650; letter-spacing: .1px; color: #111; line-height: 1.35; word-break: break-all; padding-left: 2px; }
-
-    #music-app-screen .music-song-list { display: block; padding: 0; overflow: visible; }
-    #music-app-screen .music-song-swipe-wrapper { border-radius: 18px; background: #ffffff; margin-bottom: 10px; border: none; box-shadow: 0 4px 16px rgba(0,0,0,.06); }
-    #music-app-screen .music-song-item { border-radius: 18px; background: #ffffff; padding: 10px 12px; }
-    #music-app-screen .music-song-cover { width: 52px; height: 52px; border-radius: 12px; background-color: #ededf0; box-shadow: none; margin-right: 13px; }
-    #music-app-screen .music-song-title { font-size: 16px; font-weight: 700; letter-spacing: -.1px; }
-    #music-app-screen .music-song-artist { font-size: 11.5px; letter-spacing: .1px; color: #9e9ea3; margin-top: 3px; }
-    #music-app-screen .music-song-delete-btn { top: 6px; bottom: 6px; right: 6px; width: 74px; border-radius: 14px; background: #E2603C; color: #fff; font-size: 12px; font-weight: 650; letter-spacing: .3px; }
-
-    #music-app-screen .music-gd-item { border-radius: 18px; background: #ffffff; box-shadow: 0 4px 16px rgba(0,0,0,.06); padding: 10px 12px; margin-bottom: 10px; border: none; gap: 13px; }
-    #music-app-screen .music-gd-item:active { transform: scale(.99); opacity: .92; }
-    #music-app-screen .music-gd-cover { width: 50px; height: 50px; border-radius: 12px; background-color: #ededf0; box-shadow: none; font-size: 15px; color: #b0b0b6; }
-    #music-app-screen .music-gd-title { font-size: 15px; font-weight: 700; letter-spacing: -.1px; }
-    #music-app-screen .music-gd-sub { font-size: 11.5px; letter-spacing: .1px; color: #9e9ea3; margin-top: 3px; }
-    #music-app-screen .music-gd-play { width: 30px; height: 30px; border-radius: 50%; background: #E2603C; box-shadow: 0 3px 10px rgba(226,96,60,.3); color: #fff; }
-    #music-app-screen .music-gd-play svg { width: 11px; height: 11px; }
-    #music-app-screen .music-fav-btn { color: #d0d0d4; }
-    #music-app-screen .music-fav-btn.faved { color: #E2603C; }
-    #music-app-screen .music-gd-more { border: none; border-radius: 14px; background: #f4f4f5; color: #111; font-size: 12.5px; font-weight: 700; letter-spacing: .2px; padding: 13px 0; margin: 4px 0 6px; }
-    #music-app-screen .music-gd-empty { padding: 34px 0; font-size: 12.5px; letter-spacing: .2px; color: #9e9ea3; }
-
-    #music-app-screen .mu-empty { padding: 46px 0 34px; text-align: center; }
-    #music-app-screen .mu-empty-t { font-size: 15px; font-weight: 700; letter-spacing: .2px; color: #8f8f95; }
-    #music-app-screen .mu-empty-e { margin-top: 7px; font-size: 11.5px; font-weight: 500; letter-spacing: .2px; color: #b8b8bd; }
-
-    #music-app-screen .music-now-bar { margin: 0 12px 10px; border-radius: 20px; background: #ffffff; border-top: none; box-shadow: 0 -2px 20px rgba(0,0,0,.07); padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); gap: 12px; min-height: 0; }
+    #music-app-screen .music-now-bar { position: relative; z-index: 3; flex: 0 0 auto; display: flex; align-items: center; gap: 10px; margin: 8px 10px 6px; padding: 6px 8px; border-radius: 13px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.30); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); cursor: pointer; min-height: 0; }
     #music-app-screen .music-now-bar.empty { opacity: 1; }
-    #music-app-screen .music-now-cover { width: 44px; height: 44px; border-radius: 12px; background-color: #ededf0; box-shadow: none; color: #b0b0b6; font-size: 15px; }
-    #music-app-screen .music-now-kicker { font-size: 9px; font-weight: 700; letter-spacing: .4px; color: #b0b0b6; }
-    #music-app-screen .music-now-title { font-size: 14px; font-weight: 700; letter-spacing: -.1px; }
-    #music-app-screen .music-now-artist { font-size: 11px; letter-spacing: .1px; color: #9e9ea3; }
-    #music-app-screen .music-now-play { width: 34px; height: 34px; background: #E2603C; box-shadow: 0 4px 12px rgba(226,96,60,.3); }
-    #music-app-screen .music-now-play svg { width: 13px; height: 13px; }
-    #music-app-screen .music-now-fav { color: #d0d0d4; }
-    #music-app-screen .music-now-fav.faved { color: #E2603C; }
+    #music-app-screen .music-now-cover { width: 42px; height: 42px; flex: 0 0 auto; border-radius: 50%; background-color: rgba(70,70,70,.5); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.9); font-size: 15px; overflow: hidden; }
+    #music-app-screen .music-now-info { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 4px; }
+    #music-app-screen .music-now-kicker { display: none; }
+    #music-app-screen .music-now-title { font-size: 14.5px; font-weight: 650; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #music-app-screen .music-now-artist { font-size: 12.5px; color: rgba(255,255,255,.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #music-app-screen .music-now-artist::before { content: " - "; }
+    #music-app-screen .music-now-bar.empty .music-now-artist { display: none; }
+    #music-app-screen .music-now-play { width: 32px; height: 32px; flex: 0 0 auto; border-radius: 50%; border: 1.4px solid rgba(255,255,255,.9); background: transparent; display: flex; align-items: center; justify-content: center; }
+    #music-app-screen .music-now-play svg { width: 13px; height: 13px; fill: #fff; }
+    #music-app-screen .music-now-list { width: 30px; height: 30px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; background: none; border: none; padding: 0; }
+    #music-app-screen .music-now-list svg { width: 19px; height: 19px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
+    #music-app-screen .music-now-fav { color: rgba(255,255,255,.85); }
+
+    #music-app-screen .mw-dock { position: relative; z-index: 3; flex: 0 0 auto; display: flex; align-items: center; justify-content: space-around; padding: 2px 6px calc(6px + env(safe-area-inset-bottom)); }
+    #music-app-screen .mw-dock span { padding: 6px 12px; font-size: 14px; letter-spacing: .5px; color: rgba(255,255,255,.62); cursor: pointer; }
+    #music-app-screen .mw-dock span.active { color: #fff; font-weight: 650; }
 
     /* --- 播放详情页卡片风 --- */
     #music-playing-screen { background: #ffffff; padding: calc(var(--sat) + 6px) 22px 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
@@ -1782,7 +1846,7 @@
     /* ==================================================== */
     /* 🌟 全新音乐 App (修复红色边缘) */
     /* ==================================================== */
-    #music-app-screen { background-color: #ffffff; z-index: 5500; padding: 0; display: none; flex-direction: column; overflow: hidden; }
+    #music-app-screen { background-color: #c8c8c8; z-index: 5500; padding: 0; display: none; flex-direction: column; overflow: hidden; }
     #music-app-screen.active { display: flex; }
     
     /* 顶部导航栏 */
@@ -3920,40 +3984,105 @@
 <div class="fullscreen-screen" id="music-app-screen" style="padding: 0;" data-inspector-id="html:3b8ecc51:149">
     <!-- 主界面 -->
     <div class="music-main-view" id="music-main-view">
-        <div class="mu-head">
-            <div class="mu-icon" onclick="closeScreen('music-app-screen')"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div>
-            <div class="music-card-title mu-title" contenteditable="false" ondblclick="this.contentEditable='true'; this.focus();" onblur="this.contentEditable='false'; saveMusicMainTitle(this.innerText)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">音乐</div>
-            <div class="mu-add" onclick="document.getElementById('music-audio-upload').click()">＋ MP3</div>
-        </div>
-        <div class="mu-kicker">
-            <span class="music-card-viewall mu-kicker-t" contenteditable="false" ondblclick="this.contentEditable='true'; this.focus();" onblur="this.contentEditable='false'; saveMusicViewAll(this.innerText)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">全部音乐</span>
-            <span class="mu-count" id="mu-count">0 首</span>
-        </div>
-        <div class="mu-rule"></div>
+        <div class="mw-bg"><div class="mw-lace a"></div><div class="mw-lace b"></div></div>
 
-        <div class="mu-body">
-            <div class="mu-search">
-                <div class="mu-search-row">
-                    <svg class="mu-search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
-                    <input class="music-gd-input" id="music-gd-input" type="search" placeholder="搜索歌曲、歌手或专辑" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();searchGdMusic();}">
-                    <button class="music-gd-btn" id="music-gd-btn" onclick="searchGdMusic()">搜索</button>
+        <div class="mw-top">
+            <button class="mw-ico" onclick="closeScreen('music-app-screen')" aria-label="返回梨汁机">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <div class="mw-top-add" onclick="document.getElementById('music-audio-upload').click()">＋ 上传歌曲</div>
+            <button class="mw-ico dots" onclick="toggleMusicSearchPanel(true)" aria-label="在线搜索">
+                <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+            </button>
+        </div>
+
+        <div class="mw-scroll" id="mw-scroll">
+            <div class="mw-hero">
+                <div class="mw-avatar-wrap">
+                    <div class="mw-halo"></div>
+                    <div class="mw-avatar" id="mu-avatar" onclick="document.getElementById('music-profile-upload').click()">♪</div>
                 </div>
-                <div class="mu-src-row">
-                    <div class="music-gd-sources" id="music-gd-sources"></div>
-                    <button class="music-gd-back" id="music-gd-back" onclick="exitGdSearch()">我的音乐</button>
-                    <button class="music-gd-fav-filter" id="music-favorite-filter" onclick="toggleMusicFavoriteFilter()" aria-label="查看收藏">
-                        <span>收藏</span>
-                    </button>
+                <div class="mw-name-row">
+                    <span class="music-card-title mw-name" id="mu-name" contenteditable="false" ondblclick="this.contentEditable='true'; this.focus();" onblur="this.contentEditable='false'; saveMusicMainTitle(this.innerText)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">我的音乐</span>
+                    <span class="mw-badge" id="mu-badge">♪ 0 首</span>
                 </div>
-                <div class="music-gd-status" id="music-gd-status">GD 在线 · 输入关键词开始搜索</div>
-                <div class="music-gd-credit">Powered by GD音乐台(music.gdstudio.xyz) · 仅供学习</div>
+                <div class="mw-script">DasSeinZumTode</div>
+                <div class="mw-script-big">Halfawake</div>
+                <div class="mw-stats">
+                    <span id="mu-count">0 首</span>
+                    <span id="mu-fav-count">0 收藏</span>
+                    <span id="mu-list-count">0 歌单</span>
+                </div>
             </div>
 
-            <div class="mu-sec" id="mu-slots-head"><span class="mu-sec-t">展示位</span><span class="mu-sec-e">SLOTS</span></div>
-            <div id="music-decorations-container" class="music-decorations-row"></div>
+            <div class="mw-chips">
+                <button class="mw-chip" onclick="openMusicList('all')">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>最近
+                </button>
+                <button class="mw-chip" onclick="document.getElementById('music-audio-upload').click()">
+                    <svg viewBox="0 0 24 24"><path d="M12 4v10M8.5 10.5L12 14l3.5-3.5M5 18h14"/></svg>本地
+                </button>
+                <button class="mw-chip" onclick="focusMusicShelf()">
+                    <svg viewBox="0 0 24 24"><path d="M12 4.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM4.8 9.2l7.2-2 7.2 2M12 8.9v6.6M8 20l1.4-6.2M16 20l-1.4-6.2"/></svg>装扮
+                </button>
+                <button class="mw-chip" onclick="toggleMusicFavoriteFilter()">
+                    <svg viewBox="0 0 24 24"><path d="M12 4.8l2.3 4.7 5.2.8-3.8 3.7.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 10.3l5.2-.8z"/></svg>收藏
+                </button>
+                <button class="mw-chip square" onclick="toggleMusicSearchPanel(true)" aria-label="更多">
+                    <svg viewBox="0 0 24 24"><rect x="5" y="5" width="5.6" height="5.6" rx="1.2"/><rect x="13.4" y="5" width="5.6" height="5.6" rx="1.2"/><rect x="5" y="13.4" width="5.6" height="5.6" rx="1.2"/><rect x="13.4" y="13.4" width="5.6" height="5.6" rx="1.2"/></svg>
+                </button>
+            </div>
 
-            <div class="mu-sec"><span class="mu-sec-t">曲目</span><span class="mu-sec-e">TRACKS</span></div>
-            <div id="music-song-list-container" class="music-song-list"></div>
+            <div id="music-decorations-container" class="music-decorations-row"></div>
+            <div class="mu-sec" id="mu-slots-head" style="display:none;"></div>
+
+            <div class="mw-tabs">
+                <div class="mw-tab active" data-tab="music" onclick="switchMusicTab('music')">音乐</div>
+                <div class="mw-tab" data-tab="podcast" onclick="switchMusicTab('podcast')">播客</div>
+                <div class="mw-tab" data-tab="note" onclick="switchMusicTab('note')">笔记</div>
+            </div>
+
+            <div class="mw-subrow" id="mw-subrow">
+                <span class="mw-lock"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9" rx="2.4"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5"/></svg>近期</span>
+                <span class="music-card-viewall" id="mw-created" style="cursor:default;">创建 0</span>
+                <span class="spacer"></span>
+                <span class="mw-subico" onclick="document.getElementById('music-audio-upload').click()"><svg viewBox="0 0 24 24"><path d="M12 4v10M8.5 10.5L12 14l3.5-3.5M5 18h14"/></svg></span>
+                <span class="mw-subico" onclick="toggleMusicSearchPanel(true)"><svg viewBox="0 0 24 24" style="fill:#fff;stroke:none;"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></span>
+            </div>
+
+            <div class="mw-playlists" id="mw-playlists"></div>
+
+            <div class="mw-listhead" id="mw-listhead">
+                <button class="mw-ico" style="width:26px;height:26px;" onclick="closeMusicList()" aria-label="返回">
+                    <svg viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M15 5l-7 7 7 7"/></svg>
+                </button>
+                <span class="t" id="mw-list-title">全部歌曲</span>
+                <span class="n" id="mw-list-count"></span>
+            </div>
+
+            <div id="music-song-list-container" class="music-song-list" style="display:none;"></div>
+            <div class="mw-tabempty" id="mw-tabempty"></div>
+        </div>
+
+        <div class="mw-search" id="mw-search">
+            <div class="mw-search-head">
+                <span class="mw-search-title">ONLINE SEARCH</span>
+                <button class="mw-ico" onclick="toggleMusicSearchPanel(false)" aria-label="关闭搜索">
+                    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+            <div class="mu-search-row">
+                <svg class="mu-search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
+                <input class="music-gd-input" id="music-gd-input" type="search" placeholder="搜索歌曲、歌手或专辑" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();searchGdMusic();}">
+                <button class="music-gd-btn" id="music-gd-btn" onclick="searchGdMusic()">搜索</button>
+            </div>
+            <div class="mu-src-row">
+                <div class="music-gd-sources" id="music-gd-sources"></div>
+                <button class="music-gd-back" id="music-gd-back" onclick="exitGdSearch()">我的音乐</button>
+                <button class="music-gd-fav-filter" id="music-favorite-filter" onclick="toggleMusicFavoriteFilter()" aria-label="查看收藏"><span>收藏</span></button>
+            </div>
+            <div class="music-gd-status" id="music-gd-status">输入关键词开始搜索</div>
+            <div class="music-gd-credit">Powered by GD音乐台(music.gdstudio.xyz) · 仅供学习</div>
         </div>
 
         <div class="music-now-bar empty" id="music-now-bar" onclick="openNowPlayingDetail()">
@@ -3963,13 +4092,23 @@
                 <div class="music-now-title" id="music-now-title">未在播放</div>
                 <div class="music-now-artist" id="music-now-artist">选择一首歌开始</div>
             </div>
-            <button class="music-now-fav" id="music-now-fav" onclick="event.stopPropagation();toggleCurrentFavorite()" aria-label="收藏当前歌曲" style="display:none;">
-                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            </button>
+            <button class="music-now-fav" id="music-now-fav" onclick="event.stopPropagation();toggleCurrentFavorite()" aria-label="收藏当前歌曲" style="display:none;"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
             <button class="music-now-play" id="music-now-play" onclick="event.stopPropagation();toggleNowPlaying()" aria-label="播放或暂停" style="display:none;">
                 <svg id="music-now-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </button>
+            <button class="music-now-list" onclick="event.stopPropagation();openMusicList('all')" aria-label="播放列表">
+                <svg viewBox="0 0 24 24"><path d="M4 7h11M4 12h11M4 17h7M18 9v7.2a2 2 0 1 1-1.6-2"/></svg>
+            </button>
         </div>
+
+        <div class="mw-dock" id="mw-dock">
+            <span data-dock="home" onclick="openMusicList('all')">首页</span>
+            <span data-dock="search" onclick="toggleMusicSearchPanel(true)">搜索</span>
+            <span data-dock="note" onclick="switchMusicTab('note')">笔记</span>
+            <span data-dock="mine" class="active" onclick="backToMusicHome()">我的</span>
+        </div>
+
+        <input type="file" id="music-profile-upload" accept="image/*" style="display:none;" onchange="onMusicProfileFile(this)">
     </div>
 
     <!-- 播放详情界面 (图五) -->
@@ -4091,7 +4230,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.22</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.23</div>
         </div>
     </div>
 
@@ -4109,9 +4248,21 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.22 · 共 32 次改动</div>
+        <div class="chg-sub">v2.1 → v3.23 · 共 33 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.23</span></div>
+            <div class="chg-name">音乐主页 1:1 复刻参考图</div>
+            <ul class="chg-notes">
+                    <li>整页改成蕾丝灰调的「我的」主页：左上菜单、居中上传、右上更多，顶栏结构照参考图</li>
+                    <li>头像外套蕾丝花边与光环，昵称可双击改，右侧显示歌曲数徽章；下方衬线花体字与统计行</li>
+                    <li>五个玻璃胶囊入口（最近 / 本地 / 装扮 / 收藏 / 更多），下方五张竖幅封面格，标题可双击改</li>
+                    <li>音乐 / 播客 / 笔记三页签、近期与创建数行、歌单列表（我喜欢的音乐、全部歌曲、五个封面歌单）</li>
+                    <li>悬浮圆形封面播放条 + 首页 / 搜索 / 笔记 / 我的 四格底栏</li>
+                    <li>在线搜索改为顶部下拉玻璃抽屉，结果与全部歌曲共用同一个列表区；空封面、空页签保持灰白占位</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.22</span></div>
             <div class="chg-name">音乐 App 改为白底卡片风</div>
@@ -6925,6 +7076,7 @@
     function exitGdSearch() {
         gdMode = false;
         musicFavoriteMode = false;
+        musicListOpen = false;
         gdSearchSeq++;
         const back = document.getElementById('music-gd-back');
         if (back) back.style.display = 'none';
@@ -7056,7 +7208,9 @@
             gdMode = true;
             musicFavoriteMode = false;
             musicModeBeforeFavorites = false;
+            musicListOpen = true;
         }
+        toggleMusicSearchPanel(false);
         const btn = document.getElementById('music-gd-btn');
         if (btn) { btn.disabled = true; btn.innerText = '搜索中'; }
         renderGdSources();
@@ -7292,8 +7446,11 @@
         musicFavoriteMode = !musicFavoriteMode;
         if (musicFavoriteMode) {
             musicModeBeforeFavorites = gdMode;
+            musicListOpen = true;
+            musicTab = 'music';
         } else {
             gdMode = musicModeBeforeFavorites;
+            musicListOpen = !!gdMode;
         }
         renderGdSources();
         updateGdStatus(musicFavoriteMode
@@ -7475,14 +7632,23 @@
     let isSeeking = false;
     
     let musicDecorations = safeParseJSON(localStorage.getItem('music_decorations'), []);
-    if (musicDecorations.length === 0) {
+    if (!Array.isArray(musicDecorations) || musicDecorations.length === 0) {
         musicDecorations = [
             { id: 'd1', text: '待添加', img: '' },
             { id: 'd2', text: '待添加', img: '' },
-            { id: 'd3', text: '待添加', img: '' }
+            { id: 'd3', text: '待添加', img: '' },
+            { id: 'd4', text: '待添加', img: '' },
+            { id: 'd5', text: '待添加', img: '' }
         ];
         localStorage.setItem('music_decorations', JSON.stringify(musicDecorations));
+    } else {
+        for (let i = musicDecorations.length + 1; i <= 5; i++) {
+            musicDecorations.push({ id: 'd' + i, text: '待添加', img: '' });
+        }
+        localStorage.setItem('music_decorations', JSON.stringify(musicDecorations));
     }
+    let musicListOpen = false;
+    let musicTab = 'music';
     let currentUploadingDecoIndex = -1;
 
     async function openMusicApp() {
@@ -7490,30 +7656,38 @@
         document.getElementById('music-playing-screen').classList.remove('active');
         gdMode = false;
         musicFavoriteMode = false;
+        musicListOpen = false;
+        musicTab = 'music';
         gdSearchSeq++;
         renderGdSources();
-        updateGdStatus('GD 在线 · 输入关键词开始搜索');
-        
-        const savedTitle = localStorage.getItem('music_main_title');
-        if(savedTitle && savedTitle !== 'Upcoming Trips') document.querySelector('.music-card-title').innerText = savedTitle;
-        const savedViewAll = localStorage.getItem('music_view_all');
-        if(savedViewAll && savedViewAll !== 'View all') document.querySelector('.music-card-viewall').innerText = savedViewAll;
-
+        updateGdStatus('输入关键词开始搜索');
+        toggleMusicSearchPanel(false);
+        switchMusicTab('music');
+        await initMusicProfile();
+        const sc = document.getElementById('mw-scroll');
+        if (sc) sc.scrollTop = 0;
         await renderMusicAppData();
         updateNowPlayingBar();
     }
 
     function updateMusicCount() {
-        const el = document.getElementById('mu-count');
-        if (!el) return;
         const n = (typeof musicList !== 'undefined' && musicList) ? musicList.length : 0;
-        el.innerText = n + ' 首';
+        let favN = 0;
+        try { favN = (typeof getFavoriteSongs === 'function') ? getFavoriteSongs().length : 0; } catch (e) { favN = 0; }
+        const lists = (typeof musicDecorations !== 'undefined' && musicDecorations) ? musicDecorations.length : 0;
+        const set = (id, text) => { const el = document.getElementById(id); if (el) el.innerText = text; };
+        set('mu-count', n + ' 首');
+        set('mu-badge', '♪ ' + n + ' 首');
+        set('mu-fav-count', favN + ' 收藏');
+        set('mu-list-count', lists + ' 歌单');
+        set('mw-created', '创建 ' + lists);
     }
 
     function saveMusicMainTitle(val) {
-        val = val.trim() || 'Upcoming Trips';
-        document.querySelector('.music-card-title').innerText = val;
-        localStorage.setItem('music_main_title', val);
+        val = val.trim() || '我的音乐';
+        const el = document.getElementById('mu-name');
+        if (el) el.innerText = val;
+        localStorage.setItem('music_profile_name', val);
     }
     function saveMusicViewAll(val) {
         val = val.trim() || 'View all';
@@ -7525,12 +7699,200 @@
         document.querySelector('.playing-title-main').innerText = val;
     }
 
-    async function renderMusicAppData() {
+    function musicDotsMarkup() {
+        return '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>';
+    }
+
+    async function renderMusicPlaylists() {
+        const box = document.getElementById('mw-playlists');
+        if (!box) return;
+        const favs = (typeof getFavoriteSongs === 'function') ? getFavoriteSongs() : [];
+        const rows = [];
+        rows.push(`<div class="mw-pl" onclick="openMusicList('fav')">
+                <div class="mw-pl-cover" id="mw-pl-fav-cover">♪</div>
+                <div class="mw-pl-info"><div class="mw-pl-title">我喜欢的音乐</div><div class="mw-pl-sub">${favs.length} 首</div></div>
+                <div class="mw-pl-menu">${musicDotsMarkup()}</div>
+            </div>`);
+        rows.push(`<div class="mw-pl" onclick="openMusicList('all')">
+                <div class="mw-pl-cover" id="mw-pl-all-cover">♪</div>
+                <div class="mw-pl-info"><div class="mw-pl-title">全部歌曲</div><div class="mw-pl-sub">${musicList.length} 首</div></div>
+                <div class="mw-pl-menu">${musicDotsMarkup()}</div>
+            </div>`);
+        musicDecorations.forEach((d, i) => {
+            rows.push(`<div class="mw-pl" onclick="uploadCoverForDecoration(${i})">
+                    <div class="mw-pl-cover" data-pl-cover="${i}">♪</div>
+                    <div class="mw-pl-info"><div class="mw-pl-title">${escapeHtml(d.text || '待添加')}</div><div class="mw-pl-sub">歌单 · 0 首</div></div>
+                    <div class="mw-pl-menu">${musicDotsMarkup()}</div>
+                </div>`);
+        });
+        box.innerHTML = rows.join('');
+        if (favs[0]) {
+            let cover = '';
+            try { cover = favs[0].online ? (favs[0].coverUrl || '') : (await getImageFromDB(`music_cover_${favs[0].id}`) || ''); } catch (e) { cover = ''; }
+            const el = document.getElementById('mw-pl-fav-cover');
+            if (cover && el) { el.style.backgroundImage = `url("${cover}")`; el.innerText = ''; }
+        }
+        for (let i = 0; i < musicDecorations.length; i++) {
+            const d = musicDecorations[i];
+            let cover = '';
+            try { cover = await getImageFromDB(`music_deco_${d.id}`) || ''; } catch (e) { cover = ''; }
+            if (!cover) continue;
+            const el = box.querySelector(`[data-pl-cover="${i}"]`);
+            if (el) { el.style.backgroundImage = `url("${cover}")`; el.innerText = ''; }
+        }
+    }
+
+    function applyMusicLayout() {
+        const home = !musicListOpen && !gdMode && !musicFavoriteMode && musicTab === 'music';
+        const pl = document.getElementById('mw-playlists');
+        const sub = document.getElementById('mw-subrow');
+        const shelf = document.getElementById('music-decorations-container');
+        const head = document.getElementById('mw-listhead');
+        const box = document.getElementById('music-song-list-container');
+        const tabEmpty = document.getElementById('mw-tabempty');
+        if (pl) pl.style.display = home ? '' : 'none';
+        if (sub) sub.style.display = home ? 'flex' : 'none';
+        if (head) head.style.display = (home || musicTab !== 'music') ? 'none' : 'flex';
+        if (box) box.style.display = (home || musicTab !== 'music') ? 'none' : 'block';
+        if (shelf) shelf.style.display = (home && !gdMode && !musicFavoriteMode) ? 'flex' : 'none';
+        if (tabEmpty) {
+            const isSub = musicTab !== 'music';
+            tabEmpty.style.display = isSub ? 'block' : 'none';
+            if (isSub) tabEmpty.innerText = musicTab === 'podcast' ? '还没有播客' : '还没有笔记';
+        }
+        const t = document.getElementById('mw-list-title');
+        const n = document.getElementById('mw-list-count');
+        if (t) t.innerText = musicFavoriteMode ? '我喜欢的音乐' : (gdMode ? '搜索结果' : '全部歌曲');
+        if (n) {
+            const cnt = musicFavoriteMode ? ((typeof getFavoriteSongs === 'function') ? getFavoriteSongs().length : 0)
+                : gdMode ? ((typeof gdResults !== 'undefined' && gdResults) ? gdResults.length : 0)
+                : musicList.length;
+            n.innerText = cnt + ' 首';
+        }
+        document.querySelectorAll('#music-app-screen .mw-dock span').forEach(el => el.classList.remove('active'));
+        const dockKey = musicTab === 'note' ? 'note' : musicTab === 'podcast' ? 'home' : ((musicListOpen || gdMode || musicFavoriteMode) ? 'home' : 'mine');
+        const d = document.querySelector(`#music-app-screen .mw-dock span[data-dock="${dockKey}"]`);
+        if (d) d.classList.add('active');
+        document.querySelectorAll('#music-app-screen .mw-tab').forEach(el => el.classList.toggle('active', el.dataset.tab === musicTab));
+    }
+
+    function scrollMusicListIntoView() {
+        setTimeout(() => {
+            const sc = document.getElementById('mw-scroll');
+            const head = document.getElementById('mw-listhead');
+            if (sc && head) sc.scrollTo({ top: Math.max(head.offsetTop - 6, 0), behavior: 'smooth' });
+        }, 60);
+    }
+
+    function openMusicList(mode) {
+        musicTab = 'music';
+        musicListOpen = true;
+        gdMode = false;
+        musicFavoriteMode = (mode === 'fav');
+        gdSearchSeq++;
+        renderGdSources();
+        updateGdStatus(musicFavoriteMode ? '我的收藏' : '我的音乐');
+        toggleMusicSearchPanel(false);
+        renderMusicAppData().then(scrollMusicListIntoView);
+    }
+
+    function closeMusicList() {
+        musicListOpen = false;
+        gdMode = false;
+        musicFavoriteMode = false;
+        gdSearchSeq++;
+        renderGdSources();
+        updateGdStatus('输入关键词开始搜索');
+        renderMusicAppData();
+    }
+
+    function backToMusicHome() {
+        musicListOpen = false;
+        gdMode = false;
+        musicFavoriteMode = false;
+        musicTab = 'music';
+        gdSearchSeq++;
+        renderGdSources();
+        updateGdStatus('输入关键词开始搜索');
+        toggleMusicSearchPanel(false);
+        renderMusicAppData();
+        const sc = document.getElementById('mw-scroll');
+        if (sc) sc.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchMusicTab(tab) {
+        musicTab = tab;
+        if (tab !== 'music') {
+            musicListOpen = false;
+            gdMode = false;
+            musicFavoriteMode = false;
+            gdSearchSeq++;
+            renderGdSources();
+        }
+        renderMusicAppData();
+    }
+
+    function focusMusicShelf() {
+        if (musicTab !== 'music') { switchMusicTab('music'); } else { renderMusicAppData(); }
+        setTimeout(() => {
+            const sc = document.getElementById('mw-scroll');
+            const el = document.getElementById('music-decorations-container');
+            if (sc && el) sc.scrollTo({ top: Math.max(el.offsetTop - 56, 0), behavior: 'smooth' });
+        }, 90);
+    }
+
+    function toggleMusicSearchPanel(open) {
+        const el = document.getElementById('mw-search');
+        if (!el) return;
+        const willOpen = typeof open === 'boolean' ? open : !el.classList.contains('open');
+        el.classList.toggle('open', willOpen);
+        if (willOpen) {
+            setTimeout(() => { const i = document.getElementById('music-gd-input'); if (i) i.focus(); }, 280);
+        }
+    }
+
+    async function initMusicProfile() {
+        const nameEl = document.getElementById('mu-name');
+        if (nameEl) {
+            const saved = localStorage.getItem('music_profile_name');
+            nameEl.innerText = (saved && saved.trim()) ? saved : '我的音乐';
+        }
+        const av = document.getElementById('mu-avatar');
+        if (!av) return;
+        try {
+            const cover = await getImageFromDB('music_profile_avatar');
+            if (cover) { av.style.backgroundImage = `url("${cover}")`; av.innerText = ''; }
+            else { av.style.backgroundImage = 'none'; av.innerText = '♪'; }
+        } catch (e) { av.innerText = '♪'; }
+    }
+
+    function onMusicProfileFile(input) {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async function (event) {
+            try { await saveImageToDB('music_profile_avatar', event.target.result); } catch (e) {}
+            const av = document.getElementById('mu-avatar');
+            if (av) { av.style.backgroundImage = `url("${event.target.result}")`; av.innerText = ''; }
+        };
+        reader.readAsDataURL(file);
+        input.value = '';
+    }
+
+    let musicRenderChain = Promise.resolve();
+    function renderMusicAppData() {
+        musicRenderChain = musicRenderChain.then(() => renderMusicAppDataInner()).catch(() => {});
+        return musicRenderChain;
+    }
+
+    async function renderMusicAppDataInner() {
         updateMusicCount();
+        applyMusicLayout();
+        await renderMusicPlaylists();
         const decoContainer = document.getElementById('music-decorations-container');
         const slotsHead = document.getElementById('mu-slots-head');
-        if (decoContainer) decoContainer.style.display = (gdMode || musicFavoriteMode) ? 'none' : 'flex';
-        if (slotsHead) slotsHead.style.display = (gdMode || musicFavoriteMode) ? 'none' : 'flex';
+        if (decoContainer) decoContainer.style.display = (!musicListOpen && !gdMode && !musicFavoriteMode && musicTab === 'music') ? 'flex' : 'none';
+        if (slotsHead) slotsHead.style.display = 'none';
         decoContainer.innerHTML = '';
         for (let i = 0; i < musicDecorations.length; i++) {
             const d = musicDecorations[i];
@@ -7549,11 +7911,13 @@
         songContainer.innerHTML = '';
         if (musicFavoriteMode) {
             await renderFavoriteSongs(songContainer);
+            applyMusicLayout();
             updateNowPlayingBar();
             return;
         }
         if (gdMode) {
             await renderGdResults(songContainer);
+            applyMusicLayout();
             updateNowPlayingBar();
             return;
         }
@@ -7569,15 +7933,15 @@
             const wrapper = document.createElement('div');
             wrapper.className = 'music-song-swipe-wrapper';
             wrapper.innerHTML = `
-                <div class="music-song-delete-btn" onclick="deleteMusicSong('${song.id}', event)">删除</div>
                 <div class="music-song-item" ontouchstart="handleSongTouchStart(event, this)" ontouchmove="handleSongTouchMove(event, this)" ontouchend="handleSongTouchEnd(event, this)" onclick="handleSongClick(event, '${song.id}')">
-                    <div class="music-song-cover" style="${coverStyle}" onclick="event.stopPropagation(); triggerUploadCover('${song.id}')"></div>
+                    <div class="music-song-cover" style="${coverStyle}" onclick="event.stopPropagation(); triggerUploadCover('${song.id}')">${cover ? '' : '♪'}</div>
                     <div class="music-song-info">
                         <div class="music-song-title" contenteditable="false" ondblclick="event.stopPropagation(); this.contentEditable='true'; this.focus();" onblur="this.contentEditable='false'; saveSongTitle('${song.id}', this.innerText)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">${song.title}</div>
                         <div class="music-song-artist" contenteditable="false" ondblclick="event.stopPropagation(); this.contentEditable='true'; this.focus();" onblur="this.contentEditable='false'; saveSongArtist('${song.id}', this.innerText)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">${song.artist || '未知歌手'}</div>
                     </div>
                     <button class="music-fav-btn ${isMusicFavorite(song) ? 'faved' : ''}" data-fav-key="${escapeHtml(song.id)}" onclick="event.stopPropagation();toggleMusicFavorite('${song.id}')" aria-label="${isMusicFavorite(song) ? '取消收藏' : '收藏'}">${musicHeartMarkup()}</button>
                 </div>
+                <div class="music-song-delete-btn" onclick="deleteMusicSong('${song.id}', event)">删除</div>
             `;
             songContainer.appendChild(wrapper);
         }
