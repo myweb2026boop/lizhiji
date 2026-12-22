@@ -3933,7 +3933,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.8</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.9</div>
         </div>
     </div>
 
@@ -3951,9 +3951,18 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.8 · 共 18 次改动</div>
+        <div class="chg-sub">v2.1 → v3.9 · 共 19 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.9</span></div>
+            <div class="chg-name">X 顶栏再压一档</div>
+            <ul class="chg-notes">
+                    <li>头像 64→56，账号字号 21→18，数字 19→17，简介 14→13（行距 1.5）</li>
+                    <li>圆形入口 50→44，dashboard 与 Edit profile 再收薄，整块 493→429px</li>
+                    <li>Messages 紧跟顶栏，第一屏能看到更多聊天列表</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.8</span></div>
             <div class="chg-name">X 主页顶栏压缩</div>
@@ -23176,39 +23185,39 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 .xy-theme .xy-theme-a { display: block; }
 
 /* --- X 版式（1:1 参考图） --- */
-.xy-theme-x .xp-top { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 4px) 20px 0; }
+.xy-theme-x .xp-top { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 2px) 20px 0; }
 .xy-theme-x .xp-handle { display: flex; align-items: center; min-width: 0; }
-.xy-theme-x .xp-at { font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; }
-.xy-theme-x .xp-handle-t { font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; outline: none; }
-.xy-theme-x .xp-chev { width: 18px; height: 18px; margin-left: 6px; fill: none; stroke: #0f1419; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+.xy-theme-x .xp-at { font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; }
+.xy-theme-x .xp-handle-t { font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; outline: none; }
+.xy-theme-x .xp-chev { width: 15px; height: 15px; margin-left: 5px; fill: none; stroke: #0f1419; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
 .xy-theme-x .xp-top-right { display: flex; align-items: center; gap: 14px; flex: 0 0 auto; }
-.xy-theme-x .xp-ic { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.xy-theme-x .xp-ic svg { width: 23px; height: 23px; fill: none; stroke: #0f1419; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.xy-theme-x .xp-ic { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.xy-theme-x .xp-ic svg { width: 21px; height: 21px; fill: none; stroke: #0f1419; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
-.xy-theme-x .xp-head { display: flex; align-items: center; padding: 12px 20px 0; gap: 10px; }
-.xy-theme-x .xp-avatar { width: 64px; height: 64px; border-radius: 50%; border: 3px solid #eceff1; background-color: #e9edf0; background-size: cover; background-position: center; flex: 0 0 auto; cursor: pointer; box-sizing: border-box; }
+.xy-theme-x .xp-head { display: flex; align-items: center; padding: 9px 20px 0; gap: 8px; }
+.xy-theme-x .xp-avatar { width: 56px; height: 56px; border-radius: 50%; border: 2px solid #eceff1; background-color: #e9edf0; background-size: cover; background-position: center; flex: 0 0 auto; cursor: pointer; box-sizing: border-box; }
 .xy-theme-x .xp-stats { flex: 1; display: flex; justify-content: space-around; align-items: center; }
 .xy-theme-x .xp-stat { text-align: center; }
-.xy-theme-x .xp-stat b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; outline: none; }
-.xy-theme-x .xp-stat span { display: block; margin-top: 1px; font-size: 12px; color: #536471; letter-spacing: -.1px; }
+.xy-theme-x .xp-stat b { display: block; font-size: 17px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; outline: none; }
+.xy-theme-x .xp-stat span { display: block; margin-top: 0px; font-size: 11px; color: #536471; letter-spacing: -.1px; }
 
-.xy-theme-x .xp-name { padding: 11px 20px 0; display: flex; align-items: baseline; gap: 6px; }
-.xy-theme-x .xp-name b { font-size: 17px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; outline: none; }
-.xy-theme-x .xp-name span { font-size: 13.5px; color: #536471; outline: none; }
-.xy-theme-x .xp-bio { padding: 6px 20px 0; font-size: 14px; line-height: 1.6; letter-spacing: -.1px; color: #0f1419; outline: none; }
-.xy-theme-x .xp-line { padding: 4px 20px 0; font-size: 14px; color: #0b6e75; outline: none; }
+.xy-theme-x .xp-name { padding: 8px 20px 0; display: flex; align-items: baseline; gap: 6px; }
+.xy-theme-x .xp-name b { font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; outline: none; }
+.xy-theme-x .xp-name span { font-size: 12.5px; color: #536471; outline: none; }
+.xy-theme-x .xp-bio { padding: 4px 20px 0; font-size: 13px; line-height: 1.5; letter-spacing: -.1px; color: #0f1419; outline: none; }
+.xy-theme-x .xp-line { padding: 3px 20px 0; font-size: 13px; color: #0b6e75; outline: none; }
 .xy-theme-x .xp-link { display: flex; align-items: center; gap: 7px; }
-.xy-theme-x .xp-link svg { width: 15px; height: 15px; flex: 0 0 auto; fill: none; stroke: #0b6e75; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.xy-theme-x .xp-dash { margin: 10px 20px 0; padding: 9px 12px 10px; background: #f2f3f4; border-radius: 12px; }
-.xy-theme-x .xp-dash b { display: block; font-size: 13.5px; font-weight: 700; color: #0f1419; outline: none; }
-.xy-theme-x .xp-dash span { display: block; margin-top: 2px; font-size: 12px; color: #536471; outline: none; }
-.xy-theme-x .xp-pill { margin: 9px 20px 0; height: 36px; border-radius: 999px; background: #f0f1f1; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #0f1419; outline: none; }
-.xy-theme-x .xp-rings { display: flex; justify-content: space-between; padding: 12px 20px 8px; }
+.xy-theme-x .xp-link svg { width: 13px; height: 13px; flex: 0 0 auto; fill: none; stroke: #0b6e75; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.xy-theme-x .xp-dash { margin: 8px 20px 0; padding: 7px 11px 8px; background: #f2f3f4; border-radius: 12px; }
+.xy-theme-x .xp-dash b { display: block; font-size: 12.5px; font-weight: 700; color: #0f1419; outline: none; }
+.xy-theme-x .xp-dash span { display: block; margin-top: 1px; font-size: 11px; color: #536471; outline: none; }
+.xy-theme-x .xp-pill { margin: 7px 20px 0; height: 32px; border-radius: 999px; background: #f0f1f1; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #0f1419; outline: none; }
+.xy-theme-x .xp-rings { display: flex; justify-content: space-between; padding: 9px 20px 4px; }
 .xy-theme-x .xp-ring-item { display: flex; flex-direction: column; align-items: center; }
-.xy-theme-x .xp-ring { width: 50px; height: 50px; border-radius: 50%; border: 2px solid #ebedee; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.xy-theme-x .xp-ring { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #ebedee; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .xy-theme-x .xp-ring:active { background: #f6f7f7; }
-.xy-theme-x .xp-ring svg { width: 21px; height: 21px; fill: none; stroke: #2c3033; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.xy-theme-x .xp-ring-item span { margin-top: 5px; font-size: 11.5px; color: #2c3033; letter-spacing: -.1px; }
+.xy-theme-x .xp-ring svg { width: 19px; height: 19px; fill: none; stroke: #2c3033; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.xy-theme-x .xp-ring-item span { margin-top: 4px; font-size: 10.5px; color: #2c3033; letter-spacing: -.1px; }
 
 /* --- 缩略图卡片条 --- */
 #blog-screen .xyb-wrap { flex-shrink: 0; margin: 26px -20px 0; }
