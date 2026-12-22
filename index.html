@@ -3933,7 +3933,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.5</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.6</div>
         </div>
     </div>
 
@@ -3951,9 +3951,18 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.5 · 共 15 次改动</div>
+        <div class="chg-sub">v2.1 → v3.6 · 共 16 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.6</span></div>
+            <div class="chg-name">主页美化回到讯言页</div>
+            <ul class="chg-notes">
+                    <li>卡片条放回讯言主页：就在 Bout / Portfolio / Blog / Contact 与 Messages 之间的位置</li>
+                    <li>Book 页恢复原样，顶栏、居中头像与「聊天界面美化代码」面板都不再被改动</li>
+                    <li class="chg-fix"><span class="chg-tag">修复</span>两套版式同时出现在一页——缩略图函数在没找到卡片条时提前返回，主题切换没执行</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.5</span></div>
             <div class="chg-name">顶栏不再两套叠在一起</div>
@@ -4242,6 +4251,11 @@
         </div>
     </div>
 
+    <div class="xyb-wrap">
+        <div class="xyb-head"><span>主页美化</span><em>BEAUTIFY</em></div>
+        <div class="xyb-row" id="xyb-row"></div>
+    </div>
+
     <div class="xy-messages-section" data-inspector-id="html:3b8ecc51:391">
         <div class="xy-msg-header" data-inspector-id="html:3b8ecc51:392"><h2 data-inspector-id="html:3b8ecc51:393">Messages</h2><div class="xy-msg-header-right" data-inspector-id="html:3b8ecc51:394"><span onclick="openCreateGroupModal()" data-inspector-id="html:3b8ecc51:395">See all</span></div></div>
         <div id="xy-msg-list" data-inspector-id="html:3b8ecc51:396"></div>
@@ -4249,7 +4263,7 @@
 </div>
 
 <!-- 讯言 App Blog 界面 -->
-<div class="fullscreen-screen" id="blog-screen" data-beauty="a" data-inspector-id="html:3b8ecc51:397">
+<div class="fullscreen-screen" id="blog-screen" data-inspector-id="html:3b8ecc51:397">
     <div class="blog-header" data-inspector-id="html:3b8ecc51:398">
         <svg onclick="closeScreen('blog-screen')" viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:399"><path d="M3 12h18M3 6h18M3 18h18" data-inspector-id="html:3b8ecc51:400"></path></svg>
         <div class="bell-icon" onclick="openUserPersonaList()" data-inspector-id="html:3b8ecc51:401">
@@ -4257,7 +4271,6 @@
             <div class="bell-dot" style="pointer-events: none;" data-inspector-id="html:3b8ecc51:405"></div>
         </div>
     </div>
-    <div class="blog-theme blog-theme-a" id="blog-theme-a">
     <div class="blog-profile" data-inspector-id="html:3b8ecc51:406">
         <div class="blog-avatar-ring" id="blog-avatar" onclick="document.getElementById('blog-avatar-upload').click()" data-inspector-id="html:3b8ecc51:407"></div>
         <div class="blog-name xy-editable" data-key="blog_name" data-inspector-id="html:3b8ecc51:408">Alex Morgan</div>
@@ -4268,45 +4281,6 @@
             <div class="blog-stat-item" data-inspector-id="html:3b8ecc51:416"><div class="blog-stat-num xy-editable" data-key="blog_followers" data-inspector-id="html:3b8ecc51:417">0</div><div class="blog-stat-label" data-inspector-id="html:3b8ecc51:418">Followers</div></div>
             <div class="blog-stat-item" data-inspector-id="html:3b8ecc51:419"><div class="blog-stat-num xy-editable" data-key="blog_following" data-inspector-id="html:3b8ecc51:420">0</div><div class="blog-stat-label" data-inspector-id="html:3b8ecc51:421">Following</div></div>
         </div>
-    </div>
-
-    </div>
-    <div class="blog-theme blog-theme-x" id="blog-theme-x" style="display:none">
-        <div class="bp-top">
-            <div class="bp-handle"><span class="bp-at">@</span><span class="bp-handle-t" data-bpb="handle">No more tears</span>
-                <svg class="bp-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-            </div>
-            <div class="bp-top-right">
-                <div class="bp-ic" onclick="openUserPersonaList()"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
-                <div class="bp-ic" onclick="closeScreen('blog-screen')"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></div>
-            </div>
-        </div>
-
-        <div class="bp-head">
-            <div class="bp-avatar" id="blog-avatar-b" onclick="document.getElementById('blog-avatar-upload').click()"></div>
-            <div class="bp-stats">
-                <div class="bp-stat"><b data-bpb="posts">608</b><span>Posts</span></div>
-                <div class="bp-stat"><b data-bpb="followers">11.6K</b><span>Followers</span></div>
-                <div class="bp-stat"><b data-bpb="following">68</b><span>Following</span></div>
-            </div>
-        </div>
-
-        <div class="bp-name"><b data-bpb="name">Non</b><span data-bpb="pronoun">she/her</span></div>
-        <div class="bp-bio" data-bpb="bio">我总是会想。我们离那么远，你有没有好好吃饭呀，你不要生病，不要伤心，不要流泪呀，我们离得那么远，你哭的话我心疼也没办法给你擦呀。</div>
-        <div class="bp-line" data-bpb="athandle">@つω&lt;。</div>
-        <div class="bp-line bp-link"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span data-bpb="link">u are all i need.page</span></div>
-
-        <div class="bp-dash">
-            <b data-bpb="dash_t">Professional dashboard</b>
-            <span data-bpb="dash_s">8K accounts reached in the last 30 days.</span>
-        </div>
-
-        <div class="bp-pill" data-bpb="editbtn">Edit profile</div>
-    </div>
-
-    <div class="xyb-wrap">
-        <div class="xyb-head"><span>主页美化</span><em>BEAUTIFY</em></div>
-        <div class="xyb-row" id="blogb-row"></div>
     </div>
 
     <!-- 🌟 重新设计的便利贴美化代码区 (极简卡片风) -->
@@ -5722,6 +5696,7 @@
 
     async function initXyBeauty() {
         bindXyBeautyEditable();
+        applyXyBeauty(localStorage.getItem('xy_beauty_theme') || 'x');
         let img = null;
         try { img = await getImageFromDB('xunyan_avatar'); } catch (e) {}
         const av = document.getElementById('xy-avatar-b');
@@ -8472,118 +8447,7 @@
         loadBlogBeautify();
         renderXunyanProfile();
     }
-    function openBlog() { renderBlogPage(); openScreen('blog-screen'); try { initBlogBeauty(); } catch (e) { console.warn(e); } }
-
-    /* ===== Blog 页主页美化（2026-12-22） ===== */
-    const BLOG_BEAUTY_THEMES = [
-        { id: 'a', name: '简约', sel: '#blog-theme-a', zoom: 0.4359 },
-        { id: 'x', name: 'X 主页', sel: '#blog-theme-x', zoom: 0.4359 }
-    ];
-
-    function applyBlogBeauty(id) {
-        if (!BLOG_BEAUTY_THEMES.some(t => t.id === id)) id = 'a';
-        localStorage.setItem('blog_beauty_theme', id);
-        const root = document.getElementById('blog-screen');
-        if (root) root.setAttribute('data-beauty', id);
-        BLOG_BEAUTY_THEMES.forEach(t => {
-            const el = document.querySelector(t.sel);
-            if (el) el.style.display = (t.id === id ? '' : 'none');
-        });
-        const row = document.getElementById('blogb-row');
-        if (row) {
-            row.querySelectorAll('.xyb-card').forEach(c => {
-                const on = c.dataset.theme === id;
-                c.classList.toggle('on', on);
-                const ck = c.querySelector('.xyb-check');
-                if (ck) ck.classList.toggle('on', on);
-            });
-        }
-    }
-
-    function renderBlogBeautyStrip() {
-        const row = document.getElementById('blogb-row');
-        if (!row) return;
-        row.innerHTML = '';
-        BLOG_BEAUTY_THEMES.forEach(t => {
-            const src = document.querySelector(t.sel);
-            if (!src) return;
-            const card = document.createElement('div');
-            card.className = 'xyb-card';
-            card.dataset.theme = t.id;
-
-            const shot = document.createElement('div');
-            shot.className = 'xyb-shot';
-            const inner = document.createElement('div');
-            inner.className = 'xyb-shot-inner';
-            const z = t.zoom || 0.4359;
-            inner.style.transform = 'scale(' + z + ')';
-            inner.style.left = '50%';
-            inner.style.marginLeft = (-(390 * z) / 2) + 'px';
-            const clone = src.cloneNode(true);
-            clone.removeAttribute('id');
-            clone.removeAttribute('style');
-            clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-            clone.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
-            clone.querySelectorAll('[data-inspector-id]').forEach(n => n.removeAttribute('data-inspector-id'));
-            inner.appendChild(clone);
-            shot.appendChild(inner);
-
-            const nm = document.createElement('div');
-            nm.className = 'xyb-name';
-            nm.textContent = t.name;
-
-            const ck = document.createElement('div');
-            ck.className = 'xyb-check';
-            ck.setAttribute('role', 'button');
-            ck.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-            ck.onclick = function () {
-                applyBlogBeauty(t.id);
-                if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
-            };
-
-            card.appendChild(shot);
-            card.appendChild(nm);
-            card.appendChild(ck);
-            row.appendChild(card);
-        });
-        applyBlogBeauty(localStorage.getItem('blog_beauty_theme') || 'a');
-    }
-
-    function bindBlogBeautyEditable() {
-        if (window._bpbBound) return;
-        window._bpbBound = true;
-        document.querySelectorAll('#blog-theme-x [data-bpb]').forEach(el => {
-            const key = 'bpb_' + el.dataset.bpb;
-            const saved = localStorage.getItem(key);
-            if (saved !== null && saved !== '') el.innerHTML = saved;
-            el.addEventListener('dblclick', function (e) {
-                e.stopPropagation();
-                this.contentEditable = 'true';
-                this.focus();
-                const r = document.createRange(), sel = window.getSelection();
-                r.selectNodeContents(this); r.collapse(false);
-                sel.removeAllRanges(); sel.addRange(r);
-            });
-            el.addEventListener('blur', function () {
-                this.contentEditable = 'false';
-                localStorage.setItem(key, this.innerText);
-            });
-            el.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter' && this.dataset.bpb !== 'bio') { e.preventDefault(); this.blur(); }
-            });
-        });
-    }
-
-    function initBlogBeauty() {
-        bindBlogBeautyEditable();
-        try {
-            const src = document.getElementById('blog-avatar');
-            const bg = src ? getComputedStyle(src).backgroundImage : '';
-            const av = document.getElementById('blog-avatar-b');
-            if (av) av.style.backgroundImage = (bg && bg !== 'none') ? bg : 'none';
-        } catch (e) {}
-        renderBlogBeautyStrip();
-    }
+    function openBlog() { renderBlogPage(); openScreen('blog-screen'); }
 
     document.getElementById('blog-avatar-upload').addEventListener('change', function(e) {
         const file = e.target.files[0]; if (file && activeUserPersonaId) {
@@ -23345,40 +23209,6 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 .xyb-check.on { background: #111; }
 .xyb-check.on svg { opacity: 1; }
 
-
-/* ===== Blog 页主页美化：X 版式（2026-12-22） ===== */
-
-#blog-screen .bp-head { display: flex; align-items: center; gap: 10px; padding: 16px 22px 0; }
-#blog-screen .bp-avatar { width: 78px; height: 78px; border-radius: 50%; border: 3px solid #eceff1; background-color: #eef1f3; background-size: cover; background-position: center; flex: 0 0 auto; cursor: pointer; box-sizing: border-box; }
-#blog-screen .bp-stats { flex: 1; display: flex; justify-content: space-around; align-items: center; }
-#blog-screen .bp-stat { text-align: center; }
-#blog-screen .bp-stat b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; outline: none; }
-#blog-screen .bp-stat span { display: block; margin-top: 2px; font-size: 13.5px; color: #536471; }
-#blog-screen .bp-name { padding: 16px 22px 0; display: flex; align-items: baseline; gap: 7px; }
-#blog-screen .bp-name b { font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; outline: none; }
-#blog-screen .bp-name span { font-size: 15px; color: #536471; outline: none; }
-#blog-screen .bp-bio { padding: 9px 22px 0; font-size: 15.5px; line-height: 1.74; letter-spacing: -.1px; color: #0f1419; outline: none; }
-#blog-screen .bp-line { padding: 7px 22px 0; font-size: 15.5px; color: #0b6e75; outline: none; }
-#blog-screen .bp-link { display: flex; align-items: center; gap: 7px; }
-#blog-screen .bp-link svg { width: 17px; height: 17px; flex: 0 0 auto; fill: none; stroke: #0b6e75; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-#blog-screen .bp-dash { margin: 14px 22px 0; padding: 12px 14px 13px; background: #f2f3f4; border-radius: 12px; }
-#blog-screen .bp-dash b { display: block; font-size: 14.5px; font-weight: 700; color: #0f1419; outline: none; }
-#blog-screen .bp-dash span { display: block; margin-top: 3px; font-size: 13px; color: #536471; outline: none; }
-#blog-screen .bp-pill { margin: 11px 22px 0; height: 42px; border-radius: 999px; background: #f0f1f1; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #0f1419; outline: none; }
-#blog-screen .bp-head + .bp-name { padding-top: 16px; }
-#blog-screen .bp-pill + .xyb-wrap, #blog-screen .bp-pill + * { margin-top: 18px; }
-
-
-#blog-screen[data-beauty="x"] .blog-header { display: none !important; }
-#blog-screen .bp-top { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 8px) 20px 0; }
-#blog-screen .bp-handle { display: flex; align-items: center; min-width: 0; }
-#blog-screen .bp-at { font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; }
-#blog-screen .bp-handle-t { font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; outline: none; }
-#blog-screen .bp-chev { width: 18px; height: 18px; margin-left: 6px; fill: none; stroke: #0f1419; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
-#blog-screen .bp-top-right { display: flex; align-items: center; gap: 14px; flex: 0 0 auto; }
-#blog-screen .bp-ic { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-#blog-screen .bp-ic svg { width: 23px; height: 23px; fill: none; stroke: #0f1419; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-#blog-screen .bp-top + .bp-head { padding-top: 16px; }
 
 </style>
 
