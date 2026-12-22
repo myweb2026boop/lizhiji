@@ -3933,7 +3933,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.12</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.13</div>
         </div>
     </div>
 
@@ -3951,9 +3951,20 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.12 · 共 22 次改动</div>
+        <div class="chg-sub">v2.1 → v3.13 · 共 23 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.13</span></div>
+            <div class="chg-name">线下页 MINIPLAY 版式 + 线下美化切换</div>
+            <ul class="chg-notes">
+                    <li>照参考图 1:1 做线下版式：顶部 MINIPLAY 字距标、左方图右侧标题副标题、小节标题、灰色正文、时间码 + 进度条 + 三个控制键</li>
+                    <li>线下美化放进 Book 页卡片条，两套：简约（原版）/ MINIPLAY，点圆圈打勾即切换，只作用于线下页</li>
+                    <li>线下文字颜色跟随版式变灰，段落间不留空行，和参考图一致</li>
+                    <li>播放条不是摆设：⏮ 回顶部、▶ 自动滚动/暂停、⏭ 到底，右侧百分比跟滚动走</li>
+                    <li>功能全保留：返回、搜索、铃铛、⋮、输入发送、背景图、专属字体、美化 CSS、文风、世界书</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.12</span></div>
             <div class="chg-name">入口缩小 + 美化之间互不干扰</div>
@@ -4329,6 +4340,11 @@
         <div class="xyb-row" id="xyb-row"></div>
     </div>
 
+    <div class="xyb-wrap">
+        <div class="xyb-head"><span>线下美化</span><em>LAYOUT</em></div>
+        <div class="xyb-row" id="ofb-row"></div>
+    </div>
+
     <!-- 🌟 重新设计的便利贴美化代码区 (极简卡片风) -->
     <div class="beautify-sticky-note" data-inspector-id="html:3b8ecc51:422">
         <div class="beautify-header" data-inspector-id="html:3b8ecc51:423">
@@ -4426,6 +4442,15 @@
 
 <!-- Contact 线下界面 -->
 <div class="fullscreen-screen" id="contact-offline-screen" data-inspector-id="html:3b8ecc51:496">
+    <div class="ofmp-top">MINIPLAY</div>
+    <div class="ofmp-hero">
+        <div class="ofmp-hero-img" id="ofmp-hero-img"></div>
+        <div class="ofmp-hero-txt">
+            <div class="ofmp-title" id="ofmp-title" data-ofk="title">Forever</div>
+            <div class="ofmp-sub" id="ofmp-sub" data-ofk="sub">La liberté— Risveglio</div>
+        </div>
+    </div>
+    <div class="ofmp-head" id="ofmp-head" data-ofk="head">Farewell，where meet again</div>
     <div class="dashboard-top-nav" data-inspector-id="html:3b8ecc51:497">
         <div class="dashboard-nav-left" data-inspector-id="html:3b8ecc51:498">
             <button class="dashboard-icon-btn" onclick="closeScreen('contact-offline-screen')" data-inspector-id="html:3b8ecc51:499"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:500"><path d="M15 18l-6-6 6-6" data-inspector-id="html:3b8ecc51:501"></path></svg></button>
@@ -4441,6 +4466,18 @@
         </div>
     </div>
     <div class="dashboard-content-area" id="offline-content-area" data-inspector-id="html:3b8ecc51:519"></div>
+    <div class="ofmp-player" id="ofmp-player">
+        <div class="ofmp-prog">
+            <span id="ofmp-time-l">--:--</span>
+            <div class="ofmp-track"><div class="ofmp-dot" id="ofmp-dot" style="left:0%"></div></div>
+            <span id="ofmp-time-r">0%</span>
+        </div>
+        <div class="ofmp-ctrl">
+            <div class="ofmp-btn" onclick="ofmpToTop()"><svg viewBox="0 0 24 24"><path d="M13 6l-9 6 9 6z"/><path d="M22 6l-9 6 9 6z"/></svg></div>
+            <div class="ofmp-btn play" id="ofmp-play-btn" onclick="ofmpTogglePlay()"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></div>
+            <div class="ofmp-btn" onclick="ofmpToBottom()"><svg viewBox="0 0 24 24"><path d="M11 6l9 6-9 6z"/><path d="M2 6l9 6-9 6z"/></svg></div>
+        </div>
+    </div>
     <div class="offline-input-bar" data-inspector-id="html:3b8ecc51:520">
         <input type="text" class="offline-input-field" id="offline-input-field" placeholder="输入内容..." data-inspector-id="html:3b8ecc51:521">
         <button class="dashboard-icon-btn" onclick="sendOfflineMessage()" data-inspector-id="html:3b8ecc51:522"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:523"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" data-inspector-id="html:3b8ecc51:524"></path></svg></button>
@@ -5752,6 +5789,159 @@
         const av = document.getElementById('xy-avatar-b');
         if (av) av.style.backgroundImage = img ? 'url(' + img + ')' : 'none';
         renderXyBeautyStrip();
+    }
+
+    /* ===== 线下美化：Minplay 版式（2026-12-22） ===== */
+    const OF_BEAUTY_THEMES = [
+        { id: 'a', name: '简约' },
+        { id: 'mp', name: 'MINIPLAY' }
+    ];
+
+    function applyOfflineBeauty(id) {
+        if (!OF_BEAUTY_THEMES.some(t => t.id === id)) id = 'a';
+        localStorage.setItem('offline_beauty_theme', id);
+        const root = document.getElementById('contact-offline-screen');
+        if (root) root.setAttribute('data-beauty', id);
+        const row = document.getElementById('ofb-row');
+        if (row) {
+            row.querySelectorAll('.xyb-card').forEach(c => {
+                const on = c.dataset.theme === id;
+                c.classList.toggle('on', on);
+                const ck = c.querySelector('.xyb-check');
+                if (ck) ck.classList.toggle('on', on);
+            });
+        }
+        try { if (typeof renderOfflineContent === 'function') renderOfflineContent(); } catch (e) {}
+        if (id === 'mp') { try { ofmpApplyHero(); ofmpTick(); } catch (e) {} }
+    }
+
+    async function ofmpApplyHero() {
+        const imgEl = document.getElementById('ofmp-hero-img');
+        const tEl = document.getElementById('ofmp-title');
+        const sEl = document.getElementById('ofmp-sub');
+        if (!imgEl) return;
+        let img = null;
+        try { img = await getImageFromDB('offline_bg'); } catch (e) {}
+        if (!img) {
+            const cid = localStorage.getItem('offline_bound_char_id');
+            if (cid) { try { img = await getImageFromDB('contact_avatar_' + cid); } catch (e) {} }
+        }
+        imgEl.style.backgroundImage = img ? 'url(' + img + ')' : 'none';
+        const cid = localStorage.getItem('offline_bound_char_id');
+        const ch = cid ? (typeof contacts !== 'undefined' ? contacts.find(c => c.id === cid) : null) : null;
+        const hd = localStorage.getItem('ofk_head');
+        const tt = localStorage.getItem('ofk_title');
+        const st = localStorage.getItem('ofk_sub');
+        if (document.getElementById('ofmp-head')) document.getElementById('ofmp-head').textContent = hd || 'Farewell，where meet again';
+        if (tEl) tEl.textContent = tt || (ch ? (ch.remark || ch.name) : 'Forever');
+        if (sEl) sEl.textContent = st || (ch && ch.identity ? ch.identity : 'La liberté— Risveglio');
+    }
+
+    function bindOfflineBeautyEditable() {
+        if (window._ofbBound) return;
+        window._ofbBound = true;
+        document.querySelectorAll('#contact-offline-screen [data-ofk]').forEach(el => {
+            el.addEventListener('dblclick', function (e) {
+                e.stopPropagation();
+                this.contentEditable = 'true';
+                this.focus();
+                const r = document.createRange(), sel = window.getSelection();
+                r.selectNodeContents(this); r.collapse(false);
+                sel.removeAllRanges(); sel.addRange(r);
+            });
+            el.addEventListener('blur', function () {
+                this.contentEditable = 'false';
+                localStorage.setItem('ofk_' + this.dataset.ofk, this.innerText.trim());
+            });
+            el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
+        });
+    }
+
+    let ofmpTimer = null;
+    function ofmpTick() {
+        const area = document.getElementById('offline-content-area');
+        const l = document.getElementById('ofmp-time-l');
+        const r = document.getElementById('ofmp-time-r');
+        const dot = document.getElementById('ofmp-dot');
+        if (l) { const d = new Date(); l.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+        if (area) {
+            const max = area.scrollHeight - area.clientHeight;
+            const pct = max > 4 ? Math.min(100, Math.round(area.scrollTop / max * 100)) : 100;
+            if (r) r.textContent = pct + '%';
+            if (dot) dot.style.left = pct + '%';
+        }
+    }
+    function ofmpToTop() { const a = document.getElementById('offline-content-area'); if (a) { a.scrollTop = 0; ofmpTick(); } }
+    function ofmpToBottom() { const a = document.getElementById('offline-content-area'); if (a) { a.scrollTop = a.scrollHeight; ofmpTick(); } }
+    function ofmpTogglePlay() {
+        const area = document.getElementById('offline-content-area');
+        const btn = document.getElementById('ofmp-play-btn');
+        if (!area) return;
+        if (ofmpTimer) {
+            clearInterval(ofmpTimer); ofmpTimer = null;
+            if (btn) btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>';
+            return;
+        }
+        if (btn) btn.innerHTML = '<svg viewBox="0 0 24 24"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+        ofmpTimer = setInterval(() => {
+            const max = area.scrollHeight - area.clientHeight;
+            if (max <= 4 || area.scrollTop >= max - 1) { ofmpTogglePlay(); return; }
+            area.scrollTop += 1;
+            ofmpTick();
+        }, 40);
+    }
+
+    function renderOfflineBeautyStrip() {
+        const row = document.getElementById('ofb-row');
+        if (!row) return;
+        if (row.dataset.done === '1') { applyOfflineBeauty(localStorage.getItem('offline_beauty_theme') || 'a'); return; }
+        row.dataset.done = '1';
+        row.innerHTML = '';
+        const previewA = `
+            <div class="ofpv">
+                <div class="ofpv-nav"><span>‹&nbsp; My Dashboard</span><span class="dots">⌕&nbsp;&nbsp;⌂&nbsp;&nbsp;⋮</span></div>
+                <div class="ofpv-card">祝桓熠盯着那扇紧闭的门板。愧疚如受潮的火柴盒搁在抽屉深处…</div>
+            </div>`;
+        const previewMp = `
+            <div class="ofpv ofpv-mp">
+                <div class="lbl">MINIPLAY</div>
+                <div class="hero"><div class="ph"></div><div><div class="tt">Forever</div><div class="st">La liberté— Risveglio</div></div></div>
+                <div class="hd">Farewell，where meet again</div>
+                <div class="bd">祝桓熠盯着那扇紧闭的门板。愧疚如受潮的火柴盒搁在抽屉深处，划不出火，只剩下一股散不掉的霉味。</div>
+                <div class="pr"><span>02:55</span><div class="tr"><div class="dt"></div></div><span>01:25</span></div>
+                <div class="ctl"><svg viewBox="0 0 24 24"><path d="M13 6l-9 6 9 6z"/><path d="M22 6l-9 6 9 6z"/></svg><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg viewBox="0 0 24 24"><path d="M11 6l9 6-9 6z"/><path d="M2 6l9 6-9 6z"/></svg></div>
+            </div>`;
+        const map = { a: previewA, mp: previewMp };
+        OF_BEAUTY_THEMES.forEach(t => {
+            const card = document.createElement('div');
+            card.className = 'xyb-card';
+            card.dataset.theme = t.id;
+            const shot = document.createElement('div');
+            shot.className = 'xyb-shot';
+            const inner = document.createElement('div');
+            inner.className = 'ofpv-host';
+            inner.innerHTML = map[t.id] || '';
+            shot.appendChild(inner);
+            const nm = document.createElement('div');
+            nm.className = 'xyb-name';
+            nm.textContent = t.name;
+            const ck = document.createElement('div');
+            ck.className = 'xyb-check';
+            ck.setAttribute('role', 'button');
+            ck.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+            ck.onclick = function () {
+                applyOfflineBeauty(t.id);
+                if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+            };
+            card.appendChild(shot); card.appendChild(nm); card.appendChild(ck);
+            row.appendChild(card);
+        });
+        applyOfflineBeauty(localStorage.getItem('offline_beauty_theme') || 'a');
+    }
+
+    function initOfflineBeauty() {
+        bindOfflineBeautyEditable();
+        applyOfflineBeauty(localStorage.getItem('offline_beauty_theme') || 'a');
     }
 
     function openContactList() { renderContactList(); openScreen('contact-list-screen'); }
@@ -8280,7 +8470,7 @@
         if(savedCharId) { const char = contacts.find(c => c.id === savedCharId); if (char) document.getElementById('offline-title-text').innerText = char.remark || char.name || 'My Dashboard'; else document.getElementById('offline-title-text').innerText = 'My Dashboard'; } 
         else { document.getElementById('offline-title-text').innerText = 'My Dashboard'; }
         document.getElementById('offline-style-textarea').value = localStorage.getItem('offline_style') || '';
-        renderOfflineContent(); applyOfflineFont();
+        renderOfflineContent(); applyOfflineFont(); try { initOfflineBeauty(); } catch (e) { console.warn(e); }
     }
     function openOfflineDetailScreen() { openScreen('offline-detail-screen'); }
     document.getElementById('offline-bg-upload').addEventListener('change', function(e) {
@@ -8348,13 +8538,13 @@
     function renderOfflineContent() {
         const container = document.getElementById('offline-content-area'); const savedContent = localStorage.getItem('offline_content') || ''; container.innerHTML = '';
         if(savedContent) {
-            const div = document.createElement('div'); div.style.backgroundColor = 'rgba(255,255,255,0.8)'; div.style.padding = '15px'; div.style.borderRadius = '12px'; div.style.fontSize = '15px'; div.style.lineHeight = '1.6'; div.style.whiteSpace = 'pre-wrap'; div.innerText = savedContent; container.appendChild(div);
+            const div = document.createElement('div'); div.style.backgroundColor = 'rgba(255,255,255,0.8)'; div.style.padding = '15px'; div.style.borderRadius = '12px'; div.style.fontSize = '15px'; div.style.lineHeight = '1.6'; div.style.whiteSpace = 'pre-wrap'; const _mp = (document.getElementById('contact-offline-screen') || {}).getAttribute && document.getElementById('contact-offline-screen').getAttribute('data-beauty') === 'mp'; div.innerText = _mp ? savedContent.replace(/\n{2,}/g, '\n') : savedContent; container.appendChild(div);
         }
     }
     function sendOfflineMessage() {
         const input = document.getElementById('offline-input-field'); const text = input.value.trim(); if(!text) return;
         let savedContent = localStorage.getItem('offline_content') || ''; if(savedContent) savedContent += '\n\n';
-        savedContent += text; localStorage.setItem('offline_content', savedContent); input.value = ''; renderOfflineContent();
+        savedContent += text; localStorage.setItem('offline_content', savedContent); input.value = ''; renderOfflineContent(); try { ofmpTick(); } catch (e) {}
     }
     async function summarizeOfflineScene(btnElement) {
         const session = getOfflineSession(currentOfflineSessionId);
@@ -8497,7 +8687,7 @@
         loadBlogBeautify();
         renderXunyanProfile();
     }
-    function openBlog() { renderBlogPage(); openScreen('blog-screen'); try { initXyBeauty(); renderXyBeautyStrip(); } catch (e) { console.warn(e); } }
+    function openBlog() { renderBlogPage(); openScreen('blog-screen'); try { initXyBeauty(); renderXyBeautyStrip(); initOfflineBeauty(); renderOfflineBeautyStrip(); } catch (e) { console.warn(e); } }
 
     document.getElementById('xyb-avatar-upload').addEventListener('change', function(e) {
         const file = e.target.files[0];
@@ -23275,6 +23465,48 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 .xyb-check svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
 .xyb-check.on { background: #111; }
 .xyb-check.on svg { opacity: 1; }
+
+/* --- 线下美化：MINIPLAY 版式 --- */
+.ofmp-top, .ofmp-hero, .ofmp-head, .ofmp-player { display: none; }
+#contact-offline-screen[data-beauty="mp"] { background-color: #f2f2f3 !important; background-image: none !important; }
+#contact-offline-screen[data-beauty="mp"] .dashboard-top-nav { display: none !important; }
+#contact-offline-screen[data-beauty="mp"] .ofmp-top { display: block; padding: calc(var(--sat) + 16px) 20px 0; text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 3.6px; color: #6b6b6b; }
+#contact-offline-screen[data-beauty="mp"] .ofmp-hero { display: flex; align-items: center; gap: 18px; padding: 22px 20px 0; }
+.ofmp-hero-img { width: 126px; height: 126px; border-radius: 6px; background: #dedee0 center/cover no-repeat; flex: 0 0 auto; }
+.ofmp-hero-txt { min-width: 0; }
+.ofmp-title { font-size: 19px; font-weight: 800; letter-spacing: -.2px; color: #2f2f2f; outline: none; }
+.ofmp-sub { margin-top: 9px; font-size: 12.5px; font-weight: 700; letter-spacing: .2px; color: #8b8b8b; outline: none; }
+#contact-offline-screen[data-beauty="mp"] .ofmp-head { display: block; padding: 26px 20px 0; font-size: 15px; font-weight: 800; letter-spacing: .1px; color: #3a3a3a; outline: none; }
+#contact-offline-screen[data-beauty="mp"] #offline-content-area { padding: 12px 20px 6px; }
+#contact-offline-screen[data-beauty="mp"] #offline-content-area > div { background: transparent !important; padding: 0 !important; border-radius: 0 !important; font-size: 14px !important; line-height: 1.95 !important; letter-spacing: .8px !important; color: #9a9a9a !important; text-align: justify; box-shadow: none !important; }
+#contact-offline-screen[data-beauty="mp"] .ofmp-player { display: block; padding: 8px 20px 0; flex-shrink: 0; }
+.ofmp-prog { display: flex; align-items: center; gap: 12px; font-size: 11px; letter-spacing: 1px; color: #9a9a9a; }
+.ofmp-track { position: relative; flex: 1; height: 2px; background: #d8d8da; border-radius: 2px; }
+.ofmp-dot { position: absolute; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: #7d7d7d; transform: translate(-50%, 0); }
+.ofmp-ctrl { display: flex; align-items: center; justify-content: center; gap: 46px; padding: 18px 0 4px; }
+.ofmp-btn { display: flex; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ofmp-btn svg { width: 21px; height: 21px; fill: #3a3a3a; }
+.ofmp-btn.play svg { width: 26px; height: 26px; }
+
+/* --- 线下美化卡片预览小样 --- */
+.ofpv-host { position: absolute; inset: 0; }
+.ofpv { position: absolute; inset: 0; background: #f5f5f7; padding: 10px; box-sizing: border-box; }
+.ofpv-nav { background: #fff; border-radius: 8px; padding: 7px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 8.5px; font-weight: 700; color: #1c1c1e; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+.ofpv-nav .dots { font-size: 7px; letter-spacing: 2px; color: #333; }
+.ofpv-card { margin-top: 8px; background: rgba(255,255,255,.85); border-radius: 8px; padding: 8px; min-height: 70px; font-size: 6.5px; line-height: 1.7; color: #444; white-space: pre-wrap; }
+.ofpv-mp { background: #f2f2f3; }
+.ofpv-mp .lbl { text-align: center; font-size: 6px; font-weight: 800; letter-spacing: 2.4px; color: #6b6b6b; margin-top: 3px; }
+.ofpv-mp .hero { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.ofpv-mp .ph { width: 74px; height: 74px; border-radius: 4px; background: #dedee0; flex: 0 0 auto; }
+.ofpv-mp .tt { font-size: 11.5px; font-weight: 800; color: #2f2f2f; }
+.ofpv-mp .st { margin-top: 5px; font-size: 8px; font-weight: 700; color: #8b8b8b; }
+.ofpv-mp .hd { margin-top: 14px; font-size: 9.5px; font-weight: 800; color: #3a3a3a; }
+.ofpv-mp .bd { margin-top: 8px; font-size: 8px; line-height: 2; letter-spacing: .5px; color: #9a9a9a; text-align: justify; }
+.ofpv-mp .pr { margin-top: 12px; display: flex; align-items: center; gap: 6px; font-size: 6px; color: #9a9a9a; }
+.ofpv-mp .tr { position: relative; flex: 1; height: 1px; background: #d8d8da; }
+.ofpv-mp .dt { position: absolute; top: -1.5px; left: 58%; width: 4px; height: 4px; border-radius: 50%; background: #7d7d7d; }
+.ofpv-mp .ctl { display: flex; justify-content: center; gap: 18px; margin-top: 9px; }
+.ofpv-mp .ctl svg { width: 10px; height: 10px; fill: #3a3a3a; }
 
 
 </style>
