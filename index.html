@@ -855,7 +855,7 @@
     .chat-msg-row.left { flex-direction: row; justify-content: flex-start; }
     .chat-msg-row.right { flex-direction: row-reverse; justify-content: flex-start; }
     /* KakaoTalk 原稿下，让出 App 自己的行距与宽度，避免和原稿的 margin/百分比打架 */
-    #chat-screen.theme-kakao #chat-container { gap: 0 !important; }
+    html body #chat-screen.theme-kakao #chat-container { gap: 0 !important; padding-top: 4px !important; }
     #chat-screen.theme-kakao .chat-msg-content { flex: 1 1 auto !important; max-width: none !important; min-width: 0 !important; }
     #chat-screen.theme-kakao .chat-msg-row { gap: 0 !important; }
 
@@ -4272,7 +4272,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.30</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.31</div>
         </div>
     </div>
 
@@ -4290,9 +4290,18 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.30 · 共 40 次改动</div>
+        <div class="chg-sub">v2.1 → v3.31 · 共 41 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.31</span></div>
+            <div class="chg-name">消掉第一条时间戳上面的空白块</div>
+            <ul class="chg-notes">
+                    <li>原因：这套主题的顶栏是跟着内容走的（不再是浮在内容上面），但 App 还额外给聊天区留了「顶栏高度 + 状态栏」那一整块上边距，于是头顶多出一大块白</li>
+                    <li>修法：只在这套主题下把那份重复的上边距降到 4px，其他主题、顶栏、气泡、底栏都没动</li>
+                    <li>第一条时间戳现在直接贴着顶栏下方出现，不再有一大截空白</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.30</span></div>
             <div class="chg-name">修短句乱换行与时间戳上下的大空档</div>
@@ -25245,6 +25254,9 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 html body #chat-screen:not(.group-chat-screen):not(.theme-uwu):not(.theme-solo) #chat-container,
 html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-screen) #chat-container {
     padding-top: calc(44px + var(--sat)) !important;
+}
+html body #chat-screen.theme-kakao:not(.group-chat-screen):not(.theme-uwu):not(.theme-solo) #chat-container {
+    padding-top: 4px !important;
 }
 html body #chat-screen:not(.group-chat-screen):not(.theme-uwu):not(.theme-solo) #typing-indicator[style*="block"],
 html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-screen) #typing-indicator[style*="block"] {
