@@ -3933,7 +3933,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.1</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.2</div>
         </div>
     </div>
 
@@ -3951,9 +3951,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.1 · 共 11 次改动</div>
+        <div class="chg-sub">v2.1 → v3.2 · 共 12 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.2</span></div>
+            <div class="chg-name">表情包 docx 导入修复</div>
+            <ul class="chg-notes">
+                    <li>内置 docx 解析：按 zip 目录取出正文，用系统解压后逐段还原换行，不再依赖外部库</li>
+                    <li>兼容 txt / json / docx 原有三种路径，解析结果仍是名称＋图片地址</li>
+                    <li class="chg-fix"><span class="chg-tag">修复</span>上传 docx 后毫无反应——页面里从未打包 mammoth，解析器undefined，报错被吞掉</li>
+                    <li class="chg-fix"><span class="chg-tag">修复</span>docx 超链接会把同一地址写两遍，旧逻辑删光空白后拼成坏链接，改为只取第一个</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.1</span></div>
             <div class="chg-name">更新记录页</div>
@@ -5796,7 +5806,8 @@
             const httpIndex = line.search(/https?:\/\//i);
             if (httpIndex !== -1) {
                 let rawUrl = line.substring(httpIndex).trim();
-                let cleanUrl = rawUrl.replace(/\s/g, '');
+                let firstToken = (rawUrl.split(/\s+/)[0] || '').trim();
+                let cleanUrl = /\./.test(firstToken) ? firstToken : rawUrl.replace(/\s/g, '');
                 cleanUrl = cleanUrl.replace(/[`'"，。！？、\]【（]+$/, '');
                 
                 let meaning = line.substring(0, httpIndex).trim();
@@ -23087,5 +23098,80 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 })();
 </script>
 
+
+<script>
+/* ===== 内置 docx 文本解析（替代未打包的 mammoth，2026-12-22） ===== */
+(function () {
+    if (typeof window.mammoth !== 'undefined') return;
+
+    function zipFindEntry(buf, name) {
+        const dv = new DataView(buf), u8 = new Uint8Array(buf);
+        let eocd = -1;
+        const min = Math.max(0, buf.byteLength - 66000);
+        for (let i = buf.byteLength - 22; i >= min; i--) {
+            if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+        }
+        if (eocd < 0) return null;
+        const count = dv.getUint16(eocd + 10, true);
+        let p = dv.getUint32(eocd + 16, true);
+        const dec = new TextDecoder();
+        for (let i = 0; i < count; i++) {
+            if (p + 46 > buf.byteLength || dv.getUint32(p, true) !== 0x02014b50) break;
+            const method = dv.getUint16(p + 10, true);
+            const csize = dv.getUint32(p + 20, true);
+            const nlen = dv.getUint16(p + 28, true);
+            const elen = dv.getUint16(p + 30, true);
+            const clen = dv.getUint16(p + 32, true);
+            const lho = dv.getUint32(p + 42, true);
+            const nm = dec.decode(u8.subarray(p + 46, p + 46 + nlen));
+            if (nm === name) {
+                const lnl = dv.getUint16(lho + 26, true), lex = dv.getUint16(lho + 28, true);
+                const start = lho + 30 + lnl + lex;
+                return { method: method, data: u8.subarray(start, start + csize) };
+            }
+            p += 46 + nlen + elen + clen;
+        }
+        return null;
+    }
+
+    async function inflateRaw(data) {
+        if (typeof DecompressionStream === 'undefined') {
+            throw new Error('这台设备的系统版本不支持解压 docx，请升级系统，或把内容另存为 txt 再上传');
+        }
+        const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+        return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+
+    async function docxToText(arrayBuffer) {
+        const entry = zipFindEntry(arrayBuffer, 'word/document.xml');
+        if (!entry) throw new Error('这不是有效的 docx 文件');
+        const bytes = entry.method === 0 ? entry.data : await inflateRaw(entry.data);
+        const xml = new TextDecoder('utf-8').decode(bytes);
+        const doc = new DOMParser().parseFromString(xml, 'application/xml');
+        const paras = doc.getElementsByTagName('w:p');
+        const out = [];
+        for (let i = 0; i < paras.length; i++) {
+            const p = paras[i];
+            let line = '';
+            const nodes = p.getElementsByTagName('*');
+            for (let j = 0; j < nodes.length; j++) {
+                const n = nodes[j];
+                const tag = n.tagName;
+                if (tag === 'w:t') line += n.textContent;
+                else if (tag === 'w:tab') line += '\t';
+                else if (tag === 'w:br' || tag === 'w:cr') line += '\n';
+            }
+            out.push(line);
+        }
+        return out.join('\n');
+    }
+
+    window.mammoth = {
+        extractRawText: function (opts) {
+            return docxToText(opts.arrayBuffer).then(function (value) { return { value: value }; });
+        }
+    };
+})();
+</script>
 </body>
 </html>
