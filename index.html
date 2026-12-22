@@ -508,6 +508,33 @@
     .cl-remark { font-size: 16px; font-weight: 600; color: #1c1c1e; margin-bottom: 4px; }
     .cl-sub { font-size: 13px; color: #8e8e93; display: flex; align-items: center; gap: 4px; }
 
+    /* --- 人设页（通讯录）极简重绘 --- */
+    #contact-list-screen .cx-head { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 8px) 14px 0; }
+    #contact-list-screen .cx-icon { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    #contact-list-screen .cx-icon svg { width: 20px; height: 20px; fill: none; stroke: #111; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    #contact-list-screen .cx-icon:active { opacity: .45; }
+    #contact-list-screen .cx-title { font-size: 19px; font-weight: 800; letter-spacing: 1.4px; color: #111; }
+    #contact-list-screen .cx-count { padding: 2px 22px 16px; font-size: 9px; font-weight: 700; letter-spacing: 2.6px; color: #bcbcbc; }
+    #contact-list-screen .cl-list { padding: 0 0 108px; }
+    #contact-list-screen .cl-item { padding: 14px 22px; border-bottom: 1px solid #f2f2f2; align-items: center; }
+    #contact-list-screen .cl-item:active { background: #fafafa; }
+    #contact-list-screen .cl-avatar { width: 52px; height: 52px; border-radius: 50%; background-color: #f0f1f2; color: #8d8d8d; font-size: 18px; font-weight: 600; margin-right: 15px; box-shadow: inset 0 0 0 1px #e8e9ea; }
+    #contact-list-screen .cl-remark { font-size: 16.5px; font-weight: 700; letter-spacing: .2px; color: #111; margin-bottom: 4px; }
+    #contact-list-screen .cl-sub { font-size: 11.5px; font-weight: 500; letter-spacing: .8px; color: #a2a2a2; }
+    #contact-list-screen .cl-chev { flex: 0 0 auto; margin-left: 10px; display: flex; }
+    #contact-list-screen .cl-chev svg { width: 15px; height: 15px; fill: none; stroke: #cfcfcf; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    #contact-list-screen .cl-empty { display: flex; flex-direction: column; align-items: center; padding-top: 26vh; }
+    #contact-list-screen .cl-empty-rule { width: 34px; height: 1px; background: #e4e4e4; }
+    #contact-list-screen .cl-empty-t { margin-top: 18px; font-size: 13px; font-weight: 600; letter-spacing: 1.4px; color: #9b9b9b; }
+    #contact-list-screen .cl-empty-s { margin-top: 8px; font-size: 9px; font-weight: 700; letter-spacing: 2.6px; color: #c9c9c9; }
+    #contact-list-screen .cl-bottom-nav { left: 0; right: 0; bottom: 0; border-radius: 0; background: #ffffff; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; border-top: 1px solid #efefef; padding: 9px 22px calc(7px + env(safe-area-inset-bottom)); justify-content: space-between; }
+    #contact-list-screen .cl-nav-item { gap: 5px; font-size: 9.5px; font-weight: 600; letter-spacing: 1.2px; color: #b0b0b0; }
+    #contact-list-screen .cl-nav-item svg { width: 20px; height: 20px; fill: none; stroke: #b0b0b0; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    #contact-list-screen .cl-nav-item.active { color: #111; }
+    #contact-list-screen .cl-nav-item.active svg { fill: none; stroke: #111; }
+    #contact-list-screen .cl-nav-search { width: 34px; height: 34px; background: transparent; box-shadow: none; border: 1px solid #e2e2e2; }
+    #contact-list-screen .cl-nav-search svg { width: 16px; height: 16px; stroke: #111; stroke-width: 1.6; }
+
     /* 底部导航 (修复全屏下胶囊过大悬空问题) */
     .cl-bottom-nav { 
         position: absolute; 
@@ -3934,7 +3961,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.16</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.17</div>
         </div>
     </div>
 
@@ -3952,9 +3979,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.16 · 共 26 次改动</div>
+        <div class="chg-sub">v2.1 → v3.17 · 共 27 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.17</span></div>
+            <div class="chg-name">人设页按全局风格重绘</div>
+            <ul class="chg-notes">
+                    <li>顶栏换成细线返回与细线加号，标题放大加粗，下面加 PERSONA 大写宽字距灰标</li>
+                    <li>列表头像改为灰底细描边圆形，名字加粗，身份小字宽字距，右侧加细箭头</li>
+                    <li>空态改成细线、暂无联系人、NO CONTACTS YET 三行居中</li>
+                    <li>底部导航去掉胶囊阴影改为贴底发丝线通栏，图标改细线描边，选中为黑</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.16</span></div>
             <div class="chg-name">MINIPLAY 方图可换图，预览去掉正文</div>
@@ -4922,17 +4959,18 @@
 
 <!-- 通讯录 App - 列表界面 (Char) -->
 <div class="fullscreen-screen" id="contact-list-screen" data-inspector-id="html:3b8ecc51:865">
-    <div class="cl-header" data-inspector-id="html:3b8ecc51:866">
-        <button class="cl-header-btn" onclick="closeScreen('contact-list-screen')" data-inspector-id="html:3b8ecc51:867">返回</button>
-        <div class="cl-title" data-inspector-id="html:3b8ecc51:868">人设</div>
-        <button class="cl-header-btn" onclick="openContactEdit()" data-inspector-id="html:3b8ecc51:869"><svg style="width:24px;height:24px;stroke:#007aff;stroke-width:2;fill:none;" viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:870"><path d="M12 5v14M5 12h14" data-inspector-id="html:3b8ecc51:871"></path></svg></button>
+    <div class="cx-head">
+        <div class="cx-icon" onclick="closeScreen('contact-list-screen')"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div>
+        <div class="cx-title">人设</div>
+        <div class="cx-icon" onclick="openContactEdit()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
     </div>
+    <div class="cx-count" id="cx-count">PERSONA</div>
     <div class="cl-list" id="contact-list-container" data-inspector-id="html:3b8ecc51:872"></div>
-    <div class="cl-bottom-nav" data-inspector-id="html:3b8ecc51:873">
-        <div class="cl-nav-item active" data-inspector-id="html:3b8ecc51:874"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:875"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z" data-inspector-id="html:3b8ecc51:876"/></svg><span data-inspector-id="html:3b8ecc51:877">通话</span></div>
-        <div class="cl-nav-item" data-inspector-id="html:3b8ecc51:878"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:879"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" data-inspector-id="html:3b8ecc51:880"/></svg><span data-inspector-id="html:3b8ecc51:881">通讯录</span></div>
-        <div class="cl-nav-item" data-inspector-id="html:3b8ecc51:882"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:883"><path d="M9 4h6v2H9zm7 0h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M7 8h10M7 12h10M7 16h10" data-inspector-id="html:3b8ecc51:884"/></svg><span data-inspector-id="html:3b8ecc51:885">拨号键盘</span></div>
-        <div class="cl-nav-search" data-inspector-id="html:3b8ecc51:886"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:887"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" data-inspector-id="html:3b8ecc51:888"/></svg></div>
+    <div class="cl-bottom-nav">
+        <div class="cl-nav-item active"><svg viewBox="0 0 24 24"><path d="M6.5 4h3l1.6 4-2 1.4a12 12 0 0 0 5.5 5.5l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/></svg><span>通话</span></div>
+        <div class="cl-nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.3 3.1-5.6 7-5.6s7 2.3 7 5.6"/></svg><span>通讯录</span></div>
+        <div class="cl-nav-item"><svg viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="11" height="17" rx="2"/><path d="M9.5 7.5h5M9.5 11h5M9.5 14.5h5"/></svg><span>拨号键盘</span></div>
+        <div class="cl-nav-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></div>
     </div>
 </div>
 
@@ -8916,12 +8954,14 @@
 
     async function renderContactList() {
         const container = document.getElementById('contact-list-container'); container.innerHTML = '';
-        if (contacts.length === 0) { container.innerHTML = '<div style="text-align:center; color:#999; margin-top:50px;">暂无联系人</div>'; return; }
+        const cntEl = document.getElementById('cx-count');
+        if (cntEl) cntEl.textContent = 'PERSONA · ' + (contacts.length ? contacts.length + ' 位' : 'EMPTY');
+        if (contacts.length === 0) { container.innerHTML = '<div class="cl-empty"><div class="cl-empty-rule"></div><div class="cl-empty-t">暂无联系人</div><div class="cl-empty-s">NO CONTACTS YET</div></div>'; return; }
         for (let i = 0; i < contacts.length; i++) {
             const c = contacts[i]; const displayName = c.remark || c.name || '未命名'; const initial = displayName.charAt(0);
             const div = document.createElement('div'); div.className = 'cl-item'; div.onclick = () => openContactEdit(c.id);
             let avatarStyle = ''; const savedImg = await getImageFromDB(`contact_avatar_${c.id}`); if (savedImg) avatarStyle = `background-image: url(${savedImg}); color: transparent;`;
-            div.innerHTML = `<div class="cl-avatar" style="${avatarStyle}">${savedImg ? '' : initial}</div><div class="cl-info"><div class="cl-remark">${displayName}</div><div class="cl-sub">↗ ${c.identity || c.name || '未知'}</div></div>`;
+            div.innerHTML = `<div class="cl-avatar" style="${avatarStyle}">${savedImg ? '' : initial}</div><div class="cl-info"><div class="cl-remark">${displayName}</div><div class="cl-sub">${c.identity || c.name || '未知'}</div></div><div class="cl-chev"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>`;
             container.appendChild(div);
         }
     }
