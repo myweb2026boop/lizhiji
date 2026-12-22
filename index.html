@@ -3930,14 +3930,128 @@
 
     <div class="st-label" data-inspector-id="html:3b8ecc51:289"><span data-inspector-id="html:3b8ecc51:290">关于</span><em data-inspector-id="html:3b8ecc51:291">ABOUT</em></div>
     <div class="st-list" data-inspector-id="html:3b8ecc51:292">
-        <div class="st-row" style="cursor:default;" data-inspector-id="html:3b8ecc51:293">
+        <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v2.0</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.1</div>
         </div>
     </div>
 
     <div class="st-footer" data-inspector-id="html:3b8ecc51:302">梨汁机 · 所有数据只保存在这台设备上</div>
+</div>
+
+<!-- 更新记录 -->
+<div class="fullscreen-screen" id="changelog-screen">
+    <div class="chg-page">
+        <div class="chg-nav">
+            <div class="chg-back" onclick="closeScreen('changelog-screen')" role="button" aria-label="返回">
+                <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg>
+            </div>
+        </div>
+
+        <div class="chg-kicker">CHANGELOG</div>
+        <div class="chg-title">更新记录</div>
+        <div class="chg-sub">v2.1 → v3.1 · 共 11 次改动</div>
+
+        <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.1</span></div>
+            <div class="chg-name">更新记录页</div>
+            <ul class="chg-notes">
+                    <li>点设置页最下方的「梨汁机」进入，按时间倒序排列</li>
+                    <li>每条写清改了什么，其中修掉的问题用方框「修复」标出</li>
+                    <li>顶部写明版本跨度与累计改动次数</li>
+            </ul>
+        </div>
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.0</span></div>
+            <div class="chg-name">API 配置页重绘</div>
+            <ul class="chg-notes">
+                    <li>白底通栏取代黑色头部＋白色大卡片，与设置页同一套版式</li>
+                    <li>字段改为大写小标＋发丝下划线，聚焦时线转黑</li>
+                    <li>温度滑块改 2px 灰轨＋黑圆钮，测试连接 / 保存配置改方角双按钮</li>
+                    <li>预设管理弹窗同步黑白：方角细边、实黑主按钮、灰字取消</li>
+            </ul>
+        </div>
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v2.9</span></div>
+            <div class="chg-name">设置页四张圆图可换</div>
+            <ul class="chg-notes">
+                    <li>头像与三张 moments 图点选相册上传，居中裁方后自动保存</li>
+                    <li class="chg-fix"><span class="chg-tag">修复</span>旧样式 .st-poster img{pointer-events:none} 吞掉点击，圈图完全无反应</li>
+                    <li class="chg-fix"><span class="chg-tag">修复</span>全局 file input 默认 pointer-events:none，透明输入层需强制覆盖</li>
+            </ul>
+        </div>
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v2.8</span></div>
+            <div class="chg-name">海报改为可编辑文字层</div>
+            <ul class="chg-notes">
+                    <li>整张海报重做成 HTML 版式：文字是真文本，引号抠成透明 PNG，圆图单独裁切</li>
+                    <li>标题、署名、情话三处双击可改，松开自动保存</li>
+                    <li class="chg-fix"><span class="chg-tag">修复</span>iOS 上 innerText 把软换行当硬换行返回，保存后情话被截断——改成节点遍历解析换行，存储键升至 v2</li>
+            </ul>
+        </div>
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v2.7</span></div>
+            <div class="chg-name">设置页去顶栏 + 列表改版</div>
+            <ul class="chg-notes">
+                    <li>删除 PREFERENCES / 设置 顶栏，海报直接顶到状态栏下</li>
+                    <li>列表行去图标，改粗黑标题＋灰色小字＋黑实线分组＋发丝分隔</li>
+                    <li class="chg-fix"><span class="chg-tag">修复</span>settings-avatar 为空时打开设置页崩溃</li>
+            </ul>
+        </div>
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v2.6</span></div>
+            <div class="chg-name">设置页换成海报</div>
+            <ul class="chg-notes">
+                    <li>删除默认昵称行、通用 / GENERAL 小标题、全屏模式开关</li>
+                    <li>原位嵌入海报图，被删元素补 JS 空值保护</li>
+            </ul>
+        </div>
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v2.5</span></div>
+            <div class="chg-name">桌面拖拽互换 + 世界书间距</div>
+            <ul class="chg-notes">
+                    <li>图标拖到另一个 App 上即互换位置</li>
+                    <li>世界书页引号与正文之间的空白收紧</li>
+            </ul>
+        </div>
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.21</span><span class="chg-ver">v2.4</span></div>
+            <div class="chg-name">顶栏安全区修复</div>
+            <ul class="chg-notes">
+                    <li>讯言 / 页ノート / 𝕊olo 三套主题顶栏避开状态栏</li>
+                    <li class="chg-fix"><span class="chg-tag">修复</span>Notes / 𝕏 暗色与亮色页导航被状态栏按钮压住</li>
+            </ul>
+        </div>
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.21</span><span class="chg-ver">v2.3</span></div>
+            <div class="chg-name">内置聊天主题排版修复</div>
+            <ul class="chg-notes">
+                    <li>uwu 顶栏安全区补偿、solo fixed 定位还原、去水印脚本跳过自身 UI</li>
+                    <li class="chg-fix"><span class="chg-tag">修复</span>暗色与亮色聊天页输入条悬空在页面中部</li>
+            </ul>
+        </div>
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.20</span><span class="chg-ver">v2.2</span></div>
+            <div class="chg-name">桌面精简</div>
+            <ul class="chg-notes">
+                    <li>删除第二页与多余 App，只保留第一面</li>
+                    <li>底栏胶囊与图标间距校准</li>
+            </ul>
+        </div>
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.10</span><span class="chg-ver">v2.1</span></div>
+            <div class="chg-name">全屏 PWA 改造</div>
+            <ul class="chg-notes">
+                    <li>viewport-fit=cover 与安全区变量 --sat，隐藏 Safari 顶底栏</li>
+                    <li>各页顶栏按安全区补偿高度</li>
+            </ul>
+        </div>
+        </div>
+
+        <div class="chg-foot">梨汁机 · 每次改动都在这里留痕</div>
+    </div>
 </div>
 
 <!-- 全新仿图 API 设置界面 -->
@@ -5351,6 +5465,13 @@
             if (meta) meta.setAttribute('content', bg);
         } catch (e) {}
     }
+    function openChangelog() {
+        const el = document.getElementById('changelog-screen');
+        if (!el) return;
+        openScreen('changelog-screen');
+        el.scrollTop = 0;
+    }
+
     function openScreen(id) {
         const el = document.getElementById(id);
         if (el) el.classList.add('active');
@@ -22799,6 +22920,33 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 #preset-manage-modal .preset-btn { border-radius: 0; border: 1px solid #111; background: #111; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: .3px; }
 #preset-manage-modal .preset-btn.blue, #preset-manage-modal .preset-btn.red { background: #fff; color: #111; }
 #preset-manage-modal .preset-close-btn { border-radius: 0 !important; background: #fff !important; border: 0; border-top: 1px solid #e2e2e2; color: #9b9b9b; letter-spacing: .6px; padding: 15px 0 3px; margin-top: 14px; font-size: 13px; text-align: center; }
+
+/* ===== 更新记录页 · 与海报同版式（2026-12-22） ===== */
+#changelog-screen { background: #fff !important; z-index: 6000 !important; }
+#changelog-screen.active { display: block !important; }
+#changelog-screen .chg-page { padding: calc(var(--sat) + 8px) 26px 56px; background: #fff; min-height: 100%; box-sizing: border-box; }
+#changelog-screen .chg-nav { height: 36px; display: flex; align-items: center; }
+#changelog-screen .chg-back { width: 34px; height: 34px; margin-left: -7px; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#changelog-screen .chg-back:active { opacity: .45; }
+#changelog-screen .chg-back svg { width: 21px; height: 21px; fill: none; stroke: #111; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#changelog-screen .chg-kicker { margin-top: 18px; font-size: 9px; font-weight: 700; letter-spacing: 2.8px; color: #a8a8a8; }
+#changelog-screen .chg-title { margin-top: 9px; font-size: 34px; line-height: 1; font-weight: 700; letter-spacing: -.05em; color: #111; }
+#changelog-screen .chg-sub { margin-top: 12px; margin-bottom: 8px; font-size: 10.5px; letter-spacing: .4px; color: #a2a2a2; }
+#changelog-screen .chg-list { border-top: 1px solid #111; }
+#changelog-screen .chg-item { padding: 22px 0 20px; border-bottom: 1px solid #ececec; }
+#changelog-screen .chg-head { display: flex; align-items: baseline; justify-content: space-between; }
+#changelog-screen .chg-date { font-size: 10px; font-weight: 600; letter-spacing: 1.7px; color: #9d9d9d; }
+#changelog-screen .chg-ver { font-size: 10px; font-weight: 700; letter-spacing: 1.7px; color: #111; }
+#changelog-screen .chg-name { margin-top: 9px; font-size: 17px; font-weight: 700; letter-spacing: -.02em; color: #111; line-height: 1.35; }
+#changelog-screen .chg-notes { list-style: none; margin: 10px 0 0; padding: 0; }
+#changelog-screen .chg-notes li { position: relative; padding-left: 13px; margin-bottom: 6px; font-size: 12.5px; line-height: 1.75; color: #4a4a4a; letter-spacing: -.1px; }
+#changelog-screen .chg-notes li:last-child { margin-bottom: 0; }
+#changelog-screen .chg-notes li::before { content: "\2013"; position: absolute; left: 0; top: 0; color: #c2c2c2; }
+#changelog-screen .chg-notes li.chg-fix { color: #111; }
+#changelog-screen .chg-notes li.chg-fix::before { content: none; }
+#changelog-screen .chg-tag { display: inline-block; margin-right: 7px; padding: 1.5px 4px 1px; border: 1px solid #111; font-size: 8.5px; font-weight: 700; letter-spacing: 1px; line-height: 1.2; vertical-align: 1px; color: #111; }
+#changelog-screen .chg-foot { margin-top: 30px; text-align: center; font-size: 10px; letter-spacing: .18em; color: #b3b3b3; }
+
 </style>
 
 </div>
