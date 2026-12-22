@@ -4272,7 +4272,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.31</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.32</div>
         </div>
     </div>
 
@@ -4290,9 +4290,18 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.31 · 共 41 次改动</div>
+        <div class="chg-sub">v2.1 → v3.32 · 共 42 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.32</span></div>
+            <div class="chg-name">底栏换回你自己的美化（愿愿那套）</div>
+            <ul class="chg-notes">
+                    <li>原因：套用这套 Kakao 主题时会把你的全局美化整体停用，底栏就退回成系统默认那套（灰胶囊、黑色笑脸加号），等于把你的底栏美化弄丢了</li>
+                    <li>修法：套用这套主题时，只把你全局美化里「底栏」那部分规则接回来，气泡、头像、字体这些仍然完全走原稿</li>
+                    <li>现在底栏是圆圈描边麦克风、白色描边输入框、圆圈描边笑脸与加号、浅灰底栏，输入与发送正常</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.23</span><span class="chg-ver">v3.31</span></div>
             <div class="chg-name">消掉第一条时间戳上面的空白块</div>
@@ -21756,6 +21765,29 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         header.style.setProperty('--uwu-user-avatar', userImg ? `url("${userImg}")` : 'none');
     }
 
+    // 从用户自己的全局美化里只挑「底栏」相关规则，内置换肤时继续沿用（不碰气泡/头像/顶栏）
+    function globalBarOnlyCss() {
+        try {
+            let g = localStorage.getItem('global_chat_css') || (typeof YUANYUAN_DAY_FULL_CSS !== 'undefined' ? YUANYUAN_DAY_FULL_CSS : '');
+            if (!g) return '';
+            if (typeof resolveGlobalThemeCss === 'function') g = resolveGlobalThemeCss(g);
+            if (typeof inlineKkImages === 'function') g = inlineKkImages(g);
+            const TOK = /chat-input-bar|chat-input-wrapper|input-wrapper|chat-input-field|chat-input-icon|chat-input-area|sticker-msg-btn|add-msg-btn|uwu-toggle-btn|send-btn|message-input-area/;
+            const out = [];
+            const re = /([^{}]+)\{([^{}]*)\}/g;
+            let m;
+            while ((m = re.exec(g))) {
+                const sel = m[1];
+                const body = m[2];
+                if (TOK.test(sel)) { out.push(sel.trim() + '{' + body + '}'); continue; }
+                // 纯自定义属性块（配色变量）一起带上，底栏的底色/描边靠它们
+                const decls = body.replace(/\/\*[\s\S]*?\*\//g, '').split(';').map(x => x.trim()).filter(Boolean);
+                if (decls.length && decls.every(d => d.startsWith('--'))) out.push(sel.trim() + '{' + body + '}');
+            }
+            return out.join('\n');
+        } catch (e) { return ''; }
+    }
+
     function applyCharChatCSS(charId) {
         let styleEl = document.getElementById('char-chat-style');
         if(!styleEl) {
@@ -21780,6 +21812,12 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             if (BUILTIN_CHAT_THEMES[presetName]) {
                 if (globalStyle) globalStyle.disabled = true;
                 styleEl.innerHTML = BUILTIN_CHAT_THEMES[presetName];
+                // 气泡/头像走内置主题，底栏继续用用户自己的美化（愿愿那套：圆圈描边按钮 + 白色描边输入框 + 浅灰底栏）
+                if (presetName === 'builtin:kakao-avatar') {
+                    const barCss = globalBarOnlyCss();
+                    if (barCss) styleEl.innerHTML += '\n/* ==== 底栏沿用用户自己的美化 ==== */\n' + barCss
+                        + '\nhtml body #chat-screen.theme-kakao #chat-input-bar{ background: var(--wc-bg-input-bar, #F5F5F5) !important; border-top: 1px solid rgba(0,0,0,0.06) !important; }';
+                }
                 applyUwuHeaderTheme(presetName === 'builtin:uwu-day' || presetName === 'builtin:uwu-night');
                 syncWechatThemeClass();
                 refreshChatRowStructure();
