@@ -4272,7 +4272,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.32</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.33</div>
         </div>
     </div>
 
@@ -4290,9 +4290,18 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.32 · 共 42 次改动</div>
+        <div class="chg-sub">v2.1 → v3.33 · 共 43 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.23</span><span class="chg-ver">v3.33</span></div>
+            <div class="chg-name">底栏改回原稿那套（手绘爱心按钮）</div>
+            <ul class="chg-notes">
+                    <li>撤销上一版临时接进来的「愿愿」底栏，底栏重新完全由原稿决定</li>
+                    <li>最左按钮回到原稿的手绘爱心小图，输入框是原稿下的灰胶囊，笑脸与加号是原样，底栏白底</li>
+                    <li>气泡、头像、时间戳、顶部留白都不受影响</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.23</span><span class="chg-ver">v3.32</span></div>
             <div class="chg-name">底栏换回你自己的美化（愿愿那套）</div>
@@ -21812,12 +21821,6 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             if (BUILTIN_CHAT_THEMES[presetName]) {
                 if (globalStyle) globalStyle.disabled = true;
                 styleEl.innerHTML = BUILTIN_CHAT_THEMES[presetName];
-                // 气泡/头像走内置主题，底栏继续用用户自己的美化（愿愿那套：圆圈描边按钮 + 白色描边输入框 + 浅灰底栏）
-                if (presetName === 'builtin:kakao-avatar') {
-                    const barCss = globalBarOnlyCss();
-                    if (barCss) styleEl.innerHTML += '\n/* ==== 底栏沿用用户自己的美化 ==== */\n' + barCss
-                        + '\nhtml body #chat-screen.theme-kakao #chat-input-bar{ background: var(--wc-bg-input-bar, #F5F5F5) !important; border-top: 1px solid rgba(0,0,0,0.06) !important; }';
-                }
                 applyUwuHeaderTheme(presetName === 'builtin:uwu-day' || presetName === 'builtin:uwu-night');
                 syncWechatThemeClass();
                 refreshChatRowStructure();
