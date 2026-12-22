@@ -854,6 +854,11 @@
     .chat-msg-row { display: flex; align-items: flex-start; gap: 10px; max-width: 100%; position: relative; }
     .chat-msg-row.left { flex-direction: row; justify-content: flex-start; }
     .chat-msg-row.right { flex-direction: row-reverse; justify-content: flex-start; }
+    /* KakaoTalk 原稿下，让出 App 自己的行距与宽度，避免和原稿的 margin/百分比打架 */
+    #chat-screen.theme-kakao #chat-container { gap: 0 !important; }
+    #chat-screen.theme-kakao .chat-msg-content { flex: 1 1 auto !important; max-width: none !important; min-width: 0 !important; }
+    #chat-screen.theme-kakao .chat-msg-row { gap: 0 !important; }
+
     .chat-msg-avatar { width: 40px; height: 40px; border-radius: 50%; background-color: #e5e5ea; background-size: cover; background-position: center; flex-shrink: 0; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 18px; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
     .chat-msg-content { display: flex; flex-direction: column; max-width: 70%; }
     .chat-msg-row.left .chat-msg-content { align-items: flex-start; }
@@ -4267,7 +4272,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.29</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.30</div>
         </div>
     </div>
 
@@ -4285,9 +4290,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.29 · 共 39 次改动</div>
+        <div class="chg-sub">v2.1 → v3.30 · 共 40 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.30</span></div>
+            <div class="chg-name">修短句乱换行与时间戳上下的大空档</div>
+            <ul class="chg-notes">
+                    <li>原因：聊天列表残留了 App 自己的 15px 行间距，和原稿的 24px 外边距叠在一起，时间戳上下就空一大截</li>
+                    <li>原因：消息内容栏是「宽度跟着气泡缩」，原稿里气泡的 72% 上限再按这个窄宽度算，短句被挤成一字一行</li>
+                    <li>修法：这套主题下把 App 自己的行间距清零、内容栏改成占满剩余宽度，原稿数值一个没改</li>
+                    <li>「宝宝」「宝宝我在想要吃」这类短句现在都是单行，时间戳上下回到原稿的紧凑间距</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.29</span></div>
             <div class="chg-name">KakaoTalk 美化改成原稿直连，不加工</div>
@@ -21750,6 +21765,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             screenEl.classList.toggle('theme-wechat', activeCss.indexOf('--wc-bg-header') !== -1);
             screenEl.classList.toggle('theme-uwu', activeCss.indexOf('--uwu-char-avatar') !== -1);
             screenEl.classList.toggle('theme-solo', activeCss.indexOf('--solo-bubble-radius') !== -1);
+            screenEl.classList.toggle('theme-kakao', activeCss.indexOf('KakaoTalk 经典圆角方形头像') !== -1);
         }
         if (presetName) {
             if (BUILTIN_CHAT_THEMES[presetName]) {
