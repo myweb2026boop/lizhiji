@@ -3941,66 +3941,66 @@
 </div>
 
 <!-- 全新仿图 API 设置界面 -->
-<div class="fullscreen-screen" id="api-screen" data-inspector-id="html:3b8ecc51:303">
-    <div class="api-main-card" data-inspector-id="html:3b8ecc51:304">
-        <!-- 黑色顶部区域 -->
-        <div class="api-black-header" data-inspector-id="html:3b8ecc51:305">
-            <button class="api-back-btn" onclick="closeScreen('api-screen')" data-inspector-id="html:3b8ecc51:306">
-                <svg style="width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;" viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:307"><path d="M15 18l-6-6 6-6" data-inspector-id="html:3b8ecc51:308"></path></svg>
-            </button>
-            <div class="api-login-title" id="api-top-title" contenteditable="false" ondblclick="this.contentEditable='true'; this.focus();" onblur="saveApiTopTitle(this.innerText)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}" data-inspector-id="html:3b8ecc51:309">Log in</div>
+<div class="fullscreen-screen" id="api-screen">
+    <div class="api-page">
+        <div class="api-nav">
+            <div class="api-back" onclick="closeScreen('api-screen')" role="button" aria-label="返回">
+                <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg>
+            </div>
         </div>
-        
-        <!-- 白色圆角主体 -->
-        <div class="api-white-body" data-inspector-id="html:3b8ecc51:310">
-            <!-- 头像 -->
-            <div class="api-avatar-container" id="api-avatar" onclick="document.getElementById('api-avatar-upload').click()" data-inspector-id="html:3b8ecc51:311"></div>
 
-            <!-- 输入区 -->
-            <div class="api-input-group" data-inspector-id="html:3b8ecc51:312">
-                <input type="text" class="api-input" id="api-url" placeholder="API URL" data-inspector-id="html:3b8ecc51:313">
-            </div>
-            
-            <div class="api-input-group" data-inspector-id="html:3b8ecc51:314">
-                <input type="password" class="api-input" id="api-key" placeholder="API key" style="padding-right: 50px;" data-inspector-id="html:3b8ecc51:315">
-                <svg class="api-eye-icon" id="api-eye-icon" onclick="toggleApiPasswordVisibility()" viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:316">
-                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" data-inspector-id="html:3b8ecc51:317"/>
-                </svg>
+        <div class="api-kicker">CONNECTION</div>
+        <div class="api-title" id="api-top-title" contenteditable="false" ondblclick="this.contentEditable='true'; this.focus();" onblur="saveApiTopTitle(this.innerText)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">Log in</div>
+
+        <div class="api-avatar-row">
+            <div class="api-avatar-container" id="api-avatar" onclick="document.getElementById('api-avatar-upload').click()"></div>
+            <div class="api-avatar-note">点头像<br>换账号图标</div>
+        </div>
+
+        <div class="api-form">
+            <div class="api-field">
+                <div class="api-flabel">API URL</div>
+                <input type="text" class="api-input" id="api-url" placeholder="https://api.openai.com/v1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
             </div>
 
-            <!-- 模型名称与拉取 -->
-            <div class="api-input-row" style="position: relative;" data-inspector-id="html:3b8ecc51:318">
-                <input type="text" class="api-input" id="api-model-manual" placeholder="模型名称" data-inspector-id="html:3b8ecc51:319">
-                <button class="api-btn-pull" id="btn-pull-model" onclick="fetchApiModels()" data-inspector-id="html:3b8ecc51:320">拉取模型</button>
-                <!-- 下拉列表容器 -->
-                <div class="api-dropdown" id="api-model-dropdown" data-inspector-id="html:3b8ecc51:321"></div>
+            <div class="api-field">
+                <div class="api-flabel">API KEY</div>
+                <input type="password" class="api-input" id="api-key" placeholder="sk-…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+                <svg class="api-eye-icon" id="api-eye-icon" onclick="toggleApiPasswordVisibility()" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
             </div>
 
-            <!-- 最大 Token -->
-            <div class="api-input-group" data-inspector-id="html:3b8ecc51:322">
-                <input type="number" class="api-input" id="api-max-tokens" placeholder="最大 Token (默认 2048)" data-inspector-id="html:3b8ecc51:323">
-            </div>
-            
-            <!-- 温度调节 -->
-            <div class="api-slider-container" data-inspector-id="html:3b8ecc51:324">
-                <div class="api-slider-label" data-inspector-id="html:3b8ecc51:325">
-                    <span data-inspector-id="html:3b8ecc51:326">温度 (Temperature)</span>
-                    <span id="api-temp-val" data-inspector-id="html:3b8ecc51:327">0.7</span>
+            <div class="api-field api-field-row">
+                <div class="api-flabel">MODEL</div>
+                <div class="api-row-inner">
+                    <input type="text" class="api-input" id="api-model-manual" placeholder="模型名称" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+                    <button class="api-btn-pull" id="btn-pull-model" onclick="fetchApiModels()">拉取模型</button>
                 </div>
-                <input type="range" class="api-slider" id="api-temp" min="0" max="2" step="0.1" value="0.7" oninput="document.getElementById('api-temp-val').innerText = this.value" data-inspector-id="html:3b8ecc51:328">
+                <div class="api-dropdown" id="api-model-dropdown"></div>
             </div>
 
-            <!-- 预设操作 -->
-            <div class="api-preset-row" data-inspector-id="html:3b8ecc51:329">
-                <button class="api-preset-btn" onclick="openPresetManageModal()" data-inspector-id="html:3b8ecc51:330">管理预设</button>
+            <div class="api-field">
+                <div class="api-flabel">MAX TOKENS</div>
+                <input type="number" class="api-input" id="api-max-tokens" placeholder="默认 2048">
             </div>
 
-            <!-- 操作按钮行 (保存 & 测试) -->
-            <div class="api-action-btns" data-inspector-id="html:3b8ecc51:331">
-                <button class="api-submit-btn outline" onclick="testApiConnection(this)" data-inspector-id="html:3b8ecc51:332">测试连接</button>
-                <button class="api-submit-btn" onclick="saveApiConfig()" data-inspector-id="html:3b8ecc51:333">保存配置</button>
+            <div class="api-field api-field-slider">
+                <div class="api-flabel-row">
+                    <span class="api-flabel">TEMPERATURE</span>
+                    <span class="api-temp-val" id="api-temp-val">0.7</span>
+                </div>
+                <input type="range" class="api-slider" id="api-temp" min="0" max="2" step="0.1" value="0.7" oninput="document.getElementById('api-temp-val').innerText = this.value">
+            </div>
+
+            <div class="api-preset-row" onclick="openPresetManageModal()">
+                <span>管理预设</span><span class="api-arrow"></span>
             </div>
         </div>
+
+        <div class="api-action-btns">
+            <button class="api-submit-btn outline" onclick="testApiConnection(this)">测试连接</button>
+            <button class="api-submit-btn" onclick="saveApiConfig()">保存配置</button>
+        </div>
+        <div class="api-foot">配置只保存在这台设备上</div>
     </div>
 </div>
 
@@ -22745,6 +22745,60 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 .ps-editable { -webkit-tap-highlight-color: transparent; transition: background .15s; }
 .ps-editable.editing { background: rgba(0,0,0,.04); box-shadow: 0 0 0 4px rgba(0,0,0,.04); border-radius: 1px; outline: none; }
 .ps-pick:active { opacity: .55; }
+
+/* ===== API 配置页 · 与海报同版式（2026-12-22） =====
+   去掉黑色圆角卡片、灰色胶囊输入框；改成白底 + 粗黑标题 + 灰色小标 + 发丝线，
+   输入框是「标签 + 下划线」的排版式，按钮改为一方一实黑。 */
+#api-screen { background: #ffffff !important; padding: 0 !important; display: none; justify-content: flex-start; align-items: stretch; }
+#api-screen.active { display: block !important; }
+#api-screen .api-page { padding: calc(var(--sat) + 8px) 26px 56px; box-sizing: border-box; min-height: 100%; }
+#api-screen .api-nav { height: 36px; display: flex; align-items: center; }
+#api-screen .api-back { width: 34px; height: 34px; margin-left: -7px; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#api-screen .api-back:active { opacity: .45; }
+#api-screen .api-back svg { width: 21px; height: 21px; fill: none; stroke: #111; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#api-screen .api-kicker { margin-top: 18px; font-size: 9px; font-weight: 700; letter-spacing: 2.8px; color: #a8a8a8; }
+#api-screen .api-title { margin-top: 9px; font-size: 34px; line-height: 1; font-weight: 700; letter-spacing: -.05em; color: #111; outline: none; }
+#api-screen .api-avatar-row { margin-top: 26px; display: flex; align-items: center; gap: 14px; height: 54px; }
+#api-screen .api-avatar-container { width: 54px; height: 54px; border-radius: 50%; border: 1px solid #111; background-color: #fff; background-size: cover; background-position: center; flex: 0 0 auto; cursor: pointer; }
+#api-screen .api-avatar-note { font-size: 10.5px; line-height: 1.55; color: #a2a2a2; letter-spacing: .2px; }
+#api-screen .api-form { margin-top: 18px; }
+#api-screen .api-field { position: relative; padding: 16px 0 11px; border-bottom: 1px solid #e2e2e2; }
+#api-screen .api-field:focus-within { border-bottom-color: #111; }
+#api-screen .api-flabel { display: block; font-size: 9px; font-weight: 700; letter-spacing: 1.9px; color: #a8a8a8; margin-bottom: 7px; text-transform: uppercase; }
+#api-screen .api-input { display: block; width: 100%; border: 0 !important; background: transparent !important; padding: 0 !important; margin: 0; font-size: 15.5px; line-height: 1.3; font-weight: 500; color: #111; letter-spacing: -.1px; outline: none; -webkit-appearance: none; border-radius: 0 !important; box-shadow: none !important; }
+#api-screen .api-input::placeholder { color: #c4c4c4; font-weight: 400; }
+#api-screen .api-eye-icon { position: absolute; right: 0; bottom: 9px; width: 19px; height: 19px; fill: #9a9a9a; cursor: pointer; }
+#api-screen .api-field-row .api-row-inner { display: flex; align-items: center; gap: 12px; }
+#api-screen .api-field-row .api-row-inner .api-input { flex: 1; min-width: 0; }
+#api-screen .api-btn-pull { flex: 0 0 auto; height: 30px; padding: 0 12px; border: 1px solid #111; border-radius: 0; background: #fff; color: #111; font-size: 11.5px; font-weight: 600; letter-spacing: .4px; cursor: pointer; -webkit-appearance: none; }
+#api-screen .api-btn-pull:active { background: #111; color: #fff; }
+#api-screen .api-dropdown { position: absolute; left: 0; right: 0; top: calc(100% + 1px); background: #fff; border: 1px solid #111; max-height: 216px; overflow-y: auto; z-index: 8; display: none; }
+#api-screen .api-dropdown-item { padding: 13px 14px; font-size: 14px; color: #111; border-bottom: 1px solid #ededed; cursor: pointer; }
+#api-screen .api-dropdown-item:last-child { border-bottom: 0; }
+#api-screen .api-dropdown-item:active { background: #f4f4f4; }
+#api-screen .api-field-slider { padding-bottom: 16px; }
+#api-screen .api-flabel-row { display: flex; align-items: baseline; justify-content: space-between; }
+#api-screen .api-flabel-row .api-flabel { margin-bottom: 0; }
+#api-screen .api-temp-val { font-size: 12.5px; font-weight: 600; color: #111; letter-spacing: .3px; }
+#api-screen .api-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; margin: 10px 0 0; background: transparent; border: 0; }
+#api-screen .api-slider::-webkit-slider-runnable-track { height: 2px; background: #dcdcdc; border-radius: 2px; }
+#api-screen .api-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -7px; border-radius: 50%; background: #111; border: 0; box-shadow: none; }
+#api-screen .api-preset-row { display: flex; align-items: center; justify-content: space-between; padding: 17px 0; border-bottom: 1px solid #e2e2e2; cursor: pointer; font-size: 14.5px; font-weight: 600; color: #111; letter-spacing: -.1px; }
+#api-screen .api-preset-row:active { opacity: .5; }
+#api-screen .api-arrow { width: 6px; height: 6px; border-top: 1px solid #111; border-right: 1px solid #111; transform: rotate(45deg); opacity: .55; }
+#api-screen .api-foot { margin-top: 26px; text-align: center; font-size: 10px; letter-spacing: .18em; color: #b3b3b3; }
+#api-screen .api-action-btns { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#api-screen .api-submit-btn { height: 52px; border-radius: 0; border: 1px solid #111; background: #111; color: #fff; font-size: 15px; font-weight: 600; letter-spacing: .5px; cursor: pointer; -webkit-appearance: none; }
+#api-screen .api-submit-btn.outline { background: #fff; color: #111; }
+#api-screen .api-submit-btn:active { opacity: .72; }
+
+/* 预设管理弹窗也拉回同一套黑白 */
+#preset-manage-modal .preset-container { border-radius: 2px; border: 1px solid #111; padding: 22px; background: #fff; }
+#preset-manage-modal .preset-title { font-size: 17px; font-weight: 700; letter-spacing: -.2px; color: #111; margin-bottom: 16px; }
+#preset-manage-modal .preset-input, #preset-manage-modal .preset-select { border: 1px solid #e2e2e2; border-radius: 0; background: #fff; color: #111; padding: 11px 12px; font-size: 14px; }
+#preset-manage-modal .preset-btn { border-radius: 0; border: 1px solid #111; background: #111; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: .3px; }
+#preset-manage-modal .preset-btn.blue, #preset-manage-modal .preset-btn.red { background: #fff; color: #111; }
+#preset-manage-modal .preset-close-btn { border-radius: 0 !important; background: #fff !important; border: 0; border-top: 1px solid #e2e2e2; color: #9b9b9b; letter-spacing: .6px; padding: 15px 0 3px; margin-top: 14px; font-size: 13px; text-align: center; }
 </style>
 
 </div>
