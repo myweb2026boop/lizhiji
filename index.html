@@ -513,27 +513,33 @@
     #contact-edit-screen .ed-head { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 8px) 14px 0; }
     #contact-edit-screen .ed-icon { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     #contact-edit-screen .ed-icon svg { width: 20px; height: 20px; fill: none; stroke: #111; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    #contact-edit-screen .ed-icon.check-btn svg { stroke: #cfcfcf; transition: stroke .2s; }
+    #contact-edit-screen .ed-icon.check-btn svg { stroke: #d2d2d2; transition: stroke .2s; }
     #contact-edit-screen .ed-icon.check-btn.active svg { stroke: #111; }
     #contact-edit-screen .ed-title { font-size: 19px; font-weight: 800; letter-spacing: 1.4px; color: #111; }
-    #contact-edit-screen .ed-label { padding: 2px 22px 14px; font-size: 9px; font-weight: 700; letter-spacing: 2.6px; color: #bcbcbc; }
-    #contact-edit-screen .ed-label-inline { padding: 22px 22px 6px; }
-    #contact-edit-screen .ce-body { padding: 0 22px 40px; }
-    #contact-edit-screen .ed-avatar-wrap { display: flex; justify-content: center; padding: 4px 0 22px; }
-    #contact-edit-screen .ce-avatar { width: 96px; height: 96px; border-radius: 50%; background-color: #f0f1f2; background-size: cover; background-position: center; color: #9a9a9a; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 600; box-shadow: inset 0 0 0 1px #e8e9ea; cursor: pointer; }
-    #contact-edit-screen .ed-fields { border-top: 1px solid #f2f2f2; }
-    #contact-edit-screen .ed-row { border-bottom: 1px solid #f2f2f2; padding: 13px 2px 14px; }
-    #contact-edit-screen .ed-k { display: block; font-size: 10px; font-weight: 600; letter-spacing: 2px; color: #bfbfbf; margin-bottom: 6px; }
-    #contact-edit-screen .ce-input { width: 100%; border: none; outline: none; background: transparent; font-size: 16px; font-weight: 500; letter-spacing: .2px; color: #111; }
-    #contact-edit-screen .ce-input::placeholder { color: #c6c6c6; font-weight: 400; }
-    #contact-edit-screen .ed-actions { margin-top: 26px; border-top: 1px solid #f2f2f2; }
-    #contact-edit-screen .ed-action { display: flex; align-items: center; gap: 12px; padding: 16px 2px; border-bottom: 1px solid #f2f2f2; font-size: 15px; font-weight: 500; letter-spacing: .3px; color: #111; cursor: pointer; }
-    #contact-edit-screen .ed-action:active { opacity: .5; }
-    #contact-edit-screen .ed-plus { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #d8d8d8; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
-    #contact-edit-screen .ed-plus svg { width: 12px; height: 12px; fill: none; stroke: #111; stroke-width: 1.8; stroke-linecap: round; }
-    #contact-edit-screen .ce-textarea.ed-bio { width: 100%; min-height: 190px; border: none; outline: none; resize: none; background: transparent; padding: 0 2px; font-size: 15px; line-height: 1.95; letter-spacing: .4px; color: #222; }
-    #contact-edit-screen .ce-textarea.ed-bio::placeholder { color: #c6c6c6; }
-    #contact-edit-screen .ce-delete-btn { background-color: transparent; border-radius: 0; margin-top: 28px; padding: 16px 0 6px; text-align: center; font-size: 13px; letter-spacing: 1.4px; color: #b0b0b0; cursor: pointer; }
+    #contact-edit-screen .ed-label { padding: 4px 22px 10px; font-size: 9px; font-weight: 700; letter-spacing: 2.6px; color: #b3b3b3; }
+    #contact-edit-screen .ed-rule { height: 1px; margin: 0 22px; background: #111; }
+    #contact-edit-screen .ce-body { padding: 0 22px 46px; }
+    #contact-edit-screen .ed-avatar-wrap { display: flex; justify-content: center; padding: 26px 0 0; }
+    #contact-edit-screen .ce-avatar { width: 88px; height: 88px; border-radius: 50%; background-color: #f4f4f5; background-size: cover; background-position: center; color: #a8a8a8; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 600; box-shadow: inset 0 0 0 1px #ececec, 0 0 0 5px #fff, 0 0 0 6px #f0f0f0; cursor: pointer; }
+    #contact-edit-screen .ed-hint { padding: 12px 0 2px; text-align: center; font-size: 9px; font-weight: 600; letter-spacing: 2.2px; color: #c4c4c4; }
+    #contact-edit-screen .ed-fields { margin-top: 26px; border-top: 1px solid #ededed; }
+    #contact-edit-screen .ed-row { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid #ededed; padding: 15px 2px; }
+    #contact-edit-screen .ed-k { flex: 0 0 66px; display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; letter-spacing: .6px; color: #8f8f8f; }
+    #contact-edit-screen .ed-k em { font-style: normal; font-size: 8.5px; font-weight: 700; letter-spacing: .4px; color: #cfcfcf; }
+    #contact-edit-screen .ce-input { flex: 1 1 auto; width: 100%; border: none; outline: none; background: transparent; font-size: 16px; font-weight: 600; letter-spacing: .2px; color: #111; }
+    #contact-edit-screen .ce-input::placeholder { color: #c9c9c9; font-weight: 400; }
+    #contact-edit-screen .ed-sec { display: flex; align-items: baseline; justify-content: space-between; margin-top: 34px; padding: 0 2px 10px; border-bottom: 1px solid #111; }
+    #contact-edit-screen .ed-sec-t { font-size: 14px; font-weight: 800; letter-spacing: 1.6px; color: #111; }
+    #contact-edit-screen .ed-sec-e { font-size: 8.5px; font-weight: 700; letter-spacing: 2.4px; color: #bcbcbc; }
+    #contact-edit-screen .ce-textarea.ed-bio { width: 100%; min-height: 150px; border: none; outline: none; resize: none; background: transparent; padding: 16px 2px 0; font-size: 15px; line-height: 1.95; letter-spacing: .4px; color: #222; }
+    #contact-edit-screen .ce-textarea.ed-bio::placeholder { color: #c9c9c9; }
+    #contact-edit-screen .ed-upload { display: flex; align-items: center; gap: 11px; margin-top: 8px; padding: 14px 16px; border: 1px solid #e2e2e2; border-radius: 14px; font-size: 14.5px; font-weight: 600; letter-spacing: .4px; color: #111; cursor: pointer; }
+    #contact-edit-screen .ed-upload:active { background: #fafafa; }
+    #contact-edit-screen .ed-chev { margin-left: auto; display: flex; align-items: center; }
+    #contact-edit-screen .ed-chev svg { width: 15px; height: 15px; fill: none; stroke: #cfcfcf; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    #contact-edit-screen .ed-plus { width: 21px; height: 21px; border-radius: 50%; border: 1px solid #cfcfcf; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+    #contact-edit-screen .ed-plus svg { width: 11px; height: 11px; fill: none; stroke: #111; stroke-width: 1.8; stroke-linecap: round; }
+    #contact-edit-screen .ce-delete-btn { background-color: transparent; border-radius: 0; margin-top: 30px; padding: 16px 0 6px; text-align: center; font-size: 13px; letter-spacing: 1.4px; color: #b0b0b0; cursor: pointer; }
 
     /* --- 人设页（通讯录）极简重绘 --- */
     #contact-list-screen .cx-head { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 8px) 14px 0; }
@@ -3988,7 +3994,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.19</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.20</div>
         </div>
     </div>
 
@@ -4006,9 +4012,20 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.19 · 共 29 次改动</div>
+        <div class="chg-sub">v2.1 → v3.20 · 共 30 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.20</span></div>
+            <div class="chg-name">编辑人设页加版式层次</div>
+            <ul class="chg-notes">
+                    <li>顶部 PERSONA 灰标下加一道黑色细规线，页面有了起手结构</li>
+                    <li>头像加双层细圈并居中缩小，下面一行点按头像更换的小字</li>
+                    <li>四行字段改为左编号 01-04 加标签、右侧填值的两栏对齐</li>
+                    <li>生平改成标题加 BIO 小字并压一道黑线的分节头</li>
+                    <li>上传人设文件改为细边描框按钮，右侧带箭头</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.19</span></div>
             <div class="chg-name">编辑人设页字段顺序调整</div>
@@ -5029,25 +5046,30 @@
         <div class="ed-icon check-btn" id="ce-save-btn" onclick="saveContact()"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
     </div>
     <div class="ed-label">PERSONA · EDIT</div>
+    <div class="ed-rule"></div>
     <div class="ce-body">
-        <div class="ed-avatar-wrap"><div class="ce-avatar" id="ce-avatar" onclick="document.getElementById('ce-avatar-upload').click()"></div></div>
+        <div class="ed-avatar-wrap">
+            <div class="ce-avatar" id="ce-avatar" onclick="document.getElementById('ce-avatar-upload').click()"></div>
+        </div>
+        <div class="ed-hint">点按头像更换</div>
 
         <div class="ed-fields">
-            <div class="ed-row"><span class="ed-k">名字</span><input type="text" class="ce-input" id="ce-name" placeholder="名字"></div>
-            <div class="ed-row"><span class="ed-k">网名</span><input type="text" class="ce-input" id="ce-remark" placeholder="网名"></div>
-            <div class="ed-row"><span class="ed-k">性别</span><input type="text" class="ce-input" id="ce-gender" placeholder="性别"></div>
-            <div class="ed-row"><span class="ed-k">身份</span><input type="text" class="ce-input" id="ce-identity" placeholder="身份"></div>
+            <div class="ed-row"><span class="ed-k"><em>01</em>名字</span><input type="text" class="ce-input" id="ce-name" placeholder="名字"></div>
+            <div class="ed-row"><span class="ed-k"><em>02</em>网名</span><input type="text" class="ce-input" id="ce-remark" placeholder="网名"></div>
+            <div class="ed-row"><span class="ed-k"><em>03</em>性别</span><input type="text" class="ce-input" id="ce-gender" placeholder="性别"></div>
+            <div class="ed-row"><span class="ed-k"><em>04</em>身份</span><input type="text" class="ce-input" id="ce-identity" placeholder="身份"></div>
         </div>
 
         <div id="relation-display"></div>
 
-        <div class="ed-label ed-label-inline">生平</div>
+        <div class="ed-sec">
+            <span class="ed-sec-t">生平</span><span class="ed-sec-e">BIO</span>
+        </div>
         <textarea class="ce-textarea ed-bio" id="ce-bio" placeholder="写下这个人的生平…"></textarea>
 
-        <div class="ed-actions">
-            <div class="ed-action" onclick="document.getElementById('ce-docx-upload').click()">
-                <span class="ed-plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>上传人设文件
-            </div>
+        <div class="ed-upload" onclick="document.getElementById('ce-docx-upload').click()">
+            <span class="ed-plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>上传人设文件
+            <span class="ed-chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
         </div>
 
         <div class="ce-delete-btn" id="ce-delete-btn" onclick="deleteContact()" style="display: none;">删除联系人</div>
