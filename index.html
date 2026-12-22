@@ -867,6 +867,11 @@
     html body #chat-screen.theme-kakao #chat-input-bar #add-msg-btn svg { display: none !important; }
     html body #chat-screen.theme-kakao #chat-input-bar #send-msg-btn { width: 36px !important; height: 36px !important; min-width: 36px !important; border-radius: 50% !important; }
     html body #chat-screen.theme-kakao #chat-container { gap: 0 !important; padding-top: 4px !important; }
+    /* 对方（左侧）消息：气泡贴着头像这一侧，不能跑到右边去 */
+    html body #chat-screen.theme-kakao .chat-msg-row.left .chat-msg-content { align-items: flex-start !important; }
+    html body #chat-screen.theme-kakao .chat-msg-row.right .chat-msg-content { align-items: flex-end !important; }
+    /* 非原稿主题下：第一条时间戳离顶栏再远一点 */
+    html body #chat-screen:not(.theme-kakao) #chat-container > .chat-time-divider:first-child { margin-top: 14px !important; }
     #chat-screen.theme-kakao .chat-msg-content { flex: 1 1 auto !important; max-width: none !important; min-width: 0 !important; }
     #chat-screen.theme-kakao .chat-msg-row { gap: 0 !important; }
 
@@ -4283,7 +4288,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.34</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.35</div>
         </div>
     </div>
 
@@ -4301,9 +4306,18 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.34 · 共 44 次改动</div>
+        <div class="chg-sub">v2.1 → v3.35 · 共 45 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.23</span><span class="chg-ver">v3.35</span></div>
+            <div class="chg-name">对方消息贴回头像侧 + 第一条时间戳下移</div>
+            <ul class="chg-notes">
+                    <li>原因：原稿把气泡行设成「靠右对齐」，我们这层的消息内容是竖排，于是对方的每条气泡都被推到屏幕右边，跟左边的头像离很远</li>
+                    <li>修法：把对方行的对齐改成靠左（自己发的仍然靠右），气泡重新贴着头像，「여보♡」小标也回到第一条气泡上方</li>
+                    <li>另外：非这套主题的聊天里，第一条时间戳离顶栏再远一点（+14px），不再紧贴顶栏</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.23</span><span class="chg-ver">v3.34</span></div>
             <div class="chg-name">底栏按参考截图重做：爱心 + 胶囊内表情 + 圆形语音块</div>
