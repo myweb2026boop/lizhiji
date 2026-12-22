@@ -4267,7 +4267,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.28</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.29</div>
         </div>
     </div>
 
@@ -4285,9 +4285,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.28 · 共 38 次改动</div>
+        <div class="chg-sub">v2.1 → v3.29 · 共 39 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.29</span></div>
+            <div class="chg-name">KakaoTalk 美化改成原稿直连，不加工</div>
+            <ul class="chg-notes">
+                    <li>原稿 CSS 一行不改地整体注入，只把 #chat-room-screen 这个 id 指到聊天页，别的选择器、类名、数值一律照抄</li>
+                    <li>不再做任何选择器映射、不加适配层、不复刻结构，作者怎么写就怎么渲染</li>
+                    <li>消息行按作者 HTML 结构输出：头像包进 .message-info，内容行带 .message-bubble-row；换主题时自动整理并还原，不残留</li>
+                    <li>删掉 Char 回复语言弹窗里「设置后这个 Char 的每一条回复都只用这门语言…」那段说明</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.28</span></div>
             <div class="chg-name">Char 回复语言 + 气泡翻译</div>
@@ -5342,7 +5352,7 @@
         <div class="modal-title">Char 回复语言</div>
         <div class="lang-chip-wrap" id="char-lang-chip-wrap"></div>
         <input class="lang-custom-input" id="char-lang-custom-input" type="text" maxlength="40" placeholder="也可以自己填，如 한국어 / 粤语" oninput="onCharLangCustomInput()">
-        <p class="lang-hint">设置后这个 Char 的每一条回复都只用这门语言，直到你改回来。清空并保存＝跟随人设原本的语言。</p>
+
         <div class="modal-actions">
             <button class="modal-btn cancel" onclick="closeCharLangModal()">取消</button>
             <button class="modal-btn confirm" onclick="saveCharReplyLang()">保存</button>
@@ -9882,6 +9892,34 @@
         container.appendChild(div);
     }
 
+    // 切换主题后就地整理消息行结构（Kakao 原稿需要 .message-info 包裹头像 + .message-bubble-row）
+    function refreshChatRowStructure() {
+        const screen = document.getElementById('chat-screen');
+        if (!screen || !screen.classList.contains('active')) return;
+        const kk = isKakaoThemeActive();
+        document.querySelectorAll('#chat-container .chat-msg-row').forEach(function(row){
+            const av = row.querySelector('.message-avatar');
+            if (!av) { if(!kk){ const info=row.querySelector('.message-info'); if(info && !info.querySelector('.message-avatar')) { const a=info.firstElementChild; if(a) info.replaceWith(a);} } return; }
+            const inInfo = av.parentElement && av.parentElement.classList.contains('message-info');
+            if (kk && !inInfo && av.parentElement === row) {
+                const info = document.createElement('div'); info.className = 'message-info';
+                row.insertBefore(info, av); info.appendChild(av);
+            } else if (!kk && inInfo) {
+                av.parentElement.replaceWith(av);
+            }
+            const cc = row.querySelector('.chat-msg-content');
+            if (cc) cc.classList.toggle('message-bubble-row', kk);
+        });
+    }
+
+    function isKakaoThemeActive() {
+        try {
+            const cid = (typeof currentChatCharId !== 'undefined' && currentChatCharId) ? currentChatCharId : '';
+            if (!cid) return false;
+            return (localStorage.getItem(`char_beautify_${cid}`) || '') === 'builtin:kakao-avatar';
+        } catch (e) { return false; }
+    }
+
     async function renderChatMessage(text, isSelf, scroll = true, imageBase64 = null, msgType = 'text', msgData = null, msgStatus = '', msgId = null, targetId = 'chat-container', msgTime = null) {
         const container = document.getElementById(targetId); 
         if (!container) return;
@@ -10076,7 +10114,18 @@
             bubbleHtml = bubbleHtml.replace('class="chat-bubble"', `class="chat-bubble message-bubble ${isSelf ? 'sent' : 'received'}"`);
         }
 
-        msgRow.innerHTML = `${avatarHtml}<div class="chat-msg-content">${nameHtml}${bubbleHtml}</div>`; container.appendChild(msgRow);
+        msgRow.innerHTML = `${avatarHtml}<div class="chat-msg-content">${nameHtml}${bubbleHtml}</div>`;
+        // KakaoTalk 原稿内置：消息行结构对齐作者 HTML（头像包在 .message-info 里，内容行加 .message-bubble-row）
+        if (isKakaoThemeActive()) {
+            const avNode = msgRow.querySelector('.message-avatar');
+            if (avNode && avNode.parentElement === msgRow) {
+                const info = document.createElement('div'); info.className = 'message-info';
+                msgRow.insertBefore(info, avNode); info.appendChild(avNode);
+            }
+            const ccNode = msgRow.querySelector('.chat-msg-content');
+            if (ccNode) ccNode.classList.add('message-bubble-row');
+        }
+        container.appendChild(msgRow);
 
         if (scroll) container.scrollTop = container.scrollHeight;
     }
@@ -21165,7 +21214,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
     white-space: normal !important;
     word-break: break-word !important;
 }`;
-    const KK_AVATAR_FULL_CSS = inlineKkImages(scopeSoloCSS(KK_AVATAR_RAW_CSS).replace(/\.message-info/g, '.chat-msg-avatar'));
+    const KK_AVATAR_FULL_CSS = inlineKkImages(KK_AVATAR_RAW_CSS.split('#chat-room-screen').join('#chat-screen'));
     const SOLO_NIGHT_SCOPED_CSS = scopeSoloCSS(SOLO_NIGHT_RAW_CSS);
     const SOLO_ADAPTER_CSS = String.raw`
 /* ===== solotype：仅单聊的适配层 ===== */
@@ -21708,12 +21757,14 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
                 styleEl.innerHTML = BUILTIN_CHAT_THEMES[presetName];
                 applyUwuHeaderTheme(presetName === 'builtin:uwu-day' || presetName === 'builtin:uwu-night');
                 syncWechatThemeClass();
+                refreshChatRowStructure();
                 return;
             }
             const presets = safeParseJSON(localStorage.getItem('beautify_presets'), {});
             if (presets[presetName]) {
                 if (globalStyle) globalStyle.disabled = false;
                 styleEl.innerHTML = inlineKkImages(presets[presetName]);
+                refreshChatRowStructure();
                 const isGlobalUwu = globalStyle && !globalStyle.disabled && /--uwu-(char|user)-avatar/.test(globalStyle.innerHTML);
                 applyUwuHeaderTheme(isGlobalUwu);
                 syncWechatThemeClass();
@@ -21723,6 +21774,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         // 清空，使用全局
         if (globalStyle) globalStyle.disabled = false;
         styleEl.innerHTML = '';
+        refreshChatRowStructure();
         const isGlobalUwu = globalStyle && !globalStyle.disabled && /--uwu-(char|user)-avatar/.test(globalStyle.innerHTML);
         applyUwuHeaderTheme(isGlobalUwu);
         syncWechatThemeClass();
