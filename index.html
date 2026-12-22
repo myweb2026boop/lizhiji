@@ -696,12 +696,12 @@
     #contact-edit-screen .ed-sec-e { font-size: 8.5px; font-weight: 700; letter-spacing: 2.4px; color: #bcbcbc; }
     #contact-edit-screen .ce-textarea.ed-bio { width: 100%; min-height: 150px; border: none; outline: none; resize: none; background: transparent; padding: 16px 2px 0; font-size: 15px; line-height: 1.95; letter-spacing: .4px; color: #222; }
     #contact-edit-screen .ce-textarea.ed-bio::placeholder { color: #c9c9c9; }
-    #contact-edit-screen .ed-upload { display: flex; align-items: center; gap: 11px; margin-top: 8px; padding: 14px 16px; border: 1px solid #e2e2e2; border-radius: 14px; font-size: 14.5px; font-weight: 600; letter-spacing: .4px; color: #111; cursor: pointer; }
+    #contact-edit-screen .ed-upload { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 7px 12px 7px 11px; border: 1px solid #e6e6e6; border-radius: 9px; font-size: 12.5px; font-weight: 600; letter-spacing: .3px; color: #333; cursor: pointer; background: #fff; }
     #contact-edit-screen .ed-upload:active { background: #fafafa; }
-    #contact-edit-screen .ed-chev { margin-left: auto; display: flex; align-items: center; }
-    #contact-edit-screen .ed-chev svg { width: 15px; height: 15px; fill: none; stroke: #cfcfcf; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    #contact-edit-screen .ed-plus { width: 21px; height: 21px; border-radius: 50%; border: 1px solid #cfcfcf; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
-    #contact-edit-screen .ed-plus svg { width: 11px; height: 11px; fill: none; stroke: #111; stroke-width: 1.8; stroke-linecap: round; }
+    #contact-edit-screen .ed-chev { display: flex; align-items: center; }
+    #contact-edit-screen .ed-chev svg { width: 12px; height: 12px; fill: none; stroke: #cfcfcf; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    #contact-edit-screen .ed-plus { width: 17px; height: 17px; border-radius: 50%; border: 1px solid #d2d2d2; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+    #contact-edit-screen .ed-plus svg { width: 9px; height: 9px; fill: none; stroke: #111; stroke-width: 1.8; stroke-linecap: round; }
     #contact-edit-screen .ce-delete-btn { background-color: transparent; border-radius: 0; margin-top: 30px; padding: 16px 0 6px; text-align: center; font-size: 13px; letter-spacing: 1.4px; color: #b0b0b0; cursor: pointer; }
 
     /* --- 人设页（通讯录）极简重绘 --- */
@@ -750,7 +750,7 @@
     .cl-nav-search svg { width: 18px; height: 18px; stroke: #1c1c1e; stroke-width: 2; fill: none; }
 
     /* --- 通用编辑界面 --- */
-    #contact-edit-screen { background-color: #f5f5f7; z-index: 2100; padding: 0; }
+    #contact-edit-screen { background-color: #ffffff; z-index: 2100; padding: 0; }
     #user-persona-edit-screen { background-color: #f5f5f7; z-index: 3000; padding: 0; } 
     .ce-header { display: flex; justify-content: space-between; align-items: center; padding: calc(5px + var(--sat)) 24px 6px; }  /* 底边原本也是 20+sat，白白撑出 67px 空白 */
     .ce-icon-btn { width: 36px; height: 36px; border-radius: 50%; background-color: #ffffff; display: flex; justify-content: center; align-items: center; cursor: pointer; }
@@ -791,6 +791,7 @@
     .modal-item.selected .modal-check { border-color: var(--blue); background-color: var(--blue); }
     .modal-item.selected .modal-check::after { content: ''; width: 6px; height: 10px; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-bottom: 2px; }
     
+    #bout-modal .modal-title { font-size: 15px; letter-spacing: 0; }
     .bout-list-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #f0f0f0; cursor: pointer; }
     .bout-list-item:last-child { border-bottom: none; }
     .bout-check { width: 20px; height: 20px; border-radius: 4px; border: 2px solid #ccc; display: flex; justify-content: center; align-items: center; }
@@ -4227,7 +4228,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.24</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.25</div>
         </div>
     </div>
 
@@ -4245,9 +4246,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.24 · 共 34 次改动</div>
+        <div class="chg-sub">v2.1 → v3.25 · 共 35 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.25</span></div>
+            <div class="chg-name">编辑人设页提亮 + 年龄字段，聊天列表弹窗带头像</div>
+            <ul class="chg-notes">
+                    <li>编辑人设页底色从灰白换成纯白</li>
+                    <li>上传人设文件按钮缩成小号描边胶囊，字号与加号一并收小，不再整行铺满</li>
+                    <li>新增「04 年龄」字段，随人设一起保存与回填，身份顺延为 05</li>
+                    <li>「添加到聊天列表」弹窗每行左侧显示该 Char 的头像，没有头像时显示名字首字</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.24</span></div>
             <div class="chg-name">花边环重画，去掉假蕾丝</div>
@@ -5331,7 +5342,8 @@
             <div class="ed-row"><span class="ed-k"><em>01</em>名字</span><input type="text" class="ce-input" id="ce-name" placeholder="名字"></div>
             <div class="ed-row"><span class="ed-k"><em>02</em>网名</span><input type="text" class="ce-input" id="ce-remark" placeholder="网名"></div>
             <div class="ed-row"><span class="ed-k"><em>03</em>性别</span><input type="text" class="ce-input" id="ce-gender" placeholder="性别"></div>
-            <div class="ed-row"><span class="ed-k"><em>04</em>身份</span><input type="text" class="ce-input" id="ce-identity" placeholder="身份"></div>
+            <div class="ed-row"><span class="ed-k"><em>04</em>年龄</span><input type="text" class="ce-input" id="ce-age" placeholder="年龄" inputmode="numeric"></div>
+            <div class="ed-row"><span class="ed-k"><em>05</em>身份</span><input type="text" class="ce-input" id="ce-identity" placeholder="身份"></div>
         </div>
 
         <div id="relation-display"></div>
@@ -9431,7 +9443,8 @@
         else {
             availableContacts.forEach(c => {
                 const displayName = c.remark || c.name || '未命名'; const div = document.createElement('div'); div.className = `bout-list-item ${selectedBoutIds.includes(c.id) ? 'selected' : ''}`;
-                div.innerHTML = `<span class="modal-item-name">${displayName}</span><div class="bout-check"></div>`;
+                div.innerHTML = `<div style="display:flex; align-items:center; gap:12px; min-width:0;"><div class="cl-avatar" id="bout-char-avatar-${c.id}" style="width:38px; height:38px; font-size:16px; margin-right:0;">${(displayName || '?').charAt(0)}</div><span class="modal-item-name" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${displayName}</span></div><div class="bout-check"></div>`;
+                getImageFromDB(`contact_avatar_${c.id}`).then(img => { if (!img) return; const av = document.getElementById(`bout-char-avatar-${c.id}`); if (av) { av.style.backgroundImage = `url(${img})`; av.style.backgroundSize = 'cover'; av.style.backgroundPosition = 'center'; av.innerText = ''; } });
                 div.onclick = function() { if (selectedBoutIds.includes(c.id)) { selectedBoutIds = selectedBoutIds.filter(id => id !== c.id); localStorage.removeItem(`chat_user_persona_${c.id}`); this.classList.remove('selected'); } else { selectedBoutIds.push(c.id); this.classList.add('selected'); } };
                 container.appendChild(div);
             });
@@ -9557,7 +9570,7 @@
 
     async function openContactEdit(id = null) {
         currentEditId = id; const avatarEl = document.getElementById('ce-avatar');
-        document.getElementById('ce-remark').value = ''; document.getElementById('ce-name').value = ''; document.getElementById('ce-gender').value = ''; document.getElementById('ce-identity').value = ''; document.getElementById('ce-bio').value = '';
+        document.getElementById('ce-remark').value = ''; document.getElementById('ce-name').value = ''; document.getElementById('ce-gender').value = ''; document.getElementById('ce-age').value = ''; document.getElementById('ce-identity').value = ''; document.getElementById('ce-bio').value = '';
         avatarEl.style.backgroundImage = 'none'; avatarEl.innerText = '?'; avatarEl.style.backgroundColor = '#f0f1f2'; avatarEl.style.color = '#9a9a9a'; document.getElementById('ce-delete-btn').style.display = id ? 'block' : 'none'; currentRelations = []; 
         if (id) {
             const c = contacts.find(x => x.id === id);
@@ -9565,6 +9578,7 @@
                 document.getElementById('ce-remark').value = c.remark || ''; 
                 document.getElementById('ce-name').value = c.name || ''; 
                 document.getElementById('ce-gender').value = c.gender || ''; 
+                document.getElementById('ce-age').value = c.age || ''; 
                 document.getElementById('ce-identity').value = c.identity || ''; 
                 document.getElementById('ce-bio').value = c.bio || ''; 
                 currentRelations = c.relations || [];
@@ -9632,6 +9646,7 @@
         const remark = document.getElementById('ce-remark').value.trim(); 
         const name = document.getElementById('ce-name').value.trim(); 
         const gender = document.getElementById('ce-gender').value.trim(); 
+        const age = document.getElementById('ce-age').value.trim(); 
         const identity = document.getElementById('ce-identity').value.trim(); 
         const bio = document.getElementById('ce-bio').value.trim();
         if (!name || !bio) { alert("【名字】和【生平】是必填项！"); return; }
@@ -9639,8 +9654,8 @@
         if (!id) {
             id = 'c_' + Date.now();
             if (window.tempAvatarId) { const imgData = await getImageFromDB(`contact_avatar_${window.tempAvatarId}`); if (imgData) { await saveImageToDB(`contact_avatar_${id}`, imgData); await deleteImageFromDB(`contact_avatar_${window.tempAvatarId}`); } window.tempAvatarId = null; }
-            contacts.push({ id, remark, name, gender, identity, bio, relations: currentRelations });
-        } else { const index = contacts.findIndex(x => x.id === id); if (index > -1) contacts[index] = { id, remark, name, gender, identity, bio, relations: currentRelations }; }
+            contacts.push({ id, remark, name, gender, age, identity, bio, relations: currentRelations });
+        } else { const index = contacts.findIndex(x => x.id === id); if (index > -1) contacts[index] = { ...contacts[index], id, remark, name, gender, age, identity, bio, relations: currentRelations }; }
         localStorage.setItem('contacts_data', JSON.stringify(contacts)); alert("保存成功！"); closeScreen('contact-edit-screen'); renderContactList(); refreshOfflineCreateAfterContactChange();
     }
 
