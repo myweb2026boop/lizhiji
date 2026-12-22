@@ -3933,7 +3933,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.4</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.5</div>
         </div>
     </div>
 
@@ -3951,9 +3951,18 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.4 · 共 14 次改动</div>
+        <div class="chg-sub">v2.1 → v3.5 · 共 15 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.5</span></div>
+            <div class="chg-name">顶栏不再两套叠在一起</div>
+            <ul class="chg-notes">
+                    <li>勾中哪一套美化，就只显示那一套的顶栏，另一套整体收起，不再上下堆叠</li>
+                    <li>X 版式自带顶栏：左边 @账号＋细箭头，右边铃铛与菜单</li>
+                    <li>简约保留 App 原来的顶栏与居中头像版式</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.4</span></div>
             <div class="chg-name">主页美化卡片挪到博客页</div>
@@ -4263,6 +4272,16 @@
 
     </div>
     <div class="blog-theme blog-theme-x" id="blog-theme-x" style="display:none">
+        <div class="bp-top">
+            <div class="bp-handle"><span class="bp-at">@</span><span class="bp-handle-t" data-bpb="handle">No more tears</span>
+                <svg class="bp-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="bp-top-right">
+                <div class="bp-ic" onclick="openUserPersonaList()"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+                <div class="bp-ic" onclick="closeScreen('blog-screen')"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></div>
+            </div>
+        </div>
+
         <div class="bp-head">
             <div class="bp-avatar" id="blog-avatar-b" onclick="document.getElementById('blog-avatar-upload').click()"></div>
             <div class="bp-stats">
@@ -23348,6 +23367,18 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 #blog-screen .bp-pill { margin: 11px 22px 0; height: 42px; border-radius: 999px; background: #f0f1f1; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #0f1419; outline: none; }
 #blog-screen .bp-head + .bp-name { padding-top: 16px; }
 #blog-screen .bp-pill + .xyb-wrap, #blog-screen .bp-pill + * { margin-top: 18px; }
+
+
+#blog-screen[data-beauty="x"] .blog-header { display: none !important; }
+#blog-screen .bp-top { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 8px) 20px 0; }
+#blog-screen .bp-handle { display: flex; align-items: center; min-width: 0; }
+#blog-screen .bp-at { font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; }
+#blog-screen .bp-handle-t { font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; outline: none; }
+#blog-screen .bp-chev { width: 18px; height: 18px; margin-left: 6px; fill: none; stroke: #0f1419; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+#blog-screen .bp-top-right { display: flex; align-items: center; gap: 14px; flex: 0 0 auto; }
+#blog-screen .bp-ic { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#blog-screen .bp-ic svg { width: 23px; height: 23px; fill: none; stroke: #0f1419; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+#blog-screen .bp-top + .bp-head { padding-top: 16px; }
 
 </style>
 
