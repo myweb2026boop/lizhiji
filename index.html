@@ -3933,7 +3933,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.6</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.7</div>
         </div>
     </div>
 
@@ -3951,9 +3951,18 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.6 · 共 16 次改动</div>
+        <div class="chg-sub">v2.1 → v3.7 · 共 17 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.7</span></div>
+            <div class="chg-name">主页美化入口移入 Book 页</div>
+            <ul class="chg-notes">
+                    <li>「主页美化」卡片条从讯言主页撤下，改放到 Book 页「聊天界面美化代码」卡上方</li>
+                    <li>勾选后改变的仍是讯言主页的顶栏版式，Book 页自身版式不受影响</li>
+                    <li class="chg-fix"><span class="chg-tag">修复</span>卡片预览移到 Book 页后样式丢失（X 卡变成大黑三角）——主题样式改为按主题类作用域</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.22</span><span class="chg-ver">v3.6</span></div>
             <div class="chg-name">主页美化回到讯言页</div>
@@ -4251,11 +4260,6 @@
         </div>
     </div>
 
-    <div class="xyb-wrap">
-        <div class="xyb-head"><span>主页美化</span><em>BEAUTIFY</em></div>
-        <div class="xyb-row" id="xyb-row"></div>
-    </div>
-
     <div class="xy-messages-section" data-inspector-id="html:3b8ecc51:391">
         <div class="xy-msg-header" data-inspector-id="html:3b8ecc51:392"><h2 data-inspector-id="html:3b8ecc51:393">Messages</h2><div class="xy-msg-header-right" data-inspector-id="html:3b8ecc51:394"><span onclick="openCreateGroupModal()" data-inspector-id="html:3b8ecc51:395">See all</span></div></div>
         <div id="xy-msg-list" data-inspector-id="html:3b8ecc51:396"></div>
@@ -4281,6 +4285,11 @@
             <div class="blog-stat-item" data-inspector-id="html:3b8ecc51:416"><div class="blog-stat-num xy-editable" data-key="blog_followers" data-inspector-id="html:3b8ecc51:417">0</div><div class="blog-stat-label" data-inspector-id="html:3b8ecc51:418">Followers</div></div>
             <div class="blog-stat-item" data-inspector-id="html:3b8ecc51:419"><div class="blog-stat-num xy-editable" data-key="blog_following" data-inspector-id="html:3b8ecc51:420">0</div><div class="blog-stat-label" data-inspector-id="html:3b8ecc51:421">Following</div></div>
         </div>
+    </div>
+
+    <div class="xyb-wrap">
+        <div class="xyb-head"><span>主页美化</span><em>BEAUTIFY</em></div>
+        <div class="xyb-row" id="xyb-row"></div>
     </div>
 
     <!-- 🌟 重新设计的便利贴美化代码区 (极简卡片风) -->
@@ -8447,7 +8456,7 @@
         loadBlogBeautify();
         renderXunyanProfile();
     }
-    function openBlog() { renderBlogPage(); openScreen('blog-screen'); }
+    function openBlog() { renderBlogPage(); openScreen('blog-screen'); try { initXyBeauty(); renderXyBeautyStrip(); } catch (e) { console.warn(e); } }
 
     document.getElementById('blog-avatar-upload').addEventListener('change', function(e) {
         const file = e.target.files[0]; if (file && activeUserPersonaId) {
@@ -23155,44 +23164,47 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 
 /* ===== 讯言主页美化：主题容器 + X 版式 + 缩略图卡片（2026-12-22） ===== */
 #xunyan-screen[data-beauty="x"] .xy-header { display: none !important; }
-#xunyan-screen .xy-theme-a { display: block; }
+.xy-theme .xy-theme-a { display: block; }
 
 /* --- X 版式（1:1 参考图） --- */
-#xunyan-screen .xp-top { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 8px) 20px 0; }
-#xunyan-screen .xp-handle { display: flex; align-items: center; min-width: 0; }
-#xunyan-screen .xp-at { font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; }
-#xunyan-screen .xp-handle-t { font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; outline: none; }
-#xunyan-screen .xp-chev { width: 18px; height: 18px; margin-left: 6px; fill: none; stroke: #0f1419; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
-#xunyan-screen .xp-top-right { display: flex; align-items: center; gap: 14px; flex: 0 0 auto; }
-#xunyan-screen .xp-ic { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-#xunyan-screen .xp-ic svg { width: 23px; height: 23px; fill: none; stroke: #0f1419; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.xy-theme-x .xp-top { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 8px) 20px 0; }
+.xy-theme-x .xp-handle { display: flex; align-items: center; min-width: 0; }
+.xy-theme-x .xp-at { font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; }
+.xy-theme-x .xp-handle-t { font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; outline: none; }
+.xy-theme-x .xp-chev { width: 18px; height: 18px; margin-left: 6px; fill: none; stroke: #0f1419; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+.xy-theme-x .xp-top-right { display: flex; align-items: center; gap: 14px; flex: 0 0 auto; }
+.xy-theme-x .xp-ic { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.xy-theme-x .xp-ic svg { width: 23px; height: 23px; fill: none; stroke: #0f1419; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
-#xunyan-screen .xp-head { display: flex; align-items: center; padding: 18px 20px 0; gap: 10px; }
-#xunyan-screen .xp-avatar { width: 78px; height: 78px; border-radius: 50%; border: 3px solid #eceff1; background-color: #e9edf0; background-size: cover; background-position: center; flex: 0 0 auto; cursor: pointer; box-sizing: border-box; }
-#xunyan-screen .xp-stats { flex: 1; display: flex; justify-content: space-around; align-items: center; }
-#xunyan-screen .xp-stat { text-align: center; }
-#xunyan-screen .xp-stat b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; outline: none; }
-#xunyan-screen .xp-stat span { display: block; margin-top: 2px; font-size: 13.5px; color: #536471; letter-spacing: -.1px; }
+.xy-theme-x .xp-head { display: flex; align-items: center; padding: 18px 20px 0; gap: 10px; }
+.xy-theme-x .xp-avatar { width: 78px; height: 78px; border-radius: 50%; border: 3px solid #eceff1; background-color: #e9edf0; background-size: cover; background-position: center; flex: 0 0 auto; cursor: pointer; box-sizing: border-box; }
+.xy-theme-x .xp-stats { flex: 1; display: flex; justify-content: space-around; align-items: center; }
+.xy-theme-x .xp-stat { text-align: center; }
+.xy-theme-x .xp-stat b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; outline: none; }
+.xy-theme-x .xp-stat span { display: block; margin-top: 2px; font-size: 13.5px; color: #536471; letter-spacing: -.1px; }
 
-#xunyan-screen .xp-name { padding: 16px 20px 0; display: flex; align-items: baseline; gap: 7px; }
-#xunyan-screen .xp-name b { font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; outline: none; }
-#xunyan-screen .xp-name span { font-size: 15px; color: #536471; outline: none; }
-#xunyan-screen .xp-bio { padding: 9px 20px 0; font-size: 15.5px; line-height: 1.74; letter-spacing: -.1px; color: #0f1419; outline: none; }
-#xunyan-screen .xp-line { padding: 7px 20px 0; font-size: 15.5px; color: #0b6e75; outline: none; }
-#xunyan-screen .xp-link { display: flex; align-items: center; gap: 7px; }
-#xunyan-screen .xp-link svg { width: 17px; height: 17px; flex: 0 0 auto; fill: none; stroke: #0b6e75; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-#xunyan-screen .xp-dash { margin: 14px 20px 0; padding: 12px 14px 13px; background: #f2f3f4; border-radius: 12px; }
-#xunyan-screen .xp-dash b { display: block; font-size: 14.5px; font-weight: 700; color: #0f1419; outline: none; }
-#xunyan-screen .xp-dash span { display: block; margin-top: 3px; font-size: 13px; color: #536471; outline: none; }
-#xunyan-screen .xp-pill { margin: 11px 20px 0; height: 42px; border-radius: 999px; background: #f0f1f1; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #0f1419; outline: none; }
-#xunyan-screen .xp-rings { display: flex; justify-content: space-between; padding: 18px 22px 16px; }
-#xunyan-screen .xp-ring-item { display: flex; flex-direction: column; align-items: center; }
-#xunyan-screen .xp-ring { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #ebedee; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-#xunyan-screen .xp-ring:active { background: #f6f7f7; }
-#xunyan-screen .xp-ring svg { width: 24px; height: 24px; fill: none; stroke: #2c3033; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-#xunyan-screen .xp-ring-item span { margin-top: 7px; font-size: 12.5px; color: #2c3033; letter-spacing: -.1px; }
+.xy-theme-x .xp-name { padding: 16px 20px 0; display: flex; align-items: baseline; gap: 7px; }
+.xy-theme-x .xp-name b { font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; outline: none; }
+.xy-theme-x .xp-name span { font-size: 15px; color: #536471; outline: none; }
+.xy-theme-x .xp-bio { padding: 9px 20px 0; font-size: 15.5px; line-height: 1.74; letter-spacing: -.1px; color: #0f1419; outline: none; }
+.xy-theme-x .xp-line { padding: 7px 20px 0; font-size: 15.5px; color: #0b6e75; outline: none; }
+.xy-theme-x .xp-link { display: flex; align-items: center; gap: 7px; }
+.xy-theme-x .xp-link svg { width: 17px; height: 17px; flex: 0 0 auto; fill: none; stroke: #0b6e75; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.xy-theme-x .xp-dash { margin: 14px 20px 0; padding: 12px 14px 13px; background: #f2f3f4; border-radius: 12px; }
+.xy-theme-x .xp-dash b { display: block; font-size: 14.5px; font-weight: 700; color: #0f1419; outline: none; }
+.xy-theme-x .xp-dash span { display: block; margin-top: 3px; font-size: 13px; color: #536471; outline: none; }
+.xy-theme-x .xp-pill { margin: 11px 20px 0; height: 42px; border-radius: 999px; background: #f0f1f1; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #0f1419; outline: none; }
+.xy-theme-x .xp-rings { display: flex; justify-content: space-between; padding: 18px 22px 16px; }
+.xy-theme-x .xp-ring-item { display: flex; flex-direction: column; align-items: center; }
+.xy-theme-x .xp-ring { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #ebedee; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.xy-theme-x .xp-ring:active { background: #f6f7f7; }
+.xy-theme-x .xp-ring svg { width: 24px; height: 24px; fill: none; stroke: #2c3033; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.xy-theme-x .xp-ring-item span { margin-top: 7px; font-size: 12.5px; color: #2c3033; letter-spacing: -.1px; }
 
 /* --- 缩略图卡片条 --- */
+#blog-screen .xyb-wrap { flex-shrink: 0; margin: 26px -20px 0; }
+#blog-screen .xyb-head { padding: 0 20px 10px; }
+#blog-screen .xyb-row { padding: 0 20px 4px; }
 .xyb-wrap { margin-top: 2px; }
 .xyb-head { display: flex; align-items: baseline; justify-content: space-between; padding: 16px 24px 10px; }
 .xyb-head span { font-size: 13px; font-weight: 700; letter-spacing: .2px; color: #111; }
