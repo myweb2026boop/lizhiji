@@ -855,6 +855,17 @@
     .chat-msg-row.left { flex-direction: row; justify-content: flex-start; }
     .chat-msg-row.right { flex-direction: row-reverse; justify-content: flex-start; }
     /* KakaoTalk 原稿下，让出 App 自己的行距与宽度，避免和原稿的 margin/百分比打架 */
+
+    /* 底栏按原稿那版：手绘爱心 + 胶囊里嵌表情 + 右侧圆形语音块 */
+    html body #chat-screen.theme-kakao #chat-input-bar { gap: 10px !important; padding: 9px 14px calc(9px + env(safe-area-inset-bottom)) !important; background: #FFFFFF !important; align-items: center !important; }
+    html body #chat-screen.theme-kakao #chat-input-bar #uwu-toggle-btn { width: 32px !important; height: 32px !important; min-width: 32px !important; padding: 0 !important; }
+    html body #chat-screen.theme-kakao #chat-input-bar .chat-input-wrapper { position: relative !important; flex: 1 1 auto !important; height: 36px !important; min-height: 36px !important; padding: 0 44px 0 16px !important; border-radius: 18px !important; background: #F2F2F2 !important; border: none !important; box-shadow: none !important; display: flex !important; align-items: center !important; }
+    html body #chat-screen.theme-kakao #chat-input-field { padding: 0 !important; background: transparent !important; font-size: 14px !important; line-height: 20px !important; width: 100% !important; }
+    html body #chat-screen.theme-kakao #chat-input-bar #sticker-msg-btn { margin-left: -38px !important; position: relative !important; z-index: 3 !important; width: 28px !important; height: 28px !important; min-width: 28px !important; padding: 0 !important; border-radius: 50% !important; background: #E6E6E6 !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+    html body #chat-screen.theme-kakao #chat-input-bar #sticker-msg-btn svg { width: 19px !important; height: 19px !important; fill: #1A1A1A !important; }
+    html body #chat-screen.theme-kakao #chat-input-bar #add-msg-btn { width: 36px !important; height: 36px !important; min-width: 36px !important; padding: 0 !important; border-radius: 50% !important; background-color: #F2F2F2 !important; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><g fill='%23111111'><rect x='3.2' y='9' width='2.6' height='6' rx='1.3'/><rect x='7.4' y='6' width='2.6' height='12' rx='1.3'/><rect x='11.6' y='3' width='2.6' height='18' rx='1.3'/><rect x='15.8' y='6' width='2.6' height='12' rx='1.3'/><rect x='20' y='9' width='2.6' height='6' rx='1.0'/></g></svg>") !important; background-repeat: no-repeat !important; background-position: center center !important; background-size: 19px 19px !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+    html body #chat-screen.theme-kakao #chat-input-bar #add-msg-btn svg { display: none !important; }
+    html body #chat-screen.theme-kakao #chat-input-bar #send-msg-btn { width: 36px !important; height: 36px !important; min-width: 36px !important; border-radius: 50% !important; }
     html body #chat-screen.theme-kakao #chat-container { gap: 0 !important; padding-top: 4px !important; }
     #chat-screen.theme-kakao .chat-msg-content { flex: 1 1 auto !important; max-width: none !important; min-width: 0 !important; }
     #chat-screen.theme-kakao .chat-msg-row { gap: 0 !important; }
@@ -4272,7 +4283,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.33</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.34</div>
         </div>
     </div>
 
@@ -4290,9 +4301,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.33 · 共 43 次改动</div>
+        <div class="chg-sub">v2.1 → v3.34 · 共 44 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.23</span><span class="chg-ver">v3.34</span></div>
+            <div class="chg-name">底栏按参考截图重做：爱心 + 胶囊内表情 + 圆形语音块</div>
+            <ul class="chg-notes">
+                    <li>最左：原稿手绘爱心小熊图，22px，位置在胶囊左侧</li>
+                    <li>输入框：淡灰胶囊（#F2F2F2、圆角 18px、无描边），表情按钮收进胶囊右端，圆形浅灰底</li>
+                    <li>最右：圆形淡灰按钮，图标换成五根竖条的音波图形（这个按钮仍然打开附件面板，只换了外观）</li>
+                    <li>输入文字后右侧出现圆形发送按钮，发送、表情、附件三个功能都正常</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.23</span><span class="chg-ver">v3.33</span></div>
             <div class="chg-name">底栏改回原稿那套（手绘爱心按钮）</div>
