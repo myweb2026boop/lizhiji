@@ -20111,6 +20111,37 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
                     let ny = y - drag.offY - gr.top;
                     nx = Math.min(Math.max(0, nx), Math.max(0, gr.width - w));
                     ny = Math.max(0, Math.min(ny, window.innerHeight - gr.top - h - 4));
+
+                    /* 与真机桌面一致：压到别的 App 身上就互换位置，两个图标绝不叠在一起。
+                       没有压到任何图标时，仍然可以随手停在任意空位。 */
+                    let swapEl = null, swapRect = null, bestArea = 0;
+                    const dropL = x - drag.offX, dropT = y - drag.offY;   // 视口坐标，和兄弟的 rect 同坐标系
+                    siblings.forEach(function (pair) {
+                        const n = pair[0], sr = pair[1];
+                        if (n === el || !n.classList || !n.classList.contains('app-item')) return;
+                        if (n.parentNode !== grid) return;
+                        const ox = Math.min(dropL + w, sr.right) - Math.max(dropL, sr.left);
+                        const oy = Math.min(dropT + h, sr.bottom) - Math.max(dropT, sr.top);
+                        if (ox > 6 && oy > 6) {   // 只要真的会压上去（不是擦边），就判定为互换
+                            const area = ox * oy;
+                            if (area > bestArea) { bestArea = area; swapEl = n; swapRect = sr; }
+                        }
+                    });
+                    if (swapEl && bestArea > 36) {
+                        const myX = drag.bx - gr.left, myY = drag.by - gr.top;
+                        const sx = swapRect.left - gr.left, sy = swapRect.top - gr.top;
+                        // 被压到的 App 让位到我原来的格子
+                        swapEl.style.position = 'absolute';
+                        swapEl.style.left = Math.round(myX) + 'px';
+                        swapEl.style.top = Math.round(myY) + 'px';
+                        swapEl.style.width = swapRect.width + 'px';
+                        swapEl.style.margin = '0';
+                        swapEl.dataset.page = String(page);
+                        saveFreePos(swapEl.dataset.comp, page, myX, myY);
+                        // 我落到对方的格子
+                        nx = Math.max(0, sx);
+                        ny = Math.max(0, sy);
+                    }
                     el.style.position = 'absolute';
                     el.style.left = nx + 'px';
                     el.style.top = ny + 'px';
