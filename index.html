@@ -875,6 +875,8 @@
     /* 时间戳与消息之间不要空那么远：收紧列表间距与时间戳上下留白 */
     html body #chat-screen:not(.theme-kakao) #chat-container { gap: 10px !important; }
     html body #chat-screen:not(.theme-kakao) #chat-container .chat-time-divider { margin: 4px 0 !important; }
+    /* 只动这一屏的底栏：整体往下压一点，底部不再空一大条 */
+    html body #chat-screen #chat-input-bar { min-height: 0 !important; padding-bottom: max(6px, env(safe-area-inset-bottom)) !important; }
     #chat-screen.theme-kakao .chat-msg-content { flex: 1 1 auto !important; max-width: none !important; min-width: 0 !important; }
     #chat-screen.theme-kakao .chat-msg-row { gap: 0 !important; }
 
@@ -4291,7 +4293,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.36</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.37</div>
         </div>
     </div>
 
@@ -4309,9 +4311,18 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.36 · 共 46 次改动</div>
+        <div class="chg-sub">v2.1 → v3.37 · 共 47 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.23</span><span class="chg-ver">v3.37</span></div>
+            <div class="chg-name">聊天页底栏往下压一点</div>
+            <ul class="chg-notes">
+                    <li>原因：底栏被固定成 87px 高，底部还留着 12px 加安全区的内边距，输入条整体被顶得太高，下面空一大条</li>
+                    <li>修法：去掉固定高度，底部内边距收到「6px 与安全区取大」，输入条整体往下落约 12px</li>
+                    <li>只作用于聊天页的这条底栏，主页、设置页、群聊页的底栏都没动；Kakao 主题那条底栏也保持原样</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.23</span><span class="chg-ver">v3.36</span></div>
             <div class="chg-name">收紧时间戳与消息之间的间距</div>
