@@ -1084,9 +1084,15 @@
     .chat-detail-switch.on::after { transform: translateX(16px); }
 
     /* 🌟 搜索全屏栏 */
+    /* 聊天页：顶栏收窄，系统提示不再整条横贯 */
+    html body #chat-screen.fullscreen-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo):not(.theme-uwu) #chat-room-header-default { height: calc(34px + var(--sat)) !important; min-height: calc(34px + var(--sat)) !important; max-height: calc(34px + var(--sat)) !important; padding: var(--sat) 14px 0 !important; }
+    html body #chat-screen.fullscreen-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo):not(.theme-uwu) .chat-header { padding: calc(2px + var(--sat)) 16px 2px !important; min-height: calc(34px + var(--sat)) !important; }
+    html body #chat-screen.fullscreen-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo):not(.theme-uwu) .chat-title { font-size: 17px !important; }
+    html body #chat-screen.fullscreen-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo):not(.theme-uwu) #chat-container { padding-top: calc(40px + var(--sat)) !important; }
+    html body #chat-screen.fullscreen-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo):not(.theme-uwu) .chat-system-msg { align-self: center !important; width: auto !important; max-width: 82% !important; margin: 2px auto !important; padding: 4px 12px !important; border-radius: 999px !important; font-size: 11.5px !important; line-height: 1.35 !important; text-align: center !important; }
     /* 聊天页：两侧头像贴边，不再往画面中间聚 */
-    html body #chat-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo) #chat-container { padding-left: 8px !important; padding-right: 8px !important; }
-    html body #chat-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo) .chat-msg-row { padding-left: 0 !important; padding-right: 0 !important; }
+    html body #chat-screen.fullscreen-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo):not(.theme-uwu) #chat-container { padding-left: 8px !important; padding-right: 8px !important; }
+    html body #chat-screen.fullscreen-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo):not(.theme-uwu) .chat-msg-row { padding-left: 0 !important; padding-right: 0 !important; }
     /* ===== 聊天记录搜索（微信式） ===== */
     #chat-search-panel { display: none; position: absolute; inset: 0; z-index: 4001; background: #EDEDED; flex-direction: column; }
     #chat-search-panel.open { display: flex; }
@@ -4323,7 +4329,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.41</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.42</div>
         </div>
     </div>
 
@@ -4341,9 +4347,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.41 · 共 51 次改动</div>
+        <div class="chg-sub">v2.1 → v3.42 · 共 52 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.42</span></div>
+            <div class="chg-name">主页左上角换返回键、聊天顶栏收窄、系统提示收短、设置页上提</div>
+            <ul class="chg-notes">
+                    <li>X 主页左上角原来挂着「@昵称 + 下拉箭头」，现在换成一枚返回箭头，点了直接退出这页；右上角铃铛和菜单不动</li>
+                    <li>聊天页顶栏原来被主题写死成状态栏 + 44px，改短到状态栏 + 34px，标题字略收；消息区起点跟着顶栏一起上移，首条消息不会再被白条压住</li>
+                    <li>「角色已自动记住了最近的 N 条对话」这类系统提示，原来被拉成整条横贯屏幕的灰条，现在收成随文字长度居中显示的一小条</li>
+                    <li>设置页整块版式上提 18px，标题、引言、头像一排和下面「连接 / 数据 / 关于」一起往上走</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.41</span></div>
             <div class="chg-name">聊天页两边的头像往屏幕边上靠</div>
@@ -4941,8 +4957,8 @@
     </div>
     <div class="xy-theme xy-theme-x" id="xy-theme-x">
         <div class="xp-top">
-            <div class="xp-handle"><span class="xp-at">@</span><span class="xp-handle-t" data-xk="handle">No more tears</span>
-                <svg class="xp-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            <div class="xp-back" onclick="closeScreen('xunyan-screen')" role="button" aria-label="返回">
+                <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
             </div>
             <div class="xp-top-right">
                 <div class="xp-ic" onclick="openUserPersonaList()"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
@@ -25602,7 +25618,7 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
    所有尺寸按原图 1320×1032 的比例用 vw 折算，位置与原图一致。 */
 .st-poster { margin: 0 !important; background: #fff; cursor: default !important; }
 .st-poster:active { opacity: 1 !important; }
-.ps-doc { position: relative; width: 100%; height: 78.18vw; background: #fff; overflow: hidden;
+.ps-doc { position: relative; width: 100%; height: calc(78.18vw - 18px); margin-top: -18px; background: #fff; overflow: hidden;
           font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
 .ps-title { position: absolute; left: 5.82vw; top: 8.49vw; font-size: 7.95vw; line-height: 1; font-weight: 700; letter-spacing: -0.06em; color: #111; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ps-title:active { opacity: .45; }
@@ -25714,6 +25730,9 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 
 /* --- X 版式（1:1 参考图） --- */
 .xy-theme-x .xp-top { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 2px) 20px 0; }
+.xy-theme-x .xp-back { width: 36px; height: 36px; margin-left: -8px; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.xy-theme-x .xp-back:active { opacity: .45; }
+.xy-theme-x .xp-back svg { width: 24px; height: 24px; fill: none; stroke: #0f1419; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .xy-theme-x .xp-handle { display: flex; align-items: center; min-width: 0; }
 .xy-theme-x .xp-at { font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; }
 .xy-theme-x .xp-handle-t { font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; outline: none; }
