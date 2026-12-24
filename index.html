@@ -4388,6 +4388,12 @@
             <div id="ringtone-play-btn" style="display:none; cursor:pointer; padding:5px; margin-right:4px;" onclick="event.stopPropagation(); playRingtone()" data-inspector-id="html:3b8ecc51:265"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:#7d6f64;" data-inspector-id="html:3b8ecc51:266"><path d="M8 5v14l11-7z" data-inspector-id="html:3b8ecc51:267"/></svg></div>
             <div class="st-arrow" onclick="document.getElementById('ringtone-upload').click()" data-inspector-id="html:3b8ecc51:268"></div>
         </div>
+        <div class="st-row" onclick="openBgAliveModal()">
+            <div class="st-ico"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+            <div class="st-text"><div class="st-title">后台保活与通知</div><div class="st-desc">切出去也能收到角色的消息弹窗</div></div>
+            <div class="set-status" id="bg-alive-status">未开启</div>
+            <div class="st-arrow"></div>
+        </div>
     </div>
 
     <div class="st-label" data-inspector-id="html:3b8ecc51:269"><span data-inspector-id="html:3b8ecc51:270">数据</span><em data-inspector-id="html:3b8ecc51:271">DATA</em></div>
@@ -4409,7 +4415,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.49</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.50</div>
         </div>
     </div>
 
@@ -4427,9 +4433,20 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.49 · 共 59 次改动</div>
+        <div class="chg-sub">v2.1 → v3.50 · 共 60 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.50</span></div>
+            <div class="chg-name">后台保活 + 真正的系统通知：切出去也能收到角色的消息弹窗</div>
+            <ul class="chg-notes">
+                    <li>原来的问题：切到后台以后角色就不再动，回来还得等它醒过来；通知那条代码是网页自己造的弹窗，iPhone 上根本不认，所以从来没响过</li>
+                    <li>改法：设置 →「连接」里新增「后台保活与通知」，开启后同时上三道保险——放一段听不见的静音音频、跑一个后台心跳线程、离开时记下时间和你正在等谁回复；被系统冻结太久的话，一回来立刻把这段没等到的回复补上，不再干卡着</li>
+                    <li>通知换成真正的系统通知：走应用自己的 Service Worker 发，iPhone 也能像微信、QQ 那样在锁屏和通知中心弹出来，显示角色名和你收到的那句话；点这条通知会直接跳回那段对话，不用自己再找</li>
+                    <li>弹层里能看通知权限、后台心跳、正在运行的保活方式，还能发一条测试通知先试通；iPhone 上会提示先「添加到主屏幕」，因为 iOS 只给主屏幕上的 App 开通知权限</li>
+                    <li>实测：切出去 60 秒回来，离开期间该有的回复会自动补上（离开 2 秒这种短暂切换不会重复请求）；通知标题是角色名、正文是那句回复，点开直达对话</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.49</span></div>
             <div class="chg-name">首屏预热：打开就能看到正常桌面，不用再等脚本跑完</div>
@@ -9103,6 +9120,7 @@
         if (fsSwitch) fsSwitch.classList.toggle('on', fsState);
         const bgState = localStorage.getItem('settings_bg_keepalive') === 'true';
         document.getElementById('toggle-bg-keepalive')?.classList.toggle('on', bgState);
+        try { if (typeof refreshBgAliveUi === 'function') refreshBgAliveUi(); } catch (e) {}
         const apiConf = safeParseJSON(localStorage.getItem('settings_api_config'), null);
         const apiStatusEl = document.getElementById('api-status-text');
         if (apiConf && apiConf.model) { apiStatusEl.innerText = '已连接'; apiStatusEl.classList.add('online'); } else { apiStatusEl.innerText = '未连接'; apiStatusEl.classList.remove('online'); }
@@ -11398,6 +11416,7 @@
         const config = safeParseJSON(configStr, null); if (!config || !config.url || !config.key) { alert("API 配置不完整！"); return; }
         const char = contacts.find(c => c.id === currentChatCharId); 
         if (!char) return;
+        bgMarkReplyStart();
         const charMsgLimit = getCharMsgLimit(currentChatCharId);
         
         // 获取绑定的用户人设
@@ -11770,18 +11789,25 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 
             if (hasCall) {
                 await saveChatHistory(char.id, history);
+                bgMarkReplyEnd();
                 showIncomingCall();
                 return;
             }
 
             await saveChatHistory(char.id, history);
+            bgMarkReplyEnd();
             checkAutoMemorySummary(); // 触发自动记忆总结检查
 
-            if (document.visibilityState === 'hidden') {
-                playRingtone();
-                if (localStorage.getItem('settings_bg_keepalive') === 'true' && Notification.permission === 'granted') { new Notification(`${char.remark || char.name || '新消息'}`, { body: messagesToSend.length > 0 ? messagesToSend[0].text || messagesToSend[0] : '新消息' }); }
+            // 切出去的时候角色回了话：弹一条真的系统通知（点它直接进这段对话）
+            if (document.visibilityState === 'hidden' && bgAliveOn()) {
+                try { playRingtone(); } catch (e) {}
+                const firstMsg = (messagesToSend && messagesToSend.length) ? messagesToSend[0] : null;
+                const rawBody = firstMsg ? (typeof firstMsg === 'string' ? firstMsg : (firstMsg.text || '')) : '';
+                const bodyText = String(rawBody || '新消息').replace(/\s+/g, ' ').slice(0, 60);
+                bgNotify(char.remark || char.name || '新消息', bodyText, char.id);
             }
         } catch (err) { 
+            bgMarkReplyEnd();
             if(container.contains(loadingRow)) container.removeChild(loadingRow); 
             alert("请求大模型失败 (请检查网络或跨域问题): " + err.message); 
         }
@@ -23664,6 +23690,10 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 
         // 首屏已经画好，空闲时把首页缩略图快照刷新一遍，供下次打开秒出
         if (typeof scheduleHomeSnapshot === 'function') scheduleHomeSnapshot(1500);
+
+        // 后台保活与系统通知：按上次的开关恢复，并处理「点通知进来」
+        try { if (typeof bootBgAlive === 'function') bootBgAlive(); } catch (e) {}
+        setTimeout(function () { try { if (typeof bgHandleOpenHash === 'function') bgHandleOpenHash(); } catch (e) {} }, 400);
     }
 
     /* ==================== 群聊模块 ==================== */
@@ -26622,8 +26652,13 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 .ig-preview img{width:100%;border-radius:14px;display:block;}
 .ig-preview-tip{margin-top:8px;font-size:10.5px;color:#8e8e93;}
 
-#char-img-modal,#img-shot-modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.42);z-index:9800;display:none;align-items:flex-end;justify-content:center;}
-#char-img-modal.active,#img-shot-modal.active{display:flex;}
+#char-img-modal,#img-shot-modal,#bg-alive-modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.42);z-index:9800;display:none;align-items:flex-end;justify-content:center;}
+#char-img-modal.active,#img-shot-modal.active,#bg-alive-modal.active{display:flex;}
+.bg-kv{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:12.5px;color:#55555a;}
+.bg-kv b{font-weight:650;color:#111;text-align:right;}
+.bg-btn{width:100%;margin-top:12px;height:44px;border-radius:14px;border:none;background:#111;color:#fff;font-size:13.5px;font-weight:650;font-family:inherit;cursor:pointer;}
+#bg-alive-modal .cim-sheet{max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(18px + env(safe-area-inset-bottom));}
+.bg-btn.ghost{background:#f2f2f4;color:#111;margin-top:9px;}
 .cim-sheet{width:100%;max-height:88vh;background:#fff;border-radius:22px 22px 0 0;box-sizing:border-box;padding:0 20px calc(22px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;}
 .cim-head{position:sticky;top:0;background:#fff;padding:18px 0 12px;display:flex;align-items:center;justify-content:space-between;z-index:2;}
 .cim-title{font-size:17px;font-weight:750;color:#111;letter-spacing:-.2px;}
@@ -26749,6 +26784,42 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
     </div>
 </div>
 
+<div id="bg-alive-modal">
+    <div class="cim-sheet">
+        <div class="cim-head">
+            <div class="cim-title">后台保活与通知</div>
+            <button type="button" class="cim-close" onclick="closeBgAliveModal()">×</button>
+        </div>
+
+        <div class="cim-status">
+            <span class="cim-dot" id="bg-alive-dot"></span>
+            <span id="bg-alive-hint">未开启，角色在后台回你时不会提醒</span>
+        </div>
+
+        <div class="cim-sec">
+            <div class="cim-sec-title"><span>保活</span></div>
+            <div class="cim-sec-desc">开启后，App 会一边放一段听不见的静音音频、一边用后台线程保持心跳；你在外面待太久被系统冻结的话，一回来会立刻把离开期间该有的回复补上，不会一直卡着不回。</div>
+            <div class="bg-kv"><span>正在运行的保活</span><b id="bg-alive-ways">—</b></div>
+            <div class="bg-kv"><span>最近一次心跳</span><b id="bg-alive-beat">—</b></div>
+        </div>
+
+        <div class="cim-sec">
+            <div class="cim-sec-title"><span>系统通知</span></div>
+            <div class="cim-sec-desc">和微信一样：你切出去的时候角色回了消息，就弹一条真正的系统通知，点通知直接进这段对话。</div>
+            <div class="bg-kv"><span>通知权限</span><b id="bg-alive-perm">检查中</b></div>
+            <button type="button" class="bg-btn" id="bg-alive-perm-btn" onclick="bgAliveRequestPerm()">开启通知权限</button>
+            <button type="button" class="bg-btn ghost" onclick="bgAliveTestNotify()">发一条测试通知</button>
+        </div>
+
+        <div class="cim-sec" id="bg-alive-ios-tip" style="display:none;">
+            <div class="cim-sec-title"><span>iPhone 注意</span></div>
+            <div class="cim-sec-desc">iOS 只允许「添加到主屏幕」后的 App 弹系统通知：点 Safari 的分享按钮 → 添加到主屏幕，以后从桌面图标打开，再回来开启通知权限即可。</div>
+        </div>
+
+        <button type="button" class="cim-save" id="bg-alive-toggle" onclick="toggleBgAlive()">开启保活</button>
+    </div>
+</div>
+
 <div id="img-shot-modal">
     <div class="cim-sheet">
         <div class="cim-head">
@@ -26774,6 +26845,243 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 </div>
 
 <input type="file" id="cim-face-upload" accept="image/*" style="display:none;">
+
+<script>
+/* ================= 后台保活 & 系统通知（v3.50） ================= */
+const BG_ALIVE_KEY = 'settings_bg_keepalive';
+const BG_HIDDEN_AT_KEY = 'bg_hidden_at';
+const BG_PENDING_KEY = 'bg_pending_reply';
+const BG_BEAT_KEY = 'bg_heartbeat';
+const BG_SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+let bgWorker = null;
+let bgAudio = null;
+let bgReplyStartedAt = 0;
+let bgSwPromise = null;
+
+function bgAliveOn() { return localStorage.getItem(BG_ALIVE_KEY) === 'true'; }
+function bgIsStandalone() {
+    try {
+        return window.navigator.standalone === true ||
+            (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    } catch (e) { return false; }
+}
+function bgNotifyPerm() {
+    try { return ('Notification' in window) ? Notification.permission : 'unsupported'; } catch (e) { return 'unsupported'; }
+}
+function bgMarkReplyStart() { bgReplyStartedAt = Date.now(); }
+function bgMarkReplyEnd() {
+    bgReplyStartedAt = 0;
+    try { localStorage.removeItem(BG_PENDING_KEY); } catch (e) {}
+}
+function bgIsReplyBusy() { return bgReplyStartedAt > 0 && (Date.now() - bgReplyStartedAt) < 150000; }
+
+function bgOnSwMessage(e) {
+    const d = e && e.data;
+    if (d && d.type === 'open-chat' && d.charId) { try { openChatScreen(d.charId); } catch (err) {} }
+}
+function bgRegisterSW() {
+    if (!('serviceWorker' in navigator)) return Promise.resolve(null);
+    if (bgSwPromise) return bgSwPromise;
+    bgSwPromise = navigator.serviceWorker.register('sw.js', { scope: './' }).then(function (reg) {
+        try { navigator.serviceWorker.addEventListener('message', bgOnSwMessage); } catch (e) {}
+        return reg;
+    }).catch(function () { return null; });
+    return bgSwPromise;
+}
+/* 真系统通知：能走 Service Worker 就走（iOS 只有这条路），否则退回 Notification 构造 */
+async function bgNotify(title, body, charId) {
+    if (bgNotifyPerm() !== 'granted') return false;
+    const opts = {
+        body: body || '新消息',
+        tag: 'lzj-chat',
+        renotify: true,
+        data: { charId: charId || '' }
+    };
+    try {
+        const reg = await bgRegisterSW();
+        if (reg) {
+            try { await navigator.serviceWorker.ready; } catch (e) {}
+            if (typeof reg.showNotification === 'function') {
+                await reg.showNotification(title, opts);
+                return true;
+            }
+        }
+    } catch (e) {}
+    try { new Notification(title, opts); return true; } catch (e) { return false; }
+}
+async function bgRequestPerm() {
+    if (!('Notification' in window)) return 'unsupported';
+    if (Notification.permission === 'granted') return 'granted';
+    try { return await Notification.requestPermission(); } catch (e) { return 'denied'; }
+}
+function bgStartAudio() {
+    try {
+        if (!bgAudio) { bgAudio = new Audio(BG_SILENT_WAV); bgAudio.loop = true; bgAudio.volume = 0.001; }
+        const p = bgAudio.play();
+        if (p && p.catch) p.catch(function () {});
+        return true;
+    } catch (e) { return false; }
+}
+function bgStartWorker() {
+    if (bgWorker) return true;
+    try {
+        const src = 'setInterval(function(){ postMessage(1); }, 20000); postMessage(1);';
+        const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+        bgWorker = new Worker(url);
+        bgWorker.onmessage = function () { try { localStorage.setItem(BG_BEAT_KEY, String(Date.now())); } catch (e) {} };
+        return true;
+    } catch (e) { return false; }
+}
+function bgStopWorker() { try { if (bgWorker) bgWorker.terminate(); } catch (e) {} bgWorker = null; }
+
+function bootBgAlive() {
+    if (!bgAliveOn()) { refreshBgAliveUi(); return; }
+    bgStartAudio();
+    bgStartWorker();
+    bgRegisterSW();
+    // iOS 需要一次用户手势才允许播放，补一次
+    const kick = function () { if (bgAliveOn()) bgStartAudio(); };
+    document.addEventListener('touchstart', kick, { once: true });
+    document.addEventListener('click', kick, { once: true });
+    refreshBgAliveUi();
+}
+
+function bgPermText() {
+    const p = bgNotifyPerm();
+    if (p === 'granted') return '已允许';
+    if (p === 'denied') return '被拒绝';
+    if (p === 'unsupported') return '不支持';
+    return '未申请';
+}
+function refreshBgAliveUi() {
+    const st = document.getElementById('bg-alive-status');
+    if (st) {
+        if (!bgAliveOn()) st.innerText = '未开启';
+        else if (bgNotifyPerm() === 'granted') st.innerText = '已开启';
+        else if (bgNotifyPerm() === 'denied') st.innerText = '通知被拒';
+        else st.innerText = '已开启';
+    }
+    const hint = document.getElementById('bg-alive-hint');
+    if (hint) {
+        if (!bgAliveOn()) hint.innerText = '未开启，角色在后台回你时不会提醒';
+        else if (bgNotifyPerm() === 'granted') hint.innerText = '已开启，切出去也会收到角色的消息弹窗';
+        else hint.innerText = '保活已开，但还没给通知权限，弹不出系统通知';
+    }
+    const dot = document.getElementById('bg-alive-dot');
+    if (dot) dot.style.background = bgAliveOn() ? '#34c759' : '#c7c7cc';
+    const ways = document.getElementById('bg-alive-ways');
+    if (ways) {
+        const arr = [];
+        if (bgAliveOn() && bgWorker) arr.push('后台心跳');
+        if (bgAliveOn() && bgAudio) arr.push('静音音频');
+        if (bgAliveOn()) arr.push('回前台补齐');
+        ways.innerText = arr.length ? arr.join(' · ') : '—';
+    }
+    const beat = document.getElementById('bg-alive-beat');
+    if (beat) {
+        const t = parseInt(localStorage.getItem(BG_BEAT_KEY) || '0', 10);
+        if (!t) beat.innerText = '—';
+        else {
+            const d = new Date(t);
+            beat.innerText = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2);
+        }
+    }
+    const permEl = document.getElementById('bg-alive-perm');
+    if (permEl) permEl.innerText = bgPermText();
+    const permBtn = document.getElementById('bg-alive-perm-btn');
+    if (permBtn) permBtn.style.display = (bgNotifyPerm() === 'granted') ? 'none' : 'block';
+    const btn = document.getElementById('bg-alive-toggle');
+    if (btn) btn.innerText = bgAliveOn() ? '关闭保活' : '开启保活';
+    const tip = document.getElementById('bg-alive-ios-tip');
+    if (tip) {
+        const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+        tip.style.display = (isIOS && !bgIsStandalone()) ? 'block' : 'none';
+    }
+}
+function openBgAliveModal() {
+    refreshBgAliveUi();
+    const m = document.getElementById('bg-alive-modal');
+    if (m) m.classList.add('active');
+}
+function closeBgAliveModal() {
+    const m = document.getElementById('bg-alive-modal');
+    if (m) m.classList.remove('active');
+}
+async function toggleBgAlive() {
+    if (bgAliveOn()) {
+        localStorage.setItem(BG_ALIVE_KEY, 'false');
+        bgStopWorker();
+        refreshBgAliveUi();
+        return;
+    }
+    const perm = await bgRequestPerm();
+    if (perm === 'denied') alert('通知权限被拒绝了：保活还能用，但弹不出系统通知。可以到「设置 → 通知 → 梨汁机」里把它打开。');
+    if (perm === 'unsupported') alert('这个浏览器不支持系统通知，保活仍然会开，回来时会自动补齐消息。');
+    localStorage.setItem(BG_ALIVE_KEY, 'true');
+    bootBgAlive();
+    refreshBgAliveUi();
+}
+function bgAliveRequestPerm() {
+    bgRequestPerm().then(function (p) {
+        refreshBgAliveUi();
+        if (p === 'granted') bgNotify('通知已开启', '角色在后台回你消息时会在这里弹出来', '');
+        else if (p === 'denied') alert('通知被拒绝了，去「设置 → 通知 → 梨汁机」里可以重新打开。');
+    });
+}
+function bgAliveTestNotify() {
+    if (bgNotifyPerm() !== 'granted') { alert('还没有通知权限，先点上面的「开启通知权限」。'); return; }
+    bgNotify('梨汁机', '这是一条测试通知，能弹出来就说明通了', '');
+}
+
+/* 切后台：记下时间与「正在等谁回复」；回前台：把没等到的回复补上 */
+document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+        try { localStorage.setItem(BG_HIDDEN_AT_KEY, String(Date.now())); } catch (e) {}
+        if (bgIsReplyBusy() && currentChatCharId) {
+            try { localStorage.setItem(BG_PENDING_KEY, JSON.stringify({ charId: currentChatCharId, at: Date.now() })); } catch (e) {}
+        }
+        return;
+    }
+    bgResumeFromBackground();
+});
+
+async function bgResumeFromBackground() {
+    let hiddenAt = 0, pending = null;
+    try {
+        hiddenAt = parseInt(localStorage.getItem(BG_HIDDEN_AT_KEY) || '0', 10);
+        localStorage.removeItem(BG_HIDDEN_AT_KEY);
+    } catch (e) {}
+    try {
+        const raw = localStorage.getItem(BG_PENDING_KEY);
+        pending = raw ? JSON.parse(raw) : null;
+    } catch (e) {}
+    if (!bgAliveOn()) return;
+    const away = hiddenAt ? (Date.now() - hiddenAt) : 0;
+    if (!pending || !pending.charId) return;
+    if (away && away < 8000) return;              // 只是瞄一眼，不重复请求
+    if (bgIsReplyBusy() && away < 20000) return;  // 刚切走一下，让在跑的请求自己完成
+    bgMarkReplyEnd();                             // 在外头待久了，请求基本已经断了，清标记后补一次
+    const cid = String(pending.charId);
+    try { localStorage.removeItem(BG_PENDING_KEY); } catch (e) {}
+    if (!Array.isArray(contacts) || !contacts.some(function (c) { return String(c.id) === cid; })) return;
+    if (String(currentChatCharId) !== cid) {
+        try { await openChatScreen(cid); } catch (e) {}
+    }
+    if (bgIsReplyBusy()) return;
+    try { await triggerCharReply(); } catch (e) {}
+}
+
+/* 点通知进来直接落到那段对话 */
+function bgHandleOpenHash() {
+    try {
+        const m = /#c=([A-Za-z0-9_\-]+)/.exec(location.hash || '');
+        if (!m) return;
+        const cid = m[1];
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+        if (Array.isArray(contacts) && contacts.some(function (c) { return String(c.id) === cid; })) openChatScreen(cid);
+    } catch (e) {}
+}
+</script>
 
 <script>
 /* ================= 生图 / 角色发照片（v3.47） ================= */
