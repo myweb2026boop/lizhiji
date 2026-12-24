@@ -27081,6 +27081,16 @@ function bgHandleOpenHash() {
         if (Array.isArray(contacts) && contacts.some(function (c) { return String(c.id) === cid; })) openChatScreen(cid);
     } catch (e) {}
 }
+
+/* 兜底自启：不等 initApp 的时序，本段脚本一解析完就把上次开着的保活恢复起来 */
+(function () {
+    const go = function () {
+        try { if (bgAliveOn()) bootBgAlive(); } catch (e) {}
+        try { bgHandleOpenHash(); } catch (e) {}
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go, { once: true });
+    else setTimeout(go, 0);
+})();
 </script>
 
 <script>
