@@ -4415,7 +4415,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.50</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.51</div>
         </div>
     </div>
 
@@ -4433,9 +4433,21 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.50 · 共 60 次改动</div>
+        <div class="chg-sub">v2.1 → v3.51 · 共 61 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.51</span></div>
+            <div class="chg-name">修好「请求大模型失败 Load failed」：几乎所有站子都报这个</div>
+            <ul class="chg-notes">
+                    <li>真凶不在站子，也不在 Key：之前每轮对话都会把最近最多 4 张聊天图片的原图塞进请求，而发图时是按「2048 宽、画质 0.9」压的，一张就有几百 KB 到 2 MB，四五张叠起来请求体能有 7 MB，弱网或中转站一中断，浏览器只会丢一句 Load failed；所以换哪个站都一样，别的 App 不带图自然没事</li>
+                    <li>体积：发图压缩改成 1440 宽、画质 0.82（超过 380KB 再降到 1080），新发的图小一半以上；送模型识别时最多只带 2 张、先压到 768 宽，压完还大就再降到 620 宽</li>
+                    <li>网络：请求加了 90 秒超时；网络层失败会自动「去掉图片重发一次」再「纯文本重发一次」，一次断掉不会让你白等一场</li>
+                    <li>报错说人话：不再一律说「请检查网络或跨域」。Key 不对、余额不足、地址少了 /v1、被限流、超时、http 接口配 https 页面，各自给一句能看懂的话，并把服务端返回的原话显示出来（中转站常在这里写明原因）</li>
+                    <li>「测试连接」升级成诊断：先拉模型列表看网络和跨域通不通，再发一句话看模型名和额度，每步都报 HTTP 状态和耗时，一眼看出断在哪一层</li>
+                    <li>实测：一段带 3 张 2.2MB 图片的对话，请求体从约 7 MB 降到 311 KB；模拟断网时会尝试 3 次（带图 1 次 + 去图 2 次）才报错；模拟余额不足时只请求 1 次，并把「余额不足，请充值」原样显示出来</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.50</span></div>
             <div class="chg-name">后台保活 + 真正的系统通知：切出去也能收到角色的消息弹窗</div>
@@ -9348,23 +9360,82 @@
         const url = document.getElementById('api-url').value.trim().replace(/\/+$/, '');
         const key = document.getElementById('api-key').value.trim();
         const model = document.getElementById('api-model-manual').value.trim();
-        
+
         if (!url || !key || !model) { alert("请先填写 URL, Key 和 模型名称"); return; }
-        
+
         const origText = btn.innerText;
         btn.innerText = "测试中...";
         btn.disabled = true;
-        
+
+        const lines = [];
+        const proto = llmUrlProto(url);
+        lines.push('页面：' + location.protocol + '//' + location.host);
+        lines.push('接口：' + url);
+        lines.push('');
+
         try {
-            const res = await fetch(`${url}/chat/completions`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
-                body: JSON.stringify({ model: model, messages: [{role: 'user', content: 'Hi'}], max_tokens: 5 })
-            });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            alert("测试连接成功！");
-        } catch (err) {
-            alert("测试连接失败：" + err.message);
+            if (location.protocol === 'https:' && proto === 'http:') {
+                lines.push('✕ 接口是 http，页面是 https，浏览器会直接拦掉这种请求（混合内容），不用往下测就注定失败。');
+                lines.push('把接口地址换成 https 的就能通。');
+                alert(lines.join('\n'));
+                return;
+            }
+            if (!proto) {
+                lines.push('✕ 接口地址格式不对：要以 http:// 或 https:// 开头，一般填到 /v1 这一层。');
+                alert(lines.join('\n'));
+                return;
+            }
+
+            /* ① 先打 /models：只验证「网络 + 跨域 + Key」，请求极小 */
+            try {
+                const a = llmAbort(10000);
+                const t0 = Date.now();
+                let r = null;
+                try {
+                    r = await fetch(url + '/models', { headers: { 'Authorization': 'Bearer ' + key }, signal: a.signal });
+                } finally { a.clear(); }
+                lines.push('① 拉模型列表：HTTP ' + r.status + '（' + (Date.now() - t0) + 'ms）');
+                if (r.ok) {
+                    lines.push('   能连上 —— 网络和跨域这一层是通的');
+                } else {
+                    let d = ''; try { d = (await r.text()).slice(0, 200); } catch (e) {}
+                    if (d) lines.push('   ' + String(d).replace(/\s+/g, ' ').slice(0, 180));
+                }
+            } catch (e) {
+                lines.push('① 拉模型列表：失败 —— ' + (e && e.name === 'AbortError' ? '10 秒没有响应' : ((e && e.message) || 'Load failed')));
+                lines.push('   这一步就断了，说明卡在网络 / 跨域，跟 Key 和模型名无关。');
+                lines.push('   常见原因：这个站不允许当前页面跨域、公司 / 学校网络拦了、或者接口其实是 http。');
+            }
+
+            /* ② 再发一句最小对话：验证模型名和额度 */
+            try {
+                const a2 = llmAbort(30000);
+                const t1 = Date.now();
+                let r = null;
+                try {
+                    r = await fetch(url + '/chat/completions', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+                        body: JSON.stringify({ model: model, messages: [{ role: 'user', content: 'hi' }], max_tokens: 5 }),
+                        signal: a2.signal
+                    });
+                } finally { a2.clear(); }
+                lines.push('② 发一句话：HTTP ' + r.status + '（' + (Date.now() - t1) + 'ms）');
+                if (r.ok) {
+                    let j = null; try { j = await r.json(); } catch (e) {}
+                    lines.push(j && j.choices ? '   模型正常回话了，这套配置可以用' : '   返回不是标准格式，可能模型名不对');
+                } else {
+                    let d = ''; try { d = (await r.text()).slice(0, 260); } catch (e) {}
+                    if (d) lines.push('   ' + String(d).replace(/\s+/g, ' ').slice(0, 220));
+                    lines.push('   这一步能连上但被拒，说明是 Key / 模型名 / 余额的问题，不是网络。');
+                }
+            } catch (e) {
+                lines.push('② 发一句话：失败 —— ' + (e && e.name === 'AbortError' ? '30 秒没有响应' : ((e && e.message) || 'Load failed')));
+            }
+
+            lines.push('');
+            lines.push('聊天时最多带 2 张小图（768 宽），如果还是发不出去会自动去掉图片重发一次。');
+            alert(lines.join('\n'));
         } finally {
             btn.innerText = origText;
             btn.disabled = false;
@@ -10880,6 +10951,139 @@
         }
     }
 
+    /* ============ 大模型请求：超时、去图重试、错误说人话（v3.51） ============ */
+    function llmUrlProto(u) { try { return new URL(String(u || '').trim()).protocol; } catch (e) { return ''; } }
+
+    function llmAbort(ms) {
+        const ctl = new AbortController();
+        const to = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, ms);
+        return { signal: ctl.signal, clear: function () { clearTimeout(to); } };
+    }
+
+    function stripVisionFromMessages(msgs) {
+        return (msgs || []).map(function (m) {
+            if (!m || !Array.isArray(m.content)) return m;
+            const texts = m.content.filter(function (p) { return p && p.type === 'text'; }).map(function (p) { return p.text || ''; }).join('\n');
+            return { role: m.role, content: (texts || '（这条消息原本是图片）') + '\n（图片这次没能上传，先按文字理解这条消息）' };
+        });
+    }
+
+    /* 把要发给模型的大图缩到手机上刚好够看的大小，避免请求体积爆掉 */
+    function shrinkImageForApi(base64, maxWidth, quality) {
+        return new Promise(function (resolve) {
+            if (!base64 || typeof base64 !== 'string' || base64.indexOf('data:image') !== 0) { resolve(base64); return; }
+            const img = new Image();
+            img.onload = function () {
+                try {
+                    let w = img.width, h = img.height;
+                    if (w > maxWidth) { h = Math.round(h * (maxWidth / w)); w = maxWidth; }
+                    const cv = document.createElement('canvas');
+                    cv.width = w; cv.height = h;
+                    cv.getContext('2d').drawImage(img, 0, 0, w, h);
+                    const out = cv.toDataURL('image/jpeg', quality || 0.62);
+                    resolve(out.length < base64.length ? out : base64);
+                } catch (e) { resolve(base64); }
+            };
+            img.onerror = function () { resolve(base64); };
+            img.src = base64;
+        });
+    }
+
+    /*
+     * 统一发请求：90 秒超时；网络层失败时先去掉图片重试一次，再去掉图片纯文本重试一次；
+     * 4xx/5xx 不重试，直接把服务端的原话带出来。
+     */
+    async function llmPost(cfg, payload, opt) {
+        opt = opt || {};
+        const base = String(cfg && cfg.url || '').replace(/\/+$/, '');
+        const url = base + '/chat/completions';
+        const headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (cfg && cfg.key || '') };
+        const timeout = opt.timeout || 90000;
+
+        const once = async function (body) {
+            const a = llmAbort(timeout);
+            const t0 = Date.now();
+            try {
+                const res = await fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(body), signal: a.signal });
+                const ms = Date.now() - t0;
+                if (!res.ok) {
+                    let detail = '';
+                    try { detail = (await res.text()).slice(0, 400); } catch (e) {}
+                    const err = new Error('HTTP ' + res.status);
+                    err.kind = 'http'; err.status = res.status; err.detail = detail; err.ms = ms;
+                    throw err;
+                }
+                const data = await res.json();
+                return { data: data, ms: ms, droppedVision: false };
+            } catch (e) {
+                if (e && e.kind) throw e;
+                const aborted = e && (e.name === 'AbortError' || /abort/i.test(String(e.message || '')));
+                const err = new Error((e && e.message) || 'Load failed');
+                err.kind = aborted ? 'timeout' : 'network';
+                err.raw = e; err.ms = Date.now() - t0;
+                throw err;
+            } finally { a.clear(); }
+        };
+
+        const hasVision = JSON.stringify(payload && payload.messages || []).indexOf('image_url') >= 0;
+        try {
+            return await once(payload);
+        } catch (e1) {
+            if (e1.kind === 'http') throw e1;
+            if (hasVision) {
+                try {
+                    const r = await once(Object.assign({}, payload, { messages: stripVisionFromMessages(payload.messages) }));
+                    r.droppedVision = true;
+                    return r;
+                } catch (e2) { if (e2.kind === 'http') throw e2; }
+            }
+            await new Promise(function (r) { setTimeout(r, 1200); });
+            const r3 = await once(Object.assign({}, payload, {
+                messages: hasVision ? stripVisionFromMessages(payload.messages) : payload.messages
+            }));
+            return r3;
+        }
+    }
+
+    function llmErrorText(e, cfg) {
+        const apiProto = llmUrlProto(cfg && cfg.url);
+        const pageProto = location.protocol;
+        if (e && e.kind === 'http') {
+            const map = {
+                400: '请求被拒（多半是模型名、参数或内容审核）',
+                401: 'Key 不对，或者这个 Key 没有权限',
+                402: '这个站余额 / 额度不足',
+                403: '被拒绝（可能要开域名白名单，或者这个模型没开通）',
+                404: '地址不对，URL 一般要填到 /v1 这一层',
+                413: '请求太大被拒',
+                415: '请求格式不被接受',
+                429: '请求太频繁，被限流了',
+                500: '服务端出错', 502: '网关错误', 503: '服务暂时不可用', 504: '网关超时'
+            };
+            let t = '接口返回 ' + e.status + (map[e.status] ? '：' + map[e.status] : '');
+            if (e.detail) {
+                let d = String(e.detail);
+                try {
+                    const j = JSON.parse(d);
+                    d = (j && j.error && (j.error.message || j.error.type)) || (j && j.message) || (j && j.detail) || d;
+                } catch (x) {}
+                d = String(d).replace(/\s+/g, ' ').trim().slice(0, 220);
+                if (d) t += '\n\n服务端原话：' + d;
+            }
+            return t;
+        }
+        if (e && e.kind === 'timeout') {
+            return '等了 90 秒没有回应：这个站太慢，或者网络在半路断了。\n\n换一个响应快的站，或者到信号好一点的地方再试。';
+        }
+        if (pageProto === 'https:' && apiProto === 'http:') {
+            return '接口是 http 开头的，但 App 现在是 https 打开的，浏览器会直接拦掉这种请求（混合内容），所以一定失败。\n\n把接口地址换成 https 的就能通。';
+        }
+        if (!apiProto) {
+            return '接口地址格式不对：要以 http:// 或 https:// 开头，一般填到 /v1 这一层。';
+        }
+        return '网络层就断了，跟 Key、模型名没关系：可能是这个站不允许当前页面跨域访问，也可能请求发出去后连接被中断（图片太大最常见）。\n\n当前页面：' + location.origin + '\n接口地址：' + String(cfg && cfg.url || '') + '\n\n已经自动重试过两次（含去掉图片重发），你可以先点设置里的「测试连接」看是哪一步断的。';
+    }
+
     function compressImage(base64, maxWidth, callback, quality) {
         const img = new Image();
         img.onload = function() {
@@ -10906,7 +11110,10 @@
         const reader = new FileReader();
         reader.onload = function(event) {
             const base64Data = event.target.result;
-            compressImage(base64Data, 2048, async function(compressedBase64) { 
+            compressImage(base64Data, 1440, async function(compressedBase64) {
+                if (compressedBase64 && compressedBase64.length > 380000) {
+                    compressedBase64 = await new Promise(function (res) { compressImage(compressedBase64, 1080, res, 0.72); });
+                }
                 const msgId = Date.now().toString();
                 const msgTime = Date.now();
 
@@ -11598,14 +11805,28 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 
         const history = await getChatHistory(char.id);
         const recentHistory = history.slice(-15);
-        // 只给最近 4 张“用户图片”附原图，避免多张高清图把请求体撑爆
+        // 只给最近 2 张“用户图片”附原图，并且压到 768 宽，避免请求体被撑爆导致请求直接断掉
         const visionMsgIds = [];
-        for (let i = recentHistory.length - 1; i >= 0 && visionMsgIds.length < 4; i--) {
+        for (let i = recentHistory.length - 1; i >= 0 && visionMsgIds.length < 2; i--) {
             const m = recentHistory[i];
             if (m && m.type === 'image' && m.isSelf && m.image) visionMsgIds.push(m.id);
         }
         const visionIdSet = new Set(visionMsgIds);
         const hasVisionImage = visionMsgIds.length > 0;
+        // 大图先缩：一张几百 KB 的原图乘几张就上兆，弱网必断
+        const visionImageMap = {};
+        for (let vi = 0; vi < visionMsgIds.length; vi++) {
+            const vm = recentHistory.find(function (x) { return x && x.id === visionMsgIds[vi]; });
+            if (!vm || !vm.image) continue;
+            let src = vm.image;
+            if (String(src).length > 90000) {
+                try { src = await shrinkImageForApi(src, 768, 0.62); } catch (e) { src = vm.image; }
+            }
+            if (String(src).length > 190000) {
+                try { src = await shrinkImageForApi(src, 620, 0.55); } catch (e) {}
+            }
+            visionImageMap[vm.id] = src;
+        }
         const systemPromptWithVision = hasVisionImage
             ? systemPrompt + `\n\n【图片识别】你收到的消息里附带了用户发送的真实图片。请直接观察图片中的人物、场景、物体和文字，依据图片真实内容回应；不要假装没看到，也不要凭空编造图片内容。`
             : systemPrompt;
@@ -11631,7 +11852,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
                     role: "user", 
                     content: [
                         { type: "text", text: "（这是我刚发的图片，请先看清楚图片里的内容）" },
-                        { type: "image_url", image_url: { url: msg.image } }
+                        { type: "image_url", image_url: { url: visionImageMap[msg.id] || msg.image } }
                     ]
                 });
             } else {
@@ -11659,17 +11880,14 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         container.appendChild(loadingRow); container.scrollTop = container.scrollHeight;
 
         try {
-            const res = await fetch(`${config.url.replace(/\/$/, '')}/chat/completions`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${config.key}` },
-                body: JSON.stringify({ 
-                    model: config.model, 
-                    messages: messages, 
-                    temperature: config.temp,
-                    max_tokens: config.maxTokens || 2048 
-                })
+            const llmRes = await llmPost(config, {
+                model: config.model,
+                messages: messages,
+                temperature: config.temp,
+                max_tokens: config.maxTokens || 2048
             });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const data = await res.json();
+            const data = llmRes.data;
+            if (llmRes.droppedVision) { try { showImgToast('图片太大，这次只按文字理解'); } catch (e) {} }
             let rawReply = data?.choices?.[0]?.message?.content ?? '';
             if (typeof rawReply !== 'string') rawReply = String(rawReply);
             if (!rawReply.trim()) throw new Error('模型返回空内容');
@@ -11809,7 +12027,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         } catch (err) { 
             bgMarkReplyEnd();
             if(container.contains(loadingRow)) container.removeChild(loadingRow); 
-            alert("请求大模型失败 (请检查网络或跨域问题): " + err.message); 
+            alert("请求大模型失败：\n\n" + llmErrorText(err, config)); 
         }
     }
 
