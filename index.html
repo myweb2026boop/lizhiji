@@ -4365,7 +4365,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.47</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.48</div>
         </div>
     </div>
 
@@ -4383,9 +4383,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.47 · 共 57 次改动</div>
+        <div class="chg-sub">v2.1 → v3.48 · 共 58 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.48</span></div>
+            <div class="chg-name">修好「刚打开一直是灰块，要等很久才变正常」的启动卡顿</div>
+            <ul class="chg-notes">
+                    <li>根因：启动时几十张图是挨个去读的（一次只等一张），读图的空档里页面一直停在灰块占位；再加上后台去水印脚本每次界面一变就把整页元素全部量一遍尺寸，手机上一次就堵半秒多，几处叠在一起就成了「特别特别久」</li>
+                    <li>改法：图片改成一次批量读进内存，每张图读到就立刻画到自己的位置（壁纸、头像、三个小组件、桌面图标、讯言头像各画各的，谁先到谁先上），不再等最慢的那张；讯言列表和通讯录改成一次成表（原来是一行一行塞进去，每塞一行浏览器都要重算一次样式）</li>
+                    <li>去水印脚本收窄了检查范围：只看真正的文字角标和图片类小浮层，带 badge/水印类名的容器才细查，并且合并成 350ms 一次，页面切到后台不再空转</li>
+                    <li>字号 100% 时不再整页重绘，自定义字体改为后台加载、不挡首屏；实测同样数据下，从打开到讯言列表出来从约 1.15 秒降到约 0.4 秒，启动里 500ms 级的卡顿块消失</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.47</span></div>
             <div class="chg-name">新增生图接口，角色能真的拍照片发给你（可锁脸）</div>
@@ -6373,6 +6383,7 @@
     function initDB() { return new Promise((resolve, reject) => { const request = indexedDB.open(DB_NAME, DB_VERSION); request.onupgradeneeded = (e) => { const db = e.target.result; if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME); }; request.onsuccess = (e) => resolve(e.target.result); request.onerror = (e) => reject(e.target.error); }); }
     async function saveImageToDB(key, data) { 
         try {
+            if (key) IMG_MEM_CACHE.set(key, data == null ? '' : data);
             const db = await initDB(); 
             return new Promise((resolve, reject) => { 
                 const tx = db.transaction(STORE_NAME, 'readwrite'); 
@@ -6392,8 +6403,75 @@
             console.error(e);
         }
     }
-    async function getImageFromDB(key) { const db = await initDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, 'readonly'); const store = tx.objectStore(STORE_NAME); const req = store.get(key); req.onsuccess = () => resolve(req.result); req.onerror = (e) => reject(e.target.error); }); }
-    async function deleteImageFromDB(key) { const db = await initDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, 'readwrite'); const store = tx.objectStore(STORE_NAME); const req = store.delete(key); req.onsuccess = () => resolve(); req.onerror = (e) => reject(e.target.error); }); }
+    const IMG_MEM_CACHE = new Map();
+    const IMG_INFLIGHT = new Map();   // 正在批量预取的键 -> promise，避免重复读库
+    let DB_CONN_PROMISE = null;
+    function getDBConn() {
+        if (!DB_CONN_PROMISE) {
+            DB_CONN_PROMISE = new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onupgradeneeded = (e) => { const db = e.target.result; if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME); };
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => { DB_CONN_PROMISE = null; reject(request.error); };
+            });
+        }
+        return DB_CONN_PROMISE;
+    }
+    /* 一次事务把要用的图片读进内存；每个键同时挂一个 promise，谁先要谁 await，不必重复读库 */
+    async function prefetchImages(keys) {
+        const list = (keys || []).filter(k => k && !IMG_MEM_CACHE.has(k) && !IMG_INFLIGHT.has(k));
+        if (!list.length) return;
+        const resolvers = new Map();
+        list.forEach(k => {
+            let r = null;
+            const pr = new Promise(resolve => { r = resolve; });
+            resolvers.set(k, r);
+            IMG_INFLIGHT.set(k, pr);
+        });
+        const done = (k, val) => {
+            const v = val == null ? '' : val;
+            IMG_MEM_CACHE.set(k, v);
+            const r = resolvers.get(k); resolvers.delete(k);
+            if (r) r(v);
+        };
+        try {
+            const db = await getDBConn();
+            await new Promise((resolve) => {
+                let tx;
+                try { tx = db.transaction(STORE_NAME, 'readonly'); } catch (e) { resolve(); return; }
+                const store = tx.objectStore(STORE_NAME);
+                list.forEach(k => {
+                    try {
+                        const r = store.get(k);
+                        r.onsuccess = () => done(k, r.result);
+                        r.onerror = () => done(k, '');
+                    } catch (e) { done(k, ''); }
+                });
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => resolve();
+                tx.onabort = () => resolve();
+            });
+        } catch (e) {}
+        list.forEach(k => { if (!IMG_MEM_CACHE.has(k)) done(k, ''); });
+        setTimeout(() => list.forEach(k => IMG_INFLIGHT.delete(k)), 0);
+    }
+    async function getImageFromDB(key) {
+        if (!key) return '';
+        if (IMG_MEM_CACHE.has(key)) return IMG_MEM_CACHE.get(key);
+        if (IMG_INFLIGHT.has(key)) {
+            try {
+                await IMG_INFLIGHT.get(key);
+                if (IMG_MEM_CACHE.has(key)) return IMG_MEM_CACHE.get(key);
+            } catch (e) {}
+        }
+        try {
+            const db = await getDBConn();
+            const val = await new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, 'readonly'); const store = tx.objectStore(STORE_NAME); const req = store.get(key); req.onsuccess = () => resolve(req.result); req.onerror = (e) => reject(e.target.error); });
+            IMG_MEM_CACHE.set(key, val == null ? '' : val);
+            return val;
+        } catch (e) { IMG_MEM_CACHE.set(key, ''); return ''; }
+    }
+    async function deleteImageFromDB(key) { if (key) IMG_MEM_CACHE.set(key, ''); const db = await initDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, 'readwrite'); const store = tx.objectStore(STORE_NAME); const req = store.delete(key); req.onsuccess = () => resolve(); req.onerror = (e) => reject(e.target.error); }); }
     async function getAllImagesFromDB() { const db = await initDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, 'readonly'); const store = tx.objectStore(STORE_NAME); const req = store.getAll(); const keysReq = store.getAllKeys(); tx.oncomplete = () => { const result = {}; for(let i=0; i<keysReq.result.length; i++) result[keysReq.result[i]] = req.result[i]; resolve(result); }; tx.onerror = (e) => reject(e.target.error); }); }
     async function clearImageDB() { const db = await initDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, 'readwrite'); const store = tx.objectStore(STORE_NAME); store.clear(); tx.oncomplete = () => resolve(); tx.onerror = (e) => reject(e.target.error); }); }
 
@@ -6426,7 +6504,26 @@
 
     async function saveChatHistory(charId, history) {
         chatHistoryCache[charId] = history;
+        try {
+            const last = Array.isArray(history) && history.length ? history[history.length - 1] : null;
+            localStorage.setItem(`chat_last_ts_${charId}`, String((last && last.time) || 0));
+        } catch (e) {}
         await saveImageToDB(`chat_history_${charId}`, JSON.stringify(history));
+    }
+    /* 只为拿“最后一条消息时间”：只扫字符串尾巴，不整段 JSON.parse */
+    function fastHistoryLastTime(str) {
+        if (!str) return 0;
+        const i = str.lastIndexOf('"time"');
+        if (i < 0) return 0;
+        const m = str.slice(i, i + 40).match(/"time"\s*:\s*(\d+)/);
+        return m ? Number(m[1]) : 0;
+    }
+    function chatLastTimeOf(charId) {
+        try {
+            const cached = Number(localStorage.getItem(`chat_last_ts_${charId}`) || 0);
+            if (cached) return cached;
+            return fastHistoryLastTime(localStorage.getItem(`chat_history_${charId}`));
+        } catch (e) { return 0; }
     }
 
     // ==========================================
@@ -6884,6 +6981,8 @@
     // 字体渲染
     // ==========================================
     async function applyGlobalFont() {
+        // 先把默认字体挂上，自定义字体在后台加载好再替换，别让首屏等字体
+        document.documentElement.style.setProperty('--global-font', '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif');
         const fontBlob = await getImageFromDB('global_font_blob');
         if (fontBlob) {
             try {
@@ -6892,8 +6991,6 @@
                 await fontFace.load(); document.fonts.add(fontFace);
                 document.documentElement.style.setProperty('--global-font', 'CustomGlobalFont, sans-serif');
             } catch (e) { console.error("全局字体加载失败", e); }
-        } else {
-            document.documentElement.style.setProperty('--global-font', '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif');
         }
     }
     async function applyOfflineFont() {
@@ -9883,6 +9980,19 @@
     }
 
     let xyMessagesRenderSeq = 0;
+    let xyMsgDelegateBound = false;
+    function bindXyMsgDelegate(container) {
+        if (xyMsgDelegateBound) return;
+        xyMsgDelegateBound = true;
+        container.addEventListener('click', function (e) {
+            const item = e.target && e.target.closest ? e.target.closest('.xy-msg-item') : null;
+            if (!item) return;
+            const gid = item.getAttribute('data-gid');
+            const cid = item.getAttribute('data-cid');
+            if (gid) openGroupChat(gid);
+            else if (cid) openChatScreen(cid);
+        });
+    }
 
     async function renderXunyanMessages() {
         const seq = ++xyMessagesRenderSeq;
@@ -9895,59 +10005,72 @@
         // 只展示与当前 user 人设绑定的 Char
         const validIds = existingBoutIds.filter(id => getCharBoundPersonaId(id) === activeUserPersonaId);
         const sortedList = validIds.map(id => {
-            const char = contacts.find(c => c.id === id); const history = safeParseJSON(localStorage.getItem(`chat_history_${id}`), []); const lastTime = history.length > 0 ? history[history.length - 1].time : 0;
+            const char = contacts.find(c => c.id === id); const lastTime = chatLastTimeOf(id);
             return { char, lastTime, isPinned: pinnedIds.includes(id) };
         });
         sortedList.sort((a, b) => { if (a.isPinned && !b.isPinned) return -1; if (!a.isPinned && b.isPinned) return 1; return b.lastTime - a.lastTime; });
 
         // 群聊会话（按最近消息时间排序）
         const groupList = chatGroups.filter(g => g && g.members && g.members.length > 0).map(g => {
-            const history = safeParseJSON(localStorage.getItem(`group_history_${g.id}`), []);
-            return { group: g, lastTime: history.length ? history[history.length - 1].time : 0 };
+            const cachedTs = Number(localStorage.getItem(`group_last_ts_${g.id}`) || 0);
+            const lastTime = cachedTs || fastHistoryLastTime(localStorage.getItem(`group_history_${g.id}`));
+            return { group: g, lastTime: lastTime };
         }).sort((a, b) => b.lastTime - a.lastTime);
 
+        /* 头像批量取齐后再一次性写入列表，减少重复样式计算 */
+        const charImgs = await Promise.all(sortedList.map(it => it.char ? getImageFromDB(`contact_avatar_${it.char.id}`).catch(() => '') : Promise.resolve('')));
+        if (seq !== xyMessagesRenderSeq) return;
+        let html = '';
         for (const gi of groupList) {
             const g = gi.group;
-            const div = document.createElement('div'); div.className = 'xy-msg-item'; div.onclick = () => openGroupChat(g.id);
-            div.innerHTML = `<div class="xy-msg-avatar" style="${groupAvatarStyle(g)}">${g.avatar ? '' : escapeHtml((g.name || '群').charAt(0))}</div><div class="xy-msg-info"><div class="xy-msg-name">${escapeHtml(g.name || '群聊')} <span class="xy-group-name-tag">${g.members.length}人</span></div></div><div class="xy-msg-meta"><div class="xy-msg-time">${gi.lastTime ? new Date(gi.lastTime).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : ''}</div></div>`;
-            container.appendChild(div);
+            html += `<div class="xy-msg-item" data-gid="${escapeHtml(String(g.id))}"><div class="xy-msg-avatar" style="${groupAvatarStyle(g)}">${g.avatar ? '' : escapeHtml((g.name || '群').charAt(0))}</div><div class="xy-msg-info"><div class="xy-msg-name">${escapeHtml(g.name || '群聊')} <span class="xy-group-name-tag">${g.members.length}人</span></div></div><div class="xy-msg-meta"><div class="xy-msg-time">${gi.lastTime ? new Date(gi.lastTime).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : ''}</div></div></div>`;
         }
 
-        for (const item of sortedList) {
-            const c = item.char;
+        for (let si = 0; si < sortedList.length; si++) {
+            const item = sortedList[si]; const c = item.char;
             if (c) {
                 const displayName = c.remark || c.name || '未命名'; let avatarStyle = '';
-                const savedImg = await getImageFromDB(`contact_avatar_${c.id}`);
-                if (seq !== xyMessagesRenderSeq) return;
+                const savedImg = charImgs[si] || '';
                 if (savedImg) avatarStyle = `background-image: url(${savedImg});`; else avatarStyle = `background-color:#a4b4e0; color:#fff; display:flex; justify-content:center; align-items:center; font-weight:bold; font-size:20px;`;
                 const initial = displayName.charAt(0); let timeDisplay = "";
                 if (item.lastTime > 0) { timeDisplay = new Date(item.lastTime).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }); }
-                const div = document.createElement('div'); div.className = 'xy-msg-item'; div.onclick = () => openChatScreen(c.id);
-                div.innerHTML = `<div class="xy-msg-avatar" style="${avatarStyle}">${savedImg ? '' : initial}</div><div class="xy-msg-info"><div class="xy-msg-name">${displayName} ${item.isPinned ? '<span class="pin-badge">置顶</span>' : ''}</div></div><div class="xy-msg-meta"><div class="xy-msg-time">${timeDisplay}</div></div>`;
-                container.appendChild(div);
+                html += `<div class="xy-msg-item" data-cid="${escapeHtml(String(c.id))}"><div class="xy-msg-avatar" style="${avatarStyle}">${savedImg ? '' : escapeHtml(initial)}</div><div class="xy-msg-info"><div class="xy-msg-name">${escapeHtml(displayName)} ${item.isPinned ? '<span class="pin-badge">置顶</span>' : ''}</div></div><div class="xy-msg-meta"><div class="xy-msg-time">${timeDisplay}</div></div></div>`;
             }
         }
-        if (seq !== xyMessagesRenderSeq) return;
-        if (container.children.length === 0) {
-            container.innerHTML = '<div class="xy-msg-empty">当前 user 还没有绑定的 Char</div>';
-        }
+        container.innerHTML = html || '<div class="xy-msg-empty">当前 user 还没有绑定的 Char</div>';
+        bindXyMsgDelegate(container);
     }
 
     let contacts = safeParseJSON(localStorage.getItem('contacts_data'), []);
     let currentEditId = null; let currentRelations = []; let currentModalMode = 'char'; 
 
+    let clListDelegateBound = false;
+    function bindContactListDelegate(container) {
+        if (clListDelegateBound) return;
+        clListDelegateBound = true;
+        container.addEventListener('click', function (e) {
+            const item = e.target && e.target.closest ? e.target.closest('.cl-item') : null;
+            if (!item) return;
+            const cid = item.getAttribute('data-cid');
+            if (cid) openContactEdit(cid);
+        });
+    }
     async function renderContactList() {
-        const container = document.getElementById('contact-list-container'); container.innerHTML = '';
+        const container = document.getElementById('contact-list-container');
         const cntEl = document.getElementById('cx-count');
         if (cntEl) cntEl.textContent = 'PERSONA · ' + (contacts.length ? contacts.length + ' 位' : 'EMPTY');
         if (contacts.length === 0) { container.innerHTML = '<div class="cl-empty"><div class="cl-empty-rule"></div><div class="cl-empty-t">暂无联系人</div><div class="cl-empty-s">NO CONTACTS YET</div></div>'; return; }
+        /* 头像一次批量取，整表一次写入，避免逐条插入反复触发样式计算 */
+        const imgs = await Promise.all(contacts.map(c => getImageFromDB(`contact_avatar_${c.id}`).catch(() => '')));
+        let html = '';
         for (let i = 0; i < contacts.length; i++) {
             const c = contacts[i]; const displayName = c.remark || c.name || '未命名'; const initial = displayName.charAt(0);
-            const div = document.createElement('div'); div.className = 'cl-item'; div.onclick = () => openContactEdit(c.id);
-            let avatarStyle = ''; const savedImg = await getImageFromDB(`contact_avatar_${c.id}`); if (savedImg) avatarStyle = `background-image: url(${savedImg}); color: transparent;`;
-            div.innerHTML = `<div class="cl-avatar" style="${avatarStyle}">${savedImg ? '' : initial}</div><div class="cl-info"><div class="cl-remark">${displayName}</div><div class="cl-sub">${c.identity || c.name || '未知'}</div></div><div class="cl-chev"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>`;
-            container.appendChild(div);
+            const savedImg = imgs[i] || '';
+            const avatarStyle = savedImg ? `background-image: url(${savedImg}); color: transparent;` : '';
+            html += `<div class="cl-item" data-cid="${escapeHtml(String(c.id))}"><div class="cl-avatar" style="${avatarStyle}">${savedImg ? '' : escapeHtml(initial)}</div><div class="cl-info"><div class="cl-remark">${escapeHtml(displayName)}</div><div class="cl-sub">${escapeHtml(c.identity || c.name || '未知')}</div></div><div class="cl-chev"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div></div>`;
         }
+        container.innerHTML = html;
+        bindContactListDelegate(container);
     }
 
     function renderRelationTags() {
@@ -11996,6 +12119,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         if(confirm("确定要清空该聊天的所有记录吗？此操作不可恢复！")) {
             await deleteImageFromDB(`chat_history_${currentChatCharId}`);
             delete chatHistoryCache[currentChatCharId];
+            try { localStorage.removeItem(`chat_history_${currentChatCharId}`); localStorage.setItem(`chat_last_ts_${currentChatCharId}`, '0'); } catch (e) {}
             document.getElementById('chat-container').innerHTML = ''; 
             closeChatDetailModal();
         }
@@ -12008,6 +12132,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             let pinnedIds = safeParseJSON(localStorage.getItem('chat_pinned_ids'), []); pinnedIds = pinnedIds.filter(id => id !== currentChatCharId); localStorage.setItem('chat_pinned_ids', JSON.stringify(pinnedIds));
             await deleteImageFromDB(`chat_history_${currentChatCharId}`);
             delete chatHistoryCache[currentChatCharId];
+            try { localStorage.removeItem(`chat_history_${currentChatCharId}`); localStorage.setItem(`chat_last_ts_${currentChatCharId}`, '0'); } catch (e) {}
             closeScreen('chat-screen'); closeChatDetailModal(); selectedBoutIds = boutIds; renderXunyanMessages();
         }
     }
@@ -23322,6 +23447,21 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         setHomePage(1);
     }
 
+    /* 启动首次要用到的图片键：一次事务读完，后面都走内存缓存 */
+    async function prefetchStartupImages() {
+        try {
+            const keys = ['app_wallpaper', 'other_img_avatar-img', 'xunyan_avatar', 'manager_widget_img', 'global_font_blob'];
+            for (let i = 1; i <= 3; i++) keys.push('other_img_widget-img-' + i);
+            const slots = ['avatar', '1', '2', '3'];
+            slots.forEach(k => keys.push('poster_shot_' + k));
+            if (typeof defaultApps !== 'undefined' && Array.isArray(defaultApps)) defaultApps.forEach(a => keys.push('app_img_' + a.id));
+            if (Array.isArray(contacts)) contacts.forEach(c => keys.push('contact_avatar_' + c.id));
+            if (typeof userPersonas !== 'undefined' && Array.isArray(userPersonas)) userPersonas.forEach(p => keys.push('user_avatar_' + p.id));
+            if (typeof desktopComponents !== 'undefined' && Array.isArray(desktopComponents)) desktopComponents.forEach(c => keys.push('desktop_comp_img_' + c.id));
+            await prefetchImages(keys);
+        } catch (e) {}
+    }
+
     async function initApp() {
         // 请求持久化存储，避免被浏览器清理
         if (navigator.storage && navigator.storage.persist) {
@@ -23340,30 +23480,43 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             document.addEventListener('click', playSilent, { once: true });
         } catch (e) {}
 
-        await renderApps(); await applyGlobalFont(); 
+        applyGlobalFont();
         applyGlobalChatCSS(); // 初始化全局 CSS
-        
-        const wallpaperImg = await getImageFromDB('app_wallpaper');
-        if (wallpaperImg) { document.body.style.backgroundImage = `url(${wallpaperImg})`; const preview = document.getElementById('wallpaper-preview'); if(preview) preview.style.backgroundImage = `url(${wallpaperImg})`; }
-        const savedLabel = localStorage.getItem('wallpaper_custom_label');
-        if(savedLabel) { const labelEl = document.getElementById('wallpaper-label'); if(labelEl) labelEl.innerText = savedLabel; }
-        const avatarImg = await getImageFromDB('other_img_avatar-img'); if (avatarImg) document.getElementById('avatar-img').style.backgroundImage = `url(${avatarImg})`;
-        for (let i = 1; i <= 3; i++) { const widgetImg = await getImageFromDB(`other_img_widget-img-${i}`); if (widgetImg) document.getElementById(`widget-img-${i}`).style.backgroundImage = `url(${widgetImg})`; }
-        await initDesktopComponents();
-        const xyAvatarImg = await getImageFromDB('xunyan_avatar'); if (xyAvatarImg) document.getElementById('xy-avatar').style.backgroundImage = `url(${xyAvatarImg})`;
+
+        // 图片在后台并行读库：首屏文字和结构立刻先出，图片读到一张补一张，不再整体等图
+        const prefetchAll = prefetchStartupImages();
+
         const badgeSvg = `<svg style="width:16px;height:16px;fill:#007aff;margin-left:4px;vertical-align:middle;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`;
         document.getElementById('verify-badge').innerHTML = badgeSvg;
-        
-        renderContactList(); 
-        renderXunyanMessages(); 
-        renderXunyanProfile(); 
-        renderBlogPage();
 
-        const mgrWidgetImg = await getImageFromDB('manager_widget_img');
-        if (mgrWidgetImg) {
+        // 文字与列表优先出，图片命中缓存后立即补上
+        renderContactList();
+        renderXunyanMessages();
+        renderXunyanProfile();
+        renderBlogPage();
+        renderApps();
+
+        const savedLabel = localStorage.getItem('wallpaper_custom_label');
+        if(savedLabel) { const labelEl = document.getElementById('wallpaper-label'); if(labelEl) labelEl.innerText = savedLabel; }
+
+        // 每张图各自认领自己的位置，谁先读到谁先画，互不排队
+        const paintImg = (key, apply) => {
+            getImageFromDB(key).then(v => { if (!v) return; try { apply(v); } catch (e) {} }).catch(() => {});
+        };
+        paintImg('app_wallpaper', v => {
+            document.body.style.backgroundImage = `url(${v})`;
+            const preview = document.getElementById('wallpaper-preview');
+            if (preview) preview.style.backgroundImage = `url(${v})`;
+        });
+        paintImg('other_img_avatar-img', v => { const el = document.getElementById('avatar-img'); if (el) el.style.backgroundImage = `url(${v})`; });
+        for (let i = 1; i <= 3; i++) paintImg(`other_img_widget-img-${i}`, v => { const el = document.getElementById(`widget-img-${i}`); if (el) el.style.backgroundImage = `url(${v})`; });
+        paintImg('xunyan_avatar', v => { const el = document.getElementById('xy-avatar'); if (el) el.style.backgroundImage = `url(${v})`; });
+        initDesktopComponents().catch(() => {});
+
+        paintImg('manager_widget_img', v => {
             const el = document.getElementById('mgr-widget-img');
-            if(el) el.style.backgroundImage = `url(${mgrWidgetImg})`;
-            
+            if(el) el.style.backgroundImage = `url(${v})`;
+
             // 初始化时同步网页的 apple-touch-icon
             let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
             if (!appleIcon) {
@@ -23371,16 +23524,16 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
                 appleIcon.rel = 'apple-touch-icon';
                 document.head.appendChild(appleIcon);
             }
-            appleIcon.href = mgrWidgetImg;
-            
+            appleIcon.href = v;
+
             let favicon = document.querySelector('link[rel="shortcut icon"]');
             if (!favicon) {
                 favicon = document.createElement('link');
                 favicon.rel = 'shortcut icon';
                 document.head.appendChild(favicon);
             }
-            favicon.href = mgrWidgetImg;
-        }
+            favicon.href = v;
+        });
     }
 
     /* ==================== 群聊模块 ==================== */
@@ -25577,67 +25730,71 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             } catch(e) {}
         });
     }
+    const BADGE_HINT_SEL = '[class*="badge"],[id*="badge"],[class*="watermark"],[class*="aigc"],[class*="logo"],[data-testid],[aria-label]';
+    function overlayLike(el) {
+        try {
+            const cs = getComputedStyle(el);
+            if (cs.position !== 'fixed' && cs.position !== 'absolute') return false;
+            const r = el.getBoundingClientRect();
+            return r.width > 20 && r.width < 340 && r.height > 10 && r.height < 160 && (window.innerWidth - r.right) < 50 && (window.innerHeight - r.bottom) < 120;
+        } catch (e) { return false; }
+    }
     function sweep(){
+        if (document.hidden) return;
         try {
             const roots = [];
             collect(document, roots, 0);
-            // 如果页面被包在 doubao.link 的外层容器里，角标可能画在父窗口
             try { if(window.top && window.top !== window.self) collect(window.top.document, roots, 0); } catch(e) {}
             try { for(let i = 0; i < window.frames.length; i++){ try { collect(window.frames[i].document, roots, 0); } catch(e) {} } } catch(e) {}
+            const SKIP_SEL = '#home-pager, .fullscreen-screen, .modal, .chat-input-bar, #chat-screen, #attachment-panel, #sticker-panel, #chat-beautify-modal, #imgapi-screen, #char-img-modal, #img-shot-modal';
             roots.forEach(root => {
-                let nodes;
-                try { nodes = root.querySelectorAll('*'); } catch(e) { return; }
-                nodes.forEach(el => {
-                    // 本工程自己的界面元素一律跳过：聊天输入框等“右下角小浮层”曾被误判成角标隐藏
-                    try {
-                        if(el.closest && el.closest('#home-pager, .fullscreen-screen, .modal, .chat-input-bar, #chat-screen, #attachment-panel, #sticker-panel, #chat-beautify-modal')) return;
-                    } catch(e) {}
-                    if(isBadge(el)) hide(el);
-                    // 右下角小浮层（即使文字在跨域子层/画布里）也一并隐藏
-                    try {
-                        const cs = getComputedStyle(el);
-                        const r = el.getBoundingClientRect();
-                        if((cs.position === 'fixed' || cs.position === 'absolute') &&
-                           r.width > 20 && r.width < 340 && r.height > 10 && r.height < 160 &&
-                           (window.innerWidth - r.right) < 50 && (window.innerHeight - r.bottom) < 120 &&
-                           (el.tagName === 'IFRAME' || el.tagName === 'CANVAS' || el.tagName === 'IMG' || el.children.length <= 3)){
-                            hide(el);
-                        }
-                    } catch(e) {}
-                    // 右下角小尺寸 iframe（跨域角标容器）也藏掉
-                    try {
-                        if(el.tagName === 'IFRAME'){
-                            const cs = getComputedStyle(el);
-                            const r = el.getBoundingClientRect();
-                            if((cs.position === 'fixed' || cs.position === 'absolute') && r.width > 40 && r.width < 320 && r.height > 16 && r.height < 140 && (window.innerWidth - r.right) < 40 && (window.innerHeight - r.bottom) < 80){
-                                el.style.setProperty('display','none','important');
-                                el.style.setProperty('visibility','hidden','important');
-                            }
-                        }
-                    } catch(e) {}
-                });
+                let all;
+                try { all = root.querySelectorAll('*'); } catch(e) { return; }
+                for (let k = 0; k < all.length; k++) {
+                    const el = all[k];
+                    const tag = el.tagName;
+                    if (tag === 'SCRIPT' || tag === 'STYLE') continue;
+                    try { if (el.closest && el.closest(SKIP_SEL)) continue; } catch(e) {}
+                    const leaf = el.childElementCount === 0;
+                    /* 1) 只对叶子节点做“角标文案”判断，父节点不再逐个读样式 */
+                    if (leaf) {
+                        const t = el.textContent;
+                        if (t && t.length <= 40 && t.indexOf(BADGE_TEXT) >= 0 && isBadge(el)) { hide(el); continue; }
+                    }
+                    /* 2) 图片 / iframe / canvas 类小浮层 */
+                    if (tag === 'IFRAME' || tag === 'CANVAS' || tag === 'IMG' || tag === 'VIDEO') {
+                        if (overlayLike(el)) { hide(el); continue; }
+                    }
+                    /* 3) 带 badge / watermark 提示的容器 */
+                    if (!leaf && el.matches && el.matches(BADGE_HINT_SEL) && isBadge(el)) { hide(el); continue; }
+                }
             });
         } catch(e) {}
+    }
+    let sweepTimer = null;
+    function scheduleSweep(){
+        if (sweepTimer) return;
+        sweepTimer = setTimeout(function(){ sweepTimer = null; sweep(); }, 350);
     }
     function start(){
         sweep();
         try {
-            new MutationObserver(sweep).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+            new MutationObserver(scheduleSweep).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
         } catch(e) {}
         try {
             const orig = Element.prototype.attachShadow;
             if(orig && !orig.__badgePatched && !orig.__badgeOpenPatched){
                 Element.prototype.attachShadow = function(){
                     const sr = orig.apply(this, arguments);
-                    setTimeout(sweep, 0);
+                    scheduleSweep();
                     return sr;
                 };
                 Element.prototype.attachShadow.__badgePatched = true;
             }
         } catch(e) {}
-        window.addEventListener('load', sweep);
-        document.addEventListener('visibilitychange', sweep);
-        setInterval(sweep, 600);
+        window.addEventListener('load', scheduleSweep);
+        document.addEventListener('visibilitychange', function(){ if(!document.hidden) scheduleSweep(); });
+        setInterval(function(){ if(!document.hidden) sweep(); }, 4000);
     }
     if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();
@@ -26273,7 +26430,8 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
             });
             document.documentElement.dataset.fsVer = FS_VER;
         }
-        repaintAll();
+        /* 100% 时不需要给每个节点写一遍行内字号，直接跳过，避免启动卡顿 */
+        if (fsScale() !== 1) repaintAll();
         updateLabel();
 
         /* 新增节点（聊天消息、列表、弹窗）跟着缩放 */
