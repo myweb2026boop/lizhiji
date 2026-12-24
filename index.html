@@ -1069,6 +1069,11 @@
     .lang-custom-input:focus { border-color: #111; background: #fff; }
     .lang-hint { font-size: 12px; color: #8e8e93; line-height: 1.6; margin: 10px 0 0; }
 
+    #char-reply-lang-modal .modal-content { overflow-y: auto; }
+    #char-reply-lang-modal .lang-chip-wrap { flex: 0 0 auto; }
+    #char-reply-lang-modal .lang-custom-input { flex: 0 0 auto; min-height: 46px; }
+    #char-reply-lang-modal .modal-actions { flex: 0 0 auto; margin-top: 18px; padding-bottom: 2px; }
+
     /* --- 气泡译文 --- */
     .chat-msg-content > .msg-translation, .msg-translation { margin: 6px 0 0 !important; padding: 8px 11px !important; border-radius: 12px !important;
         background-color: #f7f6f9 !important; background-image: none !important; border: 1px solid #e8e7ee !important;
@@ -1077,6 +1082,12 @@
         max-width: 78vw !important; box-sizing: border-box !important; box-shadow: 0 1px 3px rgba(0,0,0,.05) !important;
         transform: none !important; animation: trFade .18s ease; }
     .chat-msg-row.right .msg-translation { align-self: flex-end !important; }
+    /* 微信观感：白卡、无边框、轻投影，挂在气泡正下方 */
+    .chat-msg-content > .msg-translation, .msg-translation {
+        background-color: #ffffff !important; border: none !important; border-radius: 10px !important;
+        box-shadow: 0 1px 4px rgba(0,0,0,.08) !important; padding: 9px 12px 8px !important; cursor: pointer;
+    }
+    .msg-translation .tr-label { color: #b0b0b6 !important; font-size: 9.5px !important; letter-spacing: .6px !important; margin-bottom: 4px !important; }
     .msg-translation .tr-label { display: block !important; font-size: 10px !important; letter-spacing: .4px !important; color: #9a98a3 !important;
         margin-bottom: 3px !important; font-weight: 500 !important; line-height: 1.2 !important; }
     @keyframes trFade { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
@@ -4344,7 +4355,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.44</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.45</div>
         </div>
     </div>
 
@@ -4362,9 +4373,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.44 · 共 54 次改动</div>
+        <div class="chg-sub">v2.1 → v3.45 · 共 55 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.45</span></div>
+            <div class="chg-name">回复语言弹窗不再挤在一起、翻译改成气泡下方展开</div>
+            <ul class="chg-notes">
+                    <li>原因：语言弹窗里自定义输入框和「取消 / 保存」贴在一起，字号调大后按钮还会压到输入框上</li>
+                    <li>修法：输入框和按钮之间留 18px 间距、两者都不再被压缩，弹窗内容超高时改为内部滚动</li>
+                    <li>原来长按消息点「翻译」会弹出一个大白框，现在改成跟微信一样：译文小卡直接挂在气泡下方，再点一次（或点译文卡）就收起</li>
+                    <li>译文卡换成白底圆角轻投影，小灰标按原文语种显示「简体中文 / English」；旧的大白框弹窗和它的复制按钮一并删掉</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.44</span></div>
             <div class="chg-name">音乐页头像上的小光环删掉、Char 回复语言真的会生效了</div>
@@ -6070,18 +6091,6 @@
         <div class="modal-actions" data-inspector-id="html:3b8ecc51:1211">
             <button class="modal-btn cancel" onclick="closeComponentDeleteModal()" data-inspector-id="html:3b8ecc51:1212">取消</button>
             <button class="modal-btn confirm" onclick="confirmDeleteComponent()" data-inspector-id="html:3b8ecc51:1213">删除</button>
-        </div>
-    </div>
-</div>
-
-<!-- 翻译结果弹窗 -->
-<div class="modal-overlay" id="translate-result-modal" style="z-index: 9500;" data-inspector-id="html:3b8ecc51:1214">
-    <div class="modal-content" data-inspector-id="html:3b8ecc51:1215">
-        <div class="modal-title" data-inspector-id="html:3b8ecc51:1216">翻译</div>
-        <div id="translate-result-text" style="font-size: 15px; line-height: 1.6; color: #333; background: #f7f7fa; border-radius: 12px; padding: 12px; min-height: 80px; max-height: 45vh; overflow-y: auto; white-space: pre-wrap; -webkit-user-select: text; user-select: text;" data-inspector-id="html:3b8ecc51:1217"></div>
-        <div class="modal-actions" data-inspector-id="html:3b8ecc51:1218">
-            <button class="modal-btn cancel" onclick="document.getElementById('translate-result-modal').classList.remove('active')" data-inspector-id="html:3b8ecc51:1219">关闭</button>
-            <button class="modal-btn confirm" onclick="copyTranslationResult()" data-inspector-id="html:3b8ecc51:1220">复制译文</button>
         </div>
     </div>
 </div>
@@ -12515,57 +12524,6 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         closeMsgActionMenu();
     }
 
-    let lastTranslationText = '';
-    async function msgActionTranslate() {
-        const targetId = currentMsgId;
-        closeMsgActionMenu();
-
-        const history = currentChatGroupId ? safeParseJSON(localStorage.getItem(`group_history_${currentChatGroupId}`), []) : await getChatHistory(currentChatCharId);
-        const msg = history.find(m => m.id === targetId);
-        if (!msg || !msg.text) { alert('这条消息没有可翻译的文字'); return; }
-
-        const configStr = localStorage.getItem('settings_api_config');
-        if (!configStr) { alert('请先在 设置 -> API接口 中配置并保存模型参数！'); return; }
-        const config = safeParseJSON(configStr, null);
-        if (!config || !config.url || !config.key) { alert('API 配置不完整！'); return; }
-
-        const modal = document.getElementById('translate-result-modal');
-        const boxText = document.getElementById('translate-result-text');
-        lastTranslationText = '';
-        boxText.textContent = '翻译中…';
-        modal.classList.add('active');
-
-        try {
-            const res = await fetch(`${config.url.replace(/\/$/, '')}/chat/completions`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${config.key}` },
-                body: JSON.stringify({
-                    model: config.model,
-                    messages: [
-                        { role: 'system', content: '你是翻译。把用户给出的文本翻译成自然、口语化的简体中文；如果原文已经是简体中文，就翻译成地道英文。只输出译文本身，不要解释、不要加引号。' },
-                        { role: 'user', content: msg.text }
-                    ],
-                    temperature: 0.3
-                })
-            });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            const data = await res.json();
-            const out = ((data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '').trim();
-            if (!out) throw new Error('返回内容为空');
-            lastTranslationText = out;
-            boxText.textContent = out;
-        } catch (err) {
-            boxText.textContent = '翻译失败：' + err.message;
-        }
-    }
-
-    function copyTranslationResult() {
-        if (!lastTranslationText) { alert('还没有可复制的译文'); return; }
-        navigator.clipboard.writeText(lastTranslationText)
-            .then(() => alert('已复制译文'))
-            .catch(() => alert('复制失败，请长按译文手动复制'));
-    }
-
     // ===== 功能栏「翻译」：点击气泡显示 / 收起简体中文译文 =====
     let translateMode = false;
     const MSG_TR_CACHE_KEY = 'msg_translation_cache_v1';
@@ -12580,6 +12538,21 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             localStorage.setItem(MSG_TR_CACHE_KEY, JSON.stringify(map));
         } catch (e) {}
     }
+    async function msgActionTranslate() {
+        const targetId = currentMsgId;
+        closeMsgActionMenu();
+
+        const history = currentChatGroupId ? safeParseJSON(localStorage.getItem(`group_history_${currentChatGroupId}`), []) : await getChatHistory(currentChatCharId);
+        const msg = history.find(m => m.id === targetId);
+        if (!msg || !msg.text) { alert('这条消息没有可翻译的文字'); return; }
+
+        const row = document.querySelector(`.chat-msg-row[data-msg-id="${targetId}"]`);
+        if (!row) { alert('没找到这条消息，滚动到它再试一次'); return; }
+
+        /* 和微信一样：译文挂在气泡下方，再点一次收起 */
+        toggleMsgTranslation(row);
+    }
+
     function toggleTranslateMode() {
         translateMode = !translateMode;
         const item = document.getElementById('attach-translate');
@@ -12606,10 +12579,12 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         const raw = (bubble ? bubble.innerText : '').trim();
         if (!raw) return;
 
+        const hasCJK = /[\u4e00-\u9fff]/.test(raw);
         const box = document.createElement('div');
         box.className = 'msg-translation';
-        box.innerHTML = '<span class="tr-label">简体中文</span><span class="tr-text"></span>';
+        box.innerHTML = '<span class="tr-label">' + (hasCJK ? 'English' : '简体中文') + '</span><span class="tr-text"></span>';
         const boxText = box.querySelector('.tr-text');
+        box.onclick = function (e) { e.stopPropagation(); box.remove(); };
         content.appendChild(box);
 
         const map = loadMsgTrCache();
