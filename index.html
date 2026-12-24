@@ -1084,6 +1084,9 @@
     .chat-detail-switch.on::after { transform: translateX(16px); }
 
     /* 🌟 搜索全屏栏 */
+    /* 聊天页：两侧头像贴边，不再往画面中间聚 */
+    html body #chat-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo) #chat-container { padding-left: 8px !important; padding-right: 8px !important; }
+    html body #chat-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo) .chat-msg-row { padding-left: 0 !important; padding-right: 0 !important; }
     /* ===== 聊天记录搜索（微信式） ===== */
     #chat-search-panel { display: none; position: absolute; inset: 0; z-index: 4001; background: #EDEDED; flex-direction: column; }
     #chat-search-panel.open { display: flex; }
@@ -4320,7 +4323,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.40</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.41</div>
         </div>
     </div>
 
@@ -4338,9 +4341,18 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.40 · 共 50 次改动</div>
+        <div class="chg-sub">v2.1 → v3.41 · 共 51 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.41</span></div>
+            <div class="chg-name">聊天页两边的头像往屏幕边上靠</div>
+            <ul class="chg-notes">
+                    <li>原因：消息区左右各留了 20px 内边距，Char 和我的头像都停在离屏幕边一段距离的位置，成对看着全挤在画面中间</li>
+                    <li>修法：聊天页左右内边距收到 8px，两个头像分别贴到左右边，气泡跟着整体撑开，头像到气泡的贴合关系不变</li>
+                    <li>只改单聊聊天页，群聊和 Kakao 主题保持原样，输入、发送、滚动都不受影响</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.40</span></div>
             <div class="chg-name">修好长按翻译、聊天设置头像挤在中间、记忆总结没存下来</div>
