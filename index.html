@@ -288,6 +288,15 @@
     .manager-grid.dock-grid { display: flex; justify-content: flex-start; gap: 30px; }
     .manager-grid.dock-grid .dock-icon { background-color: var(--placeholder-bg); }
     
+    /* 底部App 行里的字体大小调节卡（与页面白卡风格一致） */
+    .dock-font-card { margin-left: auto; width: 152px; height: 64px; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0 14px; box-sizing: border-box; flex-shrink: 0; }
+    .dock-font-card .dfc-label { font-size: 11px; color: #8e8e93; margin-bottom: 6px; }
+    .dock-font-card .dfc-row { display: flex; align-items: center; justify-content: space-between; }
+    .dock-font-card .dfc-btn { width: 30px; height: 30px; border: none; border-radius: 50%; background: #f4f4f6; color: #111111; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; font-weight: 500; -webkit-tap-highlight-color: transparent; }
+    .dock-font-card .dfc-btn:active { background: #e8e8ec; }
+    .dock-font-card .dfc-sm { font-size: 12px; }
+    .dock-font-card .dfc-lg { font-size: 17px; }
+    .dock-font-card .dfc-value { font-size: 13px; font-weight: 600; color: #111111; min-width: 46px; text-align: center; cursor: pointer; letter-spacing: .2px; }
     /* 🌟 美化与设置区块 */
     .settings-group { margin-top: 10px; padding: 0 20px; display: flex; flex-direction: row; gap: 15px; margin-bottom: 40px; align-items: flex-start; }
 
@@ -1085,10 +1094,10 @@
 
     /* 🌟 搜索全屏栏 */
     /* 聊天页：顶栏收窄，系统提示不再整条横贯 */
-    html body #chat-screen.fullscreen-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo):not(.theme-uwu) #chat-room-header-default { height: calc(34px + var(--sat)) !important; min-height: calc(34px + var(--sat)) !important; max-height: calc(34px + var(--sat)) !important; padding: var(--sat) 14px 0 !important; }
+    html body #chat-screen.fullscreen-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo):not(.theme-uwu) #chat-room-header-default { height: calc(20px + var(--sat)) !important; min-height: calc(20px + var(--sat)) !important; max-height: calc(20px + var(--sat)) !important; padding: calc(var(--sat) - 5px) 14px 0 !important; }
     html body #chat-screen.fullscreen-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo):not(.theme-uwu) .chat-header { padding: calc(2px + var(--sat)) 16px 2px !important; min-height: calc(34px + var(--sat)) !important; }
     html body #chat-screen.fullscreen-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo):not(.theme-uwu) .chat-title { font-size: 17px !important; }
-    html body #chat-screen.fullscreen-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo):not(.theme-uwu) #chat-container { padding-top: calc(40px + var(--sat)) !important; }
+    html body #chat-screen.fullscreen-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo):not(.theme-uwu) #chat-container { padding-top: calc(26px + var(--sat)) !important; }
     html body #chat-screen.fullscreen-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo):not(.theme-uwu) .chat-system-msg { align-self: center !important; width: auto !important; max-width: 82% !important; margin: 2px auto !important; padding: 4px 12px !important; border-radius: 999px !important; font-size: 11.5px !important; line-height: 1.35 !important; text-align: center !important; }
     /* 聊天页：两侧头像贴边，不再往画面中间聚 */
     html body #chat-screen.fullscreen-screen:not(.group-chat-screen):not(.theme-kakao):not(.theme-solo):not(.theme-uwu) #chat-container { padding-left: 8px !important; padding-right: 8px !important; }
@@ -4034,6 +4043,14 @@
     <div class="manager-grid dock-grid" data-inspector-id="html:3b8ecc51:111">
         <div class="app-item" data-inspector-id="html:3b8ecc51:112"><div class="dock-icon manager-upload-btn" id="mg-dock-1" data-target="d1" data-inspector-id="html:3b8ecc51:113"></div></div>
         <div class="app-item" data-inspector-id="html:3b8ecc51:114"><div class="dock-icon manager-upload-btn" id="mg-dock-2" data-target="d2" data-inspector-id="html:3b8ecc51:115"></div></div>
+        <div class="dock-font-card" id="dock-font-card">
+            <div class="dfc-label">字体大小</div>
+            <div class="dfc-row">
+                <button class="dfc-btn dfc-sm" onclick="stepUiFontScale(-1)" aria-label="调小字体">A</button>
+                <div class="dfc-value" id="ui-font-scale-value" onclick="resetUiFontScale()">100%</div>
+                <button class="dfc-btn dfc-lg" onclick="stepUiFontScale(1)" aria-label="调大字体">A</button>
+            </div>
+        </div>
     </div>
 
     <div class="manager-section-title" data-inspector-id="html:3b8ecc51:116">美化与设置</div>
@@ -4329,7 +4346,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.42</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.43</div>
         </div>
     </div>
 
@@ -4347,9 +4364,18 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.42 · 共 52 次改动</div>
+        <div class="chg-sub">v2.1 → v3.43 · 共 53 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.43</span></div>
+            <div class="chg-name">底部App 行加字体大小调节、聊天顶栏再上移、X 主页恢复昵称返回</div>
+            <ul class="chg-notes">
+                    <li>桌面管理「底部App」右边那块空地放了一张「字体大小」小白卡：两个圆形 A 按钮 5% 一档调字号（85%–130%），中间的百分比点一下回到 100%，设置存在本地，重开 App 依然生效</li>
+                    <li>聊天页顶栏从状态栏 + 34px 再收到状态栏 + 20px，标题一行贴到状态栏下沿，标题上那条白带没有了；消息区起点跟着上移，首条消息不被压</li>
+                    <li>X 主页左上角改回原样的「@昵称 ˅」，不再显示返回箭头，但点它依旧直接退出这页，外观与截图一致</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.42</span></div>
             <div class="chg-name">主页左上角换返回键、聊天顶栏收窄、系统提示收短、设置页上提</div>
@@ -4957,8 +4983,9 @@
     </div>
     <div class="xy-theme xy-theme-x" id="xy-theme-x">
         <div class="xp-top">
-            <div class="xp-back" onclick="closeScreen('xunyan-screen')" role="button" aria-label="返回">
-                <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+            <div class="xp-handle" onclick="closeScreen('xunyan-screen')" role="button" aria-label="返回">
+                <span class="xp-at">@</span><span class="xp-handle-t" data-xk="handle">No more tears</span>
+                <svg class="xp-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
             </div>
             <div class="xp-top-right">
                 <div class="xp-ic" onclick="openUserPersonaList()"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
@@ -25733,7 +25760,8 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 .xy-theme-x .xp-back { width: 36px; height: 36px; margin-left: -8px; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .xy-theme-x .xp-back:active { opacity: .45; }
 .xy-theme-x .xp-back svg { width: 24px; height: 24px; fill: none; stroke: #0f1419; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.xy-theme-x .xp-handle { display: flex; align-items: center; min-width: 0; }
+.xy-theme-x .xp-handle { display: flex; align-items: center; min-width: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.xy-theme-x .xp-handle:active { opacity: .45; }
 .xy-theme-x .xp-at { font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; }
 .xy-theme-x .xp-handle-t { font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: #0f1419; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; outline: none; }
 .xy-theme-x .xp-chev { width: 15px; height: 15px; margin-left: 5px; fill: none; stroke: #0f1419; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
@@ -26043,6 +26071,121 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
             return docxToText(opts.arrayBuffer).then(function (value) { return { value: value }; });
         }
     };
+})();
+</script>
+
+<script>
+/* ===== 全局字体大小调节（桌面管理 → 底部App 行右侧卡片） ===== */
+(function () {
+    const FS_KEY = 'ui_font_scale';
+    const FS_VER = '2';
+    const FS_MIN = 0.85, FS_MAX = 1.30, FS_STEP = 0.05;
+    const SKIP = /^(SCRIPT|STYLE|SVG|PATH|CIRCLE|RECT|LINE|POLYLINE|POLYGON|ELLIPSE|G|DEFS|USE|IMG|VIDEO|CANVAS|BR|HR)$/;
+
+    function fsScale() {
+        const v = parseFloat(localStorage.getItem(FS_KEY));
+        if (!v || isNaN(v)) return 1;
+        return Math.min(FS_MAX, Math.max(FS_MIN, v));
+    }
+
+    /* 记录「未缩放时」的字号基线：只记录一次，之后一直复用 */
+    function baseFor(el) {
+        if (el.dataset.fsBase !== undefined) return parseFloat(el.dataset.fsBase) || 0;
+        const cur = parseFloat(getComputedStyle(el).fontSize) || 0;
+        let base = cur;
+        const par = el.parentElement;
+        if (par && par.closest('[data-fs-scaled="1"]')) {
+            const ps = parseFloat(getComputedStyle(par).fontSize) || 0;
+            /* 与父级字号一致 → 说明它是继承来的，需要扣掉当前缩放；否则是自身样式里的 px 值 */
+            if (Math.abs(cur - ps) < 0.06) base = cur / fsScale();
+        }
+        el.dataset.fsBase = base.toFixed(2);
+        return base;
+    }
+
+    function paint(el) {
+        if (!el || el.nodeType !== 1 || SKIP.test(el.tagName)) return;
+        const b = baseFor(el);
+        if (!b || b < 6) return;
+        el.style.setProperty('font-size', (b * fsScale()).toFixed(2) + 'px', 'important');
+        el.dataset.fsScaled = '1';
+    }
+
+    function paintTree(root) {
+        if (!root || root.nodeType !== 1) return;
+        paint(root);
+        const kids = root.querySelectorAll('*');
+        for (let i = 0; i < kids.length; i++) paint(kids[i]);
+    }
+
+    function repaintAll() {
+        if (fsScale() === 1) {
+            document.querySelectorAll('[data-fs-scaled="1"]').forEach(function (el) {
+                el.style.removeProperty('font-size');
+            });
+            return;
+        }
+        paintTree(document.body);
+    }
+
+    function updateLabel() {
+        const el = document.getElementById('ui-font-scale-value');
+        if (el) el.textContent = Math.round(fsScale() * 100) + '%';
+    }
+
+    window.stepUiFontScale = function (dir) {
+        let v = Math.round((fsScale() + dir * FS_STEP) * 100) / 100;
+        v = Math.min(FS_MAX, Math.max(FS_MIN, v));
+        localStorage.setItem(FS_KEY, String(v));
+        repaintAll();
+        updateLabel();
+        if (navigator.vibrate) { try { navigator.vibrate(6); } catch (e) {} }
+    };
+
+    window.resetUiFontScale = function () {
+        localStorage.setItem(FS_KEY, '1');
+        repaintAll();
+        updateLabel();
+    };
+
+    function boot() {
+        /* 旧版本留下的基线可能算错，一次性清掉重算 */
+        if (document.documentElement.dataset.fsVer !== FS_VER) {
+            document.querySelectorAll('[data-fs-base]').forEach(function (el) {
+                el.removeAttribute('data-fs-base');
+                el.removeAttribute('data-fs-scaled');
+                el.style.removeProperty('font-size');
+            });
+            document.documentElement.dataset.fsVer = FS_VER;
+        }
+        repaintAll();
+        updateLabel();
+
+        /* 新增节点（聊天消息、列表、弹窗）跟着缩放 */
+        new MutationObserver(function (muts) {
+            if (fsScale() === 1) return;
+            for (let i = 0; i < muts.length; i++) {
+                const added = muts[i].addedNodes;
+                for (let j = 0; j < added.length; j++) {
+                    if (added[j].nodeType === 1) paintTree(added[j]);
+                }
+            }
+        }).observe(document.body, { childList: true, subtree: true });
+
+        /* 切换页面时，把该页已存在的静态文字也按当前比例刷一遍 */
+        new MutationObserver(function (muts) {
+            if (fsScale() === 1) return;
+            for (let i = 0; i < muts.length; i++) {
+                const t = muts[i].target;
+                if (t.classList && t.classList.contains('fullscreen-screen') && t.classList.contains('active')) {
+                    paintTree(t);
+                }
+            }
+        }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
 })();
 </script>
 </body>
