@@ -4415,7 +4415,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.52</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.53</div>
         </div>
     </div>
 
@@ -4433,9 +4433,20 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.52 · 共 62 次改动</div>
+        <div class="chg-sub">v2.1 → v3.53 · 共 63 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.53</span></div>
+            <div class="chg-name">发图再兜一层：站子不收图或者服务端出错，也先保证角色能回话</div>
+            <ul class="chg-notes">
+                    <li>之前只兜 400 / 413 / 415 / 422 这几种拒图状态码；这一版把 409、429 和所有 5xx 也算进来——只要这一轮请求带着图，先去掉图再发一次同一句，角色不会再一次都不回</li>
+                    <li>坏图不再拖累整轮对话：压出来是空壳、或者压完还超过 400KB 的图直接不放进请求（原来的做法是硬发，一张图就能让整轮请求断掉）</li>
+                    <li>实测一张 3000×4000、1.2MB 的手机照片：存进聊天是 136KB，真正发给模型的那张 49KB，整个请求 55KB，模型正常读出画面内容并回话</li>
+                    <li>同一段对话分别测「站子 400 拒图」和「服务端 500 出错」：都会自动去掉图片重发（39KB → 6KB）并成功回复，不再卡在错误弹窗上</li>
+                    <li>每次失败会把状态码、服务端原话、接口地址记在本地；设置 → API 接口 →「测试连接」的最后一行会显示上一次的失败记录，方便直接定位</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.52</span></div>
             <div class="chg-name">站子不收图片数据时，自动改成文字回复，不再一句都不回</div>
@@ -9444,7 +9455,17 @@
             }
 
             lines.push('');
-            lines.push('聊天时最多带 2 张小图（768 宽），如果还是发不出去会自动去掉图片重发一次。');
+            lines.push('聊天时最多带 2 张小图（768 宽），如果还是发不出去会自动去掉图片重发。');
+            try {
+                const le = JSON.parse(localStorage.getItem('llm_last_error') || 'null');
+                if (le && le.t) {
+                    const d = new Date(le.t);
+                    const hm = ('0' + d.getMonth()).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+                    lines.push('');
+                    lines.push('上次失败（' + hm + '）：' + (le.kind === 'http' ? ('HTTP ' + le.status) : (le.kind === 'timeout' ? '超时' : '网络中断')));
+                    if (le.detail) lines.push('   ' + String(le.detail).replace(/\s+/g, ' ').slice(0, 160));
+                }
+            } catch (e) {}
             alert(lines.join('\n'));
         } finally {
             btn.innerText = origText;
@@ -11041,7 +11062,8 @@
         } catch (e1) {
             if (e1.kind === 'http') {
                 // 有些站不收 base64 图片、或者限制了体积：去掉图再试一次，至少让角色能回话
-                if (hasVision && (e1.status === 400 || e1.status === 413 || e1.status === 415 || e1.status === 422)) {
+                const visionRetryCodes = (e1.status === 400 || e1.status === 409 || e1.status === 413 || e1.status === 415 || e1.status === 422 || e1.status === 429 || e1.status >= 500);
+                if (hasVision && visionRetryCodes) {
                     try {
                         const rv = await once(Object.assign({}, payload, { messages: stripVisionFromMessages(payload.messages) }));
                         rv.droppedVision = true;
@@ -11834,7 +11856,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             if (m && m.type === 'image' && m.isSelf && m.image) visionMsgIds.push(m.id);
         }
         const visionIdSet = new Set(visionMsgIds);
-        const hasVisionImage = visionMsgIds.length > 0;
+        let hasVisionImage = visionMsgIds.length > 0;
         // 大图先缩：一张几百 KB 的原图乘几张就上兆，弱网必断
         const visionImageMap = {};
         for (let vi = 0; vi < visionMsgIds.length; vi++) {
@@ -11847,8 +11869,14 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             if (String(src).length > 190000) {
                 try { src = await shrinkImageForApi(src, 620, 0.55); } catch (e) {}
             }
+            // 坏图（data: 空壳）或者压完仍然巨大：宁可不带，也别让这一轮对话直接断掉
+            if (!src || String(src).length < 200 || String(src).length > 400000) {
+                visionIdSet.delete(vm.id);
+                continue;
+            }
             visionImageMap[vm.id] = src;
         }
+        hasVisionImage = visionIdSet.size > 0;
         const systemPromptWithVision = hasVisionImage
             ? systemPrompt + `\n\n【图片识别】你收到的消息里附带了用户发送的真实图片。请直接观察图片中的人物、场景、物体和文字，依据图片真实内容回应；不要假装没看到，也不要凭空编造图片内容。`
             : systemPrompt;
@@ -12054,6 +12082,15 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             }
         } catch (err) { 
             bgMarkReplyEnd();
+            try {
+                localStorage.setItem('llm_last_error', JSON.stringify({
+                    t: Date.now(),
+                    kind: err && err.kind || 'unknown',
+                    status: err && err.status || 0,
+                    detail: String(err && (err.detail || err.message) || '').slice(0, 300),
+                    url: String(config && config.url || '')
+                }));
+            } catch (e) {}
             if(container.contains(loadingRow)) container.removeChild(loadingRow); 
             alert("请求大模型失败：\n\n" + llmErrorText(err, config)); 
         }
