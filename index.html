@@ -1029,8 +1029,8 @@
     .cd-pager::-webkit-scrollbar { display: none; }
     .cd-page { flex: 0 0 100%; width: 100%; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; scroll-snap-align: start; }
     .cd-page-inner { padding: 14px 16px 20px; }
-    .cd-profile-row { display: flex; gap: 28px; justify-content: center; align-items: center; padding: 8px 0 18px; border-bottom: 1px solid #f2f2f4; }
-    .cd-profile-cell { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .cd-profile-row { display: flex; gap: 12px; justify-content: space-around; align-items: center; padding: 8px 6px 18px; border-bottom: 1px solid #f2f2f4; }
+    .cd-profile-cell { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1 1 0; }
     .cd-profile-cell span { font-size: 10.5px; color: #8e8e93; }
     .cd-settings-list { border: 1px solid #f0f0f0; border-radius: 14px; overflow: hidden; margin-top: 14px; background: #fff; }
     .cd-settings-list .chat-detail-item { padding: 14px 14px; font-size: 14px; }
@@ -4320,7 +4320,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.39</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.40</div>
         </div>
     </div>
 
@@ -4338,9 +4338,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.39 · 共 49 次改动</div>
+        <div class="chg-sub">v2.1 → v3.40 · 共 50 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.40</span></div>
+            <div class="chg-name">修好长按翻译、聊天设置头像挤在中间、记忆总结没存下来</div>
+            <ul class="chg-notes">
+                    <li>翻译点了没反应：函数里取译文框的变量写错了名字，一进去就报错中断。改正后长按消息点「翻译」会正常弹窗显示译文，失败也能看到原因</li>
+                    <li>聊天设置里 Char 和我的头像全挤在正中间：两格改成各占一半宽度、左右分开站，换头像文字跟着各自居中</li>
+                    <li>记忆库点「立即总结」没反应、也没内容：同样是按钮取错元素导致中断。现在总结完直接把那段记忆写进 textarea 并且立刻存进这个角色的记忆库，重开能看到、能改，改完点「保存记忆」覆盖，清空时需要再确认一次</li>
+                    <li>顺带修好自动总结条数框回填为空的问题，没设过时默认显示 20</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.23</span><span class="chg-ver">v3.39</span></div>
             <div class="chg-name">搜索聊天记录改成微信那样的独立结果页</div>
@@ -6033,8 +6043,8 @@
 
         <!-- 按钮组 -->
         <div style="display: flex; flex-direction: column; gap: 10px;" data-inspector-id="html:3b8ecc51:1229">
-            <button onclick="summarizeMemoryNow()" style="width: 100%; height: 44px; border-radius: 10px; border: none; background: #007aff; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;" data-inspector-id="html:3b8ecc51:1230">立即总结最新对话</button>
-            <button onclick="saveMemoryManual()" style="width: 100%; height: 44px; border-radius: 10px; border: none; background: #34c759; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;" data-inspector-id="html:3b8ecc51:1231">保存记忆</button>
+            <button id="memory-summarize-btn" onclick="summarizeMemoryNow()" style="width: 100%; height: 44px; border-radius: 10px; border: none; background: #007aff; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;" data-inspector-id="html:3b8ecc51:1230">立即总结最新对话</button>
+            <button id="memory-save-btn" onclick="saveMemoryManual()" style="width: 100%; height: 44px; border-radius: 10px; border: none; background: #34c759; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;" data-inspector-id="html:3b8ecc51:1231">保存记忆</button>
             <button onclick="closeMemorySummaryModal()" style="width: 100%; height: 44px; border-radius: 10px; border: none; background: #f2f2f7; color: #333; font-size: 15px; font-weight: 600; cursor: pointer;" data-inspector-id="html:3b8ecc51:1232">关闭</button>
         </div>
     </div>
@@ -12394,7 +12404,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         if (!config || !config.url || !config.key) { alert('API 配置不完整！'); return; }
 
         const modal = document.getElementById('translate-result-modal');
-        const box = document.getElementById('translate-result-text');
+        const boxText = document.getElementById('translate-result-text');
         lastTranslationText = '';
         boxText.textContent = '翻译中…';
         modal.classList.add('active');
@@ -12419,7 +12429,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             lastTranslationText = out;
             boxText.textContent = out;
         } catch (err) {
-            box.textContent = '翻译失败：' + err.message;
+            boxText.textContent = '翻译失败：' + err.message;
         }
     }
 
@@ -22132,7 +22142,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
     function openMemorySummaryModal() {
         if (!currentChatCharId) return;
         const autoCount = localStorage.getItem(`memory_auto_count_${currentChatCharId}`) || '';
-        document.getElementById('memory-auto-count').value = autoCount;
+        document.getElementById('memory-auto-count').value = autoCount || '20';
         
         const memories = safeParseJSON(localStorage.getItem(`char_memory_${currentChatCharId}`), []);
         document.getElementById('memory-textarea').value = memories.map(m => m.content).join('\n');
@@ -22155,46 +22165,54 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         alert('自动总结设置已保存');
     }
 
+    function memoryLogTextOf(m) {
+        if (m.type === 'image') return '[图片]';
+        if (m.type === 'location') return '[位置共享：' + ((m.data && m.data.address) || '') + ']';
+        if (m.type === 'redpacket') return '[红包：' + ((m.data && m.data.remark) || '') + ']';
+        if (m.type === 'transfer') return '[转账：¥' + ((m.data && m.data.amount) || '') + ']';
+        if (m.type === 'gift') return '[礼物：' + ((m.data && m.data.title) || '') + ']';
+        return m.text || '';
+    }
+
+    function memoryLinesFromTextarea() {
+        return document.getElementById('memory-textarea').value.split('\n').map(l => l.trim()).filter(l => l);
+    }
+
+    function persistMemoryLines(lines) {
+        const memories = lines.map((content, index) => ({ time: Date.now() + index * 1000, content: content }));
+        localStorage.setItem(`char_memory_${currentChatCharId}`, JSON.stringify(memories));
+        return memories.length;
+    }
+
     async function summarizeMemoryNow() {
         if (!currentChatCharId) return;
-        const configStr = localStorage.getItem('settings_api_config'); 
+        const btn = document.getElementById('memory-summarize-btn');
+        const configStr = localStorage.getItem('settings_api_config');
         if (!configStr) { alert("请先在 设置 -> API接口 中配置并保存模型参数！"); return; }
-        const config = safeParseJSON(configStr, null); 
+        const config = safeParseJSON(configStr, null);
         if (!config || !config.url || !config.key) { alert("API 配置不完整！"); return; }
 
-        const btn = document.querySelector('#memory-modal .modal-btn.confirm[style*="34c759"]');
-        const originalText = btn.innerText;
-        btn.innerText = "总结中...";
-        btn.style.pointerEvents = 'none';
-        btn.style.opacity = '0.5';
+        const originalText = btn ? btn.innerText : '';
+        if (btn) { btn.innerText = "总结中..."; btn.style.pointerEvents = 'none'; btn.style.opacity = '0.5'; }
 
         const history = await getChatHistory(currentChatCharId);
-        const recentHistory = history.slice(-30); // 总结最近30条
-        
+        const recentHistory = history.filter(m => m && m.type !== 'system').slice(-30);
+
         if (recentHistory.length === 0) {
             alert('最近没有聊天记录可供总结！');
-            btn.innerText = originalText;
-            btn.style.pointerEvents = 'auto';
-            btn.style.opacity = '1';
+            if (btn) { btn.innerText = originalText; btn.style.pointerEvents = 'auto'; btn.style.opacity = '1'; }
             return;
         }
 
-        let chatLog = recentHistory.map(m => {
-            let text = m.text;
-            if (m.type === 'location') text = `[位置共享：${m.data.address}]`;
-            if (m.type === 'redpacket') text = `[红包：${m.data.remark}]`;
-            if (m.type === 'transfer') text = `[转账：¥${m.data.amount}]`;
-            if (m.type === 'gift') text = `[礼物：${m.data.title}]`;
-            return `${m.isSelf ? '用户' : '你'}: ${text}`;
-        }).join('\n');
+        const chatLog = recentHistory.map(m => `${m.isSelf ? '用户' : '你'}: ${memoryLogTextOf(m)}`).join('\n');
 
-        let prompt = `请阅读以下对话记录，以第一人称（"我"）提取关键信息，写一段记忆总结。总结应包含：重要事件、用户的偏好/设定、以及双方的关系变化或情感走向。请用精炼的一段话总结，不要超过200字。\n\n对话记录：\n${chatLog}`;
+        const prompt = `请阅读以下对话记录，以第一人称（"我"）提取关键信息，写一段记忆总结。总结应包含：重要事件、用户的偏好/设定、以及双方的关系变化或情感走向。请用精炼的一段话总结，不要超过200字。\n\n对话记录：\n${chatLog}`;
 
         try {
             const res = await fetch(`${config.url.replace(/\/$/, '')}/chat/completions`, {
                 method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${config.key}` },
-                body: JSON.stringify({ 
-                    model: config.model, 
+                body: JSON.stringify({
+                    model: config.model,
                     messages: [{role: 'user', content: prompt}],
                     temperature: 0.7,
                     max_tokens: 500
@@ -22202,37 +22220,40 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const data = await res.json();
-            const memory = data.choices[0].message.content.trim();
-            
-            // 追加到 textarea
+            const memory = (((data.choices || [])[0] || {}).message || {}).content || '';
+            if (!memory.trim()) throw new Error('返回内容为空');
+
             const textarea = document.getElementById('memory-textarea');
-            let currentText = textarea.value.trim();
-            if (currentText) currentText += '\n';
-            textarea.value = currentText + memory;
-            
-            alert('总结完成！请检查并点击【保存记忆】。');
+            const currentText = textarea.value.trim();
+            textarea.value = (currentText ? currentText + '\n' : '') + memory.trim();
+
+            // 总结完立刻落库，避免用户直接关掉弹窗就丢了
+            const saved = persistMemoryLines(memoryLinesFromTextarea());
+            localStorage.setItem(`last_summary_count_${currentChatCharId}`, history.length);
+
+            alert(`总结完成，已记录 ${saved} 条记忆。可以继续修改，改完点【保存记忆】。`);
         } catch (e) {
             alert("总结失败: " + e.message);
         } finally {
-            btn.innerText = originalText;
-            btn.style.pointerEvents = 'auto';
-            btn.style.opacity = '1';
+            if (btn) { btn.innerText = originalText; btn.style.pointerEvents = 'auto'; btn.style.opacity = '1'; }
         }
     }
 
     async function saveMemoryManual() {
         if (!currentChatCharId) return;
-        const text = document.getElementById('memory-textarea').value.trim();
-        const lines = text.split('\n').map(l => l.trim()).filter(l => l);
-        
-        const newMemories = lines.map((content, index) => ({
-            time: Date.now() + index * 1000,
-            content: content
-        }));
+        const lines = memoryLinesFromTextarea();
 
-        localStorage.setItem(`char_memory_${currentChatCharId}`, JSON.stringify(newMemories));
+        if (!lines.length) {
+            if (!confirm('记忆库是空的，要清空这个角色的全部记忆吗？')) return;
+            localStorage.removeItem(`char_memory_${currentChatCharId}`);
+            closeMemorySummaryModal();
+            alert('记忆已清空。');
+            return;
+        }
+
+        const count = persistMemoryLines(lines);
         closeMemorySummaryModal();
-        alert('记忆已保存，角色将在后续对话中自动运用这些记忆。');
+        alert(`记忆已保存（共 ${count} 条），角色将在后续对话中自动运用这些记忆。`);
     }
 
     async function checkAutoMemorySummary() {
