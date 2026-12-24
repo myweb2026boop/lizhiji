@@ -4415,7 +4415,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.51</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.52</div>
         </div>
     </div>
 
@@ -4433,9 +4433,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.51 · 共 61 次改动</div>
+        <div class="chg-sub">v2.1 → v3.52 · 共 62 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.52</span></div>
+            <div class="chg-name">站子不收图片数据时，自动改成文字回复，不再一句都不回</div>
+            <ul class="chg-notes">
+                    <li>上一版把图压小之后，大多数站子已经能正常读图了；但有些站（或它背后的网关）只认 https 图片地址，收到 base64 会回 400 / 413 / 415 / 422，这时角色就一句都不回</li>
+                    <li>这一版遇到这几种状态码会自动去掉图片再发一次同一句话，角色照样能回话；成功时提示「这家站没收下图片，这次先按文字回复」，你能看出这次是按文字理解的</li>
+                    <li>实测一张 1400×1800、120KB 的照片，压到 768 宽后是 23KB，整个请求 29KB，模型正常读出了图里的内容并回话；同一段对话在「400 拒图」时，第一次带图 29KB 被拒、自动去图 6KB 重发后成功回复</li>
+                    <li>结论：同一站子、同一个 Key，别的 App 能读图而这里不能，差别不在支不支持看图，而在一次塞多少字节——那边大概只带一两张压缩过的图，这边原来一口气带 4 张原图、请求体到 7MB，网关直接掐断连接，浏览器只能报 Load failed</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.51</span></div>
             <div class="chg-name">修好「请求大模型失败 Load failed」：几乎所有站子都报这个</div>
@@ -11029,7 +11039,19 @@
         try {
             return await once(payload);
         } catch (e1) {
-            if (e1.kind === 'http') throw e1;
+            if (e1.kind === 'http') {
+                // 有些站不收 base64 图片、或者限制了体积：去掉图再试一次，至少让角色能回话
+                if (hasVision && (e1.status === 400 || e1.status === 413 || e1.status === 415 || e1.status === 422)) {
+                    try {
+                        const rv = await once(Object.assign({}, payload, { messages: stripVisionFromMessages(payload.messages) }));
+                        rv.droppedVision = true;
+                        rv.droppedReason = 'server';
+                        rv.firstHttp = e1.status;
+                        return rv;
+                    } catch (e1b) { throw e1b; }
+                }
+                throw e1;
+            }
             if (hasVision) {
                 try {
                     const r = await once(Object.assign({}, payload, { messages: stripVisionFromMessages(payload.messages) }));
@@ -11887,7 +11909,13 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
                 max_tokens: config.maxTokens || 2048
             });
             const data = llmRes.data;
-            if (llmRes.droppedVision) { try { showImgToast('图片太大，这次只按文字理解'); } catch (e) {} }
+            if (llmRes.droppedVision) {
+                try {
+                    showImgToast(llmRes.droppedReason === 'server'
+                        ? '这家站没收下图片，这次先按文字回复'
+                        : '图片太大，这次只按文字理解');
+                } catch (e) {}
+            }
             let rawReply = data?.choices?.[0]?.message?.content ?? '';
             if (typeof rawReply !== 'string') rawReply = String(rawReply);
             if (!rawReply.trim()) throw new Error('模型返回空内容');
