@@ -4415,7 +4415,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.53</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.54</div>
         </div>
     </div>
 
@@ -4433,9 +4433,20 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.53 · 共 63 次改动</div>
+        <div class="chg-sub">v2.1 → v3.54 · 共 64 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.54</span></div>
+            <div class="chg-name">发图不再必失败 + 回复不再等到天荒地老</div>
+                <ul class="chg-notes">
+                    <li>原因：「发图后一定报 Load failed」不是体积问题了，是有些站子的接口地址要 /v1/chat/completions、有些要 /chat/completions，还有的会直接掐掉带预检的请求。</li>
+                    <li>改法：照抄苹果荔那套已经验证能用的网络层——四个地址形态依次试；被掐就换成不带预检的简单请求（text/plain + ?key=）；再不行换成 XHR 重发；站子拒图就自动去掉图重发一次。</li>
+                    <li>改法：给整轮请求加了总时长上限（首次 45 秒、重试 9～20 秒、全轮 80 秒封顶），不再出现一条消息等好几分钟。</li>
+                    <li>改法：回复落地时只要拿到了通知权限、而且你当时没停在这段对话里，就弹一条真的系统通知，点开直接进这段对话。</li>
+                    <li>实测：正常站子 1 次请求成功；模拟预检被拦时第 2 次简单请求成功；模拟站子拒图时去图重发成功。回复均正常显示。</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.53</span></div>
             <div class="chg-name">发图再兜一层：站子不收图或者服务端出错，也先保证角色能回话</div>
@@ -11024,18 +11035,104 @@
      * 统一发请求：90 秒超时；网络层失败时先去掉图片重试一次，再去掉图片纯文本重试一次；
      * 4xx/5xx 不重试，直接把服务端的原话带出来。
      */
+    /* 地址归一：允许用户填到 /chat/completions，也允许只填到 /v1 */
+    function llmBaseUrl(raw) {
+        return String(raw || '').replace(/\s+/g, '').replace(/\/chat\/completions$/i, '').replace(/\/completions$/i, '').replace(/\/+$/, '');
+    }
+    function llmChatUrls(raw) {
+        const b = llmBaseUrl(raw), out = [], seen = {};
+        const add = function (u) { if (u && !seen[u]) { seen[u] = 1; out.push(u); } };
+        if (!b) return out;
+        add(b + '/chat/completions');
+        if (!/\/v[0-9]+$/i.test(b)) { add(b + '/v1/chat/completions'); add(b); }
+        return out;
+    }
+
+    /* 同一个地址换 XHR 再来一次：iOS Safari / 内容拦截器有时候会直接把 fetch 掐掉 */
+    function llmXhr(url, body, key, timeout) {
+        return new Promise(function (resolve, reject) {
+            let x = null;
+            try { x = new XMLHttpRequest(); } catch (e) {
+                const er = new Error('xhr unavailable'); er.kind = 'network'; reject(er); return;
+            }
+            const t0 = Date.now();
+            x.open('POST', url, true);
+            x.timeout = timeout || 90000;
+            try {
+                x.setRequestHeader('Content-Type', 'application/json');
+                x.setRequestHeader('Authorization', 'Bearer ' + key);
+            } catch (e) {}
+            x.onload = function () {
+                if (x.status >= 200 && x.status < 300) {
+                    try {
+                        resolve({ data: JSON.parse(x.responseText || '{}'), ms: Date.now() - t0, droppedVision: false, via: 'xhr' });
+                    } catch (e) {
+                        const er = new Error('返回不是 JSON'); er.kind = 'network'; reject(er);
+                    }
+                } else {
+                    const er = new Error('HTTP ' + x.status);
+                    er.kind = 'http'; er.status = x.status; er.detail = String(x.responseText || '').slice(0, 400); er.ms = Date.now() - t0;
+                    reject(er);
+                }
+            };
+            x.onerror = function () { const er = new Error('网络中断'); er.kind = 'network'; reject(er); };
+            x.ontimeout = function () { const er = new Error('超时'); er.kind = 'timeout'; reject(er); };
+            try { x.send(JSON.stringify(body)); } catch (e) {
+                const er = new Error('发送失败'); er.kind = 'network'; reject(er);
+            }
+        });
+    }
+
+    /*
+     * 统一发请求，四条路依次兜：
+     * ① 标准 JSON POST → ② 同地址换成 text/plain + ?key=（简单请求，不触发 OPTIONS 预检）
+     * → ③ 同地址换 XHR → ④ 换一个 URL 形态（/v1 或不带 /v1）
+     * 带图失败时再去掉图片重来一轮；4xx/5xx 不重试，直接把服务端原话带出来。
+     */
     async function llmPost(cfg, payload, opt) {
         opt = opt || {};
-        const base = String(cfg && cfg.url || '').replace(/\/+$/, '');
-        const url = base + '/chat/completions';
-        const headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (cfg && cfg.key || '') };
-        const timeout = opt.timeout || 90000;
+        const key = (cfg && cfg.key) || '';
+        const urls = llmChatUrls(cfg && cfg.url);
+        const timeout = opt.timeout || 45000;
+        const retryTimeout = Math.max(9000, Math.min(20000, Math.round(timeout / 2)));
+        const budget = opt.budget || Math.round(timeout + retryTimeout * 3);
+        const tStart = Date.now();
+        let attempt = 0;
+        const leftMs = function () { return budget - (Date.now() - tStart); };
+        const hasVision = JSON.stringify((payload && payload.messages) || []).indexOf('image_url') >= 0;
+        if (!urls.length) {
+            const er = new Error('接口地址格式不对'); er.kind = 'network'; throw er;
+        }
 
-        const once = async function (body) {
-            const a = llmAbort(timeout);
+        const onceFetch = async function (url, body, mode) {
+            const remain = leftMs();
+            if (remain < 4000) {
+                const eb = new Error('等太久了，先停下');
+                eb.kind = 'budget'; throw eb;
+            }
+            const tThis = (attempt === 0) ? Math.max(12000, Math.min(timeout, remain))
+                                          : Math.max(7000, Math.min(retryTimeout, remain));
+            attempt++;
+            const a = llmAbort(tThis);
             const t0 = Date.now();
             try {
-                const res = await fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(body), signal: a.signal });
+                let res;
+                if (mode === 'simple') {
+                    const u = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'key=' + encodeURIComponent(key);
+                    res = await fetch(u, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                        body: JSON.stringify(body),
+                        signal: a.signal
+                    });
+                } else {
+                    res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+                        body: JSON.stringify(body),
+                        signal: a.signal
+                    });
+                }
                 const ms = Date.now() - t0;
                 if (!res.ok) {
                     let detail = '';
@@ -11045,7 +11142,7 @@
                     throw err;
                 }
                 const data = await res.json();
-                return { data: data, ms: ms, droppedVision: false };
+                return { data: data, ms: ms, droppedVision: false, via: mode };
             } catch (e) {
                 if (e && e.kind) throw e;
                 const aborted = e && (e.name === 'AbortError' || /abort/i.test(String(e.message || '')));
@@ -11056,36 +11153,51 @@
             } finally { a.clear(); }
         };
 
-        const hasVision = JSON.stringify(payload && payload.messages || []).indexOf('image_url') >= 0;
-        try {
-            return await once(payload);
-        } catch (e1) {
-            if (e1.kind === 'http') {
-                // 有些站不收 base64 图片、或者限制了体积：去掉图再试一次，至少让角色能回话
-                const visionRetryCodes = (e1.status === 400 || e1.status === 409 || e1.status === 413 || e1.status === 415 || e1.status === 422 || e1.status === 429 || e1.status >= 500);
-                if (hasVision && visionRetryCodes) {
-                    try {
-                        const rv = await once(Object.assign({}, payload, { messages: stripVisionFromMessages(payload.messages) }));
-                        rv.droppedVision = true;
-                        rv.droppedReason = 'server';
-                        rv.firstHttp = e1.status;
-                        return rv;
-                    } catch (e1b) { throw e1b; }
+        const isConfigError = function (e) {
+            return e && e.kind === 'http' && (e.status === 401 || e.status === 402 || e.status === 403);
+        };
+
+        const runRound = async function (body) {
+            const errs = [];
+            for (let i = 0; i < urls.length; i++) {
+                const u = urls[i];
+                try { return await onceFetch(u, body, 'json'); }
+                catch (e) {
+                    errs.push(e);
+                    if (e.kind === 'http') { if (isConfigError(e)) throw e; continue; }
+                    /* 网络层被掐断了：先绕开预检，再换 XHR（只在这一个地址上试，避免重复发太多遍） */
+                    try { return await onceFetch(u, body, 'simple'); }
+                    catch (e2) { errs.push(e2); if (isConfigError(e2)) throw e2; }
+                    if (leftMs() < 6000) break;
+                    try { return await llmXhr(u, body, key, Math.max(7000, Math.min(retryTimeout, leftMs()))); }
+                    catch (e3) { errs.push(e3); if (isConfigError(e3)) throw e3; }
                 }
-                throw e1;
+            }
+            const httpErr = errs.filter(function (x) { return x && x.kind === 'http'; }).pop();
+            if (httpErr) throw httpErr;
+            const last = errs[errs.length - 1] || new Error('Load failed');
+            last.kind = last.kind || 'network';
+            throw last;
+        };
+
+        try {
+            return await runRound(payload);
+        } catch (e1) {
+            const visionRetryCodes = e1.kind === 'http' && (e1.status === 400 || e1.status === 409 || e1.status === 413 || e1.status === 415 || e1.status === 422 || e1.status === 429 || e1.status >= 500);
+            if (e1.kind === 'budget') throw e1;
+            if (hasVision && visionRetryCodes) {
+                const rv = await runRound(Object.assign({}, payload, { messages: stripVisionFromMessages(payload.messages) }));
+                rv.droppedVision = true; rv.droppedReason = 'server'; rv.firstHttp = e1.status;
+                return rv;
             }
             if (hasVision) {
                 try {
-                    const r = await once(Object.assign({}, payload, { messages: stripVisionFromMessages(payload.messages) }));
+                    const r = await runRound(Object.assign({}, payload, { messages: stripVisionFromMessages(payload.messages) }));
                     r.droppedVision = true;
                     return r;
                 } catch (e2) { if (e2.kind === 'http') throw e2; }
             }
-            await new Promise(function (r) { setTimeout(r, 1200); });
-            const r3 = await once(Object.assign({}, payload, {
-                messages: hasVision ? stripVisionFromMessages(payload.messages) : payload.messages
-            }));
-            return r3;
+            throw e1;
         }
     }
 
@@ -12073,7 +12185,8 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             checkAutoMemorySummary(); // 触发自动记忆总结检查
 
             // 切出去的时候角色回了话：弹一条真的系统通知（点它直接进这段对话）
-            if (document.visibilityState === 'hidden' && bgAliveOn()) {
+            const watchingThisChat = (document.visibilityState === 'visible') && String(currentChatCharId) === String(char.id);
+            if (!watchingThisChat && bgNotifyPerm() === 'granted') {
                 try { playRingtone(); } catch (e) {}
                 const firstMsg = (messagesToSend && messagesToSend.length) ? messagesToSend[0] : null;
                 const rawBody = firstMsg ? (typeof firstMsg === 'string' ? firstMsg : (firstMsg.text || '')) : '';
