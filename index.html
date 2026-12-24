@@ -1075,21 +1075,25 @@
     #char-reply-lang-modal .modal-actions { flex: 0 0 auto; margin-top: 18px; padding-bottom: 2px; }
 
     /* --- 气泡译文 --- */
-    .chat-msg-content > .msg-translation, .msg-translation { margin: 6px 0 0 !important; padding: 8px 11px !important; border-radius: 12px !important;
-        background-color: #f7f6f9 !important; background-image: none !important; border: 1px solid #e8e7ee !important;
-        color: #3a3a3c !important; font-size: 13px !important; font-weight: 400 !important; line-height: 1.55 !important;
-        white-space: pre-wrap !important; word-break: break-word !important; text-align: left !important;
-        max-width: 78vw !important; box-sizing: border-box !important; box-shadow: 0 1px 3px rgba(0,0,0,.05) !important;
-        transform: none !important; animation: trFade .18s ease; }
-    .chat-msg-row.right .msg-translation { align-self: flex-end !important; }
-    /* 微信观感：白卡、无边框、轻投影，挂在气泡正下方 */
+    /* 译文气泡：1:1 复刻微信翻译卡片（白卡 + 大号正文 + 灰色来源行） */
     .chat-msg-content > .msg-translation, .msg-translation {
-        background-color: #ffffff !important; border: none !important; border-radius: 10px !important;
-        box-shadow: 0 1px 4px rgba(0,0,0,.08) !important; padding: 9px 12px 8px !important; cursor: pointer;
+        margin: 5px 0 0 !important; padding: 11px 14px 9px !important;
+        border-radius: 10px !important; border: none !important;
+        background-color: #ffffff !important; background-image: none !important;
+        box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 0 0 .5px rgba(0,0,0,.04) !important;
+        color: #111111 !important; font-size: 16px !important; font-weight: 500 !important; line-height: 1.45 !important;
+        white-space: pre-wrap !important; word-break: break-word !important; text-align: left !important;
+        max-width: 76vw !important; box-sizing: border-box !important;
+        width: -webkit-fit-content !important; width: fit-content !important;
+        transform: none !important; animation: trFade .18s ease; cursor: pointer;
     }
-    .msg-translation .tr-label { color: #b0b0b6 !important; font-size: 9.5px !important; letter-spacing: .6px !important; margin-bottom: 4px !important; }
-    .msg-translation .tr-label { display: block !important; font-size: 10px !important; letter-spacing: .4px !important; color: #9a98a3 !important;
-        margin-bottom: 3px !important; font-weight: 500 !important; line-height: 1.2 !important; }
+    .msg-translation .tr-text { font-size: 16px !important; font-weight: 500 !important; line-height: 1.45 !important; color: #111111 !important; }
+    .msg-translation .tr-foot { display: flex !important; align-items: center !important; gap: 4px !important;
+        margin-top: 10px !important; font-size: 10.5px !important; letter-spacing: -.1px !important; font-weight: 400 !important; color: #b7b7bc !important; line-height: 1 !important; }
+    .msg-translation .tr-foot svg { width: 12px !important; height: 12px !important; flex: 0 0 12px !important; }
+    .chat-msg-row.right .msg-translation { align-self: flex-end !important; margin-right: 12px !important; }
+    .chat-msg-row.left .msg-translation { margin-left: 12px !important; }
+    .chat-msg-row.right .msg-translation .tr-foot { justify-content: flex-start !important; }
     @keyframes trFade { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
     .attach-item.translate-on .attach-icon { background: #111; box-shadow: 0 6px 16px rgba(0,0,0,.18); }
     .attach-item.translate-on .attach-icon svg { stroke: #fff; }
@@ -4355,7 +4359,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.45</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.46</div>
         </div>
     </div>
 
@@ -4373,9 +4377,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.45 · 共 55 次改动</div>
+        <div class="chg-sub">v2.1 → v3.46 · 共 56 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.46</span></div>
+            <div class="chg-name">译文气泡按微信 1:1 重画</div>
+            <ul class="chg-notes">
+                    <li>结构改成微信那套：白色圆角小卡贴在气泡正下方，卡的上边距 5px，左右边与气泡边对齐（右边消息贴右、左边消息贴左）</li>
+                    <li>正文 16px 中黑、行高 1.45，去掉原来左上角「简体中文」小标签，宽度跟着译文收，不再是一块铺开的灰条</li>
+                    <li>底部加一行微信式来源：灰色实心对勾图标 + 灰色小字「由梨汁机提供翻译」，字号 10.5px</li>
+                    <li>点译文卡或再点一次「翻译」都能收起，卡片带一点淡入动画</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.45</span></div>
             <div class="chg-name">回复语言弹窗不再挤在一起、翻译改成气泡下方展开</div>
@@ -12579,10 +12593,13 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         const raw = (bubble ? bubble.innerText : '').trim();
         if (!raw) return;
 
-        const hasCJK = /[\u4e00-\u9fff]/.test(raw);
         const box = document.createElement('div');
         box.className = 'msg-translation';
-        box.innerHTML = '<span class="tr-label">' + (hasCJK ? 'English' : '简体中文') + '</span><span class="tr-text"></span>';
+        box.innerHTML = '<div class="tr-text"></div>'
+            + '<div class="tr-foot">'
+            + '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#cfcfd2"></circle>'
+            + '<path d="M7.4 12.3l3.1 3.1 6.1-6.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>'
+            + '<span>由梨汁机提供翻译</span></div>';
         const boxText = box.querySelector('.tr-text');
         box.onclick = function (e) { e.stopPropagation(); box.remove(); };
         content.appendChild(box);
