@@ -4332,7 +4332,13 @@
             <div class="set-status" id="api-status-text" data-inspector-id="html:3b8ecc51:256">未连接</div>
             <div class="st-arrow" data-inspector-id="html:3b8ecc51:257"></div>
         </div>
-        <div class="st-row" onclick="document.getElementById('ringtone-upload').click()" data-inspector-id="html:3b8ecc51:258">
+                <div class="st-row" onclick="openImgApiScreen()">
+            <div class="st-ico"><svg viewBox="0 0 24 24"><rect x="3.2" y="6.4" width="17.6" height="12.4" rx="2.8"/><circle cx="12" cy="12.6" r="3.3"/><path d="M8.6 6.4l1.1-1.7h4.6l1.1 1.7"/></svg></div>
+            <div class="st-text"><div class="st-title">生图接口</div><div class="st-desc">让角色把此刻拍给你</div></div>
+            <div class="set-status" id="img-api-status-text">未配置</div>
+            <div class="st-arrow"></div>
+        </div>
+<div class="st-row" onclick="document.getElementById('ringtone-upload').click()" data-inspector-id="html:3b8ecc51:258">
             <div class="st-ico" onclick="document.getElementById('ringtone-upload').click()" data-inspector-id="html:3b8ecc51:259"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:260"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" data-inspector-id="html:3b8ecc51:261"></path></svg></div>
             <div class="st-text" onclick="document.getElementById('ringtone-upload').click()" data-inspector-id="html:3b8ecc51:262"><div class="st-title" data-inspector-id="html:3b8ecc51:263">新消息铃声</div><div class="st-desc" data-inspector-id="html:3b8ecc51:264">换一段只属于你的提示音</div></div>
             <div id="ringtone-play-btn" style="display:none; cursor:pointer; padding:5px; margin-right:4px;" onclick="event.stopPropagation(); playRingtone()" data-inspector-id="html:3b8ecc51:265"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:#7d6f64;" data-inspector-id="html:3b8ecc51:266"><path d="M8 5v14l11-7z" data-inspector-id="html:3b8ecc51:267"/></svg></div>
@@ -4359,7 +4365,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.46</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.47</div>
         </div>
     </div>
 
@@ -4377,9 +4383,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.46 · 共 56 次改动</div>
+        <div class="chg-sub">v2.1 → v3.47 · 共 57 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.47</span></div>
+            <div class="chg-name">新增生图接口，角色能真的拍照片发给你（可锁脸）</div>
+            <ul class="chg-notes">
+                    <li>设置 → 连接里多一项「生图接口」：单独填 URL / Key / 模型，和聊天接口完全分开；调用方式可选自动、文生图、参考图改图、对话式出图，尺寸给了 1:1 / 3:4 / 9:16 / 4:3，带「测试出图」当场看效果</li>
+                    <li>聊天设置里多一项「角色发图」：可以锁住角色的脸（最多 3 张参考照）、锁住我的脸，正负提示词按角色各存一份；出图时自动带上人物设定、场景、风格和负向词</li>
+                    <li>角色会自己发照片：想分享此刻时输出 [发照片:自拍:画面] 这样的指令，应用就用生图接口出图并以图片消息发来，类型有自拍 / 他拍 / 日常 / 随手拍</li>
+                    <li>输入栏「＋」里也加了「生图」：选好类型和画面描述，点一下就让角色拍一张发过来，生成过程有提示，失败会把原因说出来</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.24</span><span class="chg-ver">v3.46</span></div>
             <div class="chg-name">译文气泡按微信 1:1 重画</div>
@@ -5573,6 +5589,7 @@
                         <div class="chat-detail-item" onclick="openStickerBindModal()" data-inspector-id="html:3b8ecc51:800"><span data-inspector-id="html:3b8ecc51:801">绑定表情包</span></div>
                         <div class="chat-detail-item" onclick="openMemorySummaryModal()" data-inspector-id="html:3b8ecc51:802"><span data-inspector-id="html:3b8ecc51:803">记忆总结</span><span class="custom-select-value" id="memory-auto-display" style="color: #888;" data-inspector-id="html:3b8ecc51:804">未开启</span></div>
                         <div class="chat-detail-item" onclick="openCharMsgLimitModal()" data-inspector-id="html:3b8ecc51:805"><span data-inspector-id="html:3b8ecc51:806">发消息上限</span><span class="custom-select-value" id="char-msg-limit-display" style="color: #888;" data-inspector-id="html:3b8ecc51:807">1~5 条</span></div>
+                        <div class="chat-detail-item" onclick="openCharImgModal()"><span>角色发图</span><span class="custom-select-value" id="char-img-display" style="color: #888;">锁脸 · 提示词</span></div>
                         <div class="chat-detail-item" onclick="openCharLangModal()"><span>回复语言</span><span class="custom-select-value" id="char-reply-lang-display" style="color: #888;">跟随人设</span></div>
                         <div class="chat-detail-item" onclick="togglePinChat()" data-inspector-id="html:3b8ecc51:808"><span data-inspector-id="html:3b8ecc51:809">置顶聊天</span><div class="chat-detail-switch" id="pin-switch" data-inspector-id="html:3b8ecc51:810"></div></div>
                         <div class="chat-detail-item" onclick="toggleChatSearch()" data-inspector-id="html:3b8ecc51:811"><span data-inspector-id="html:3b8ecc51:812">搜索聊天记录</span></div>
@@ -5904,6 +5921,10 @@
         <div class="attach-item" onclick="document.getElementById('chat-camera-upload').click()" data-inspector-id="html:3b8ecc51:1069">
             <div class="attach-icon"><svg viewBox="0 0 24 24"><path d="M3.5 9.2A2.7 2.7 0 0 1 6.2 6.5h2L9.4 4.6h5.2l1.2 1.9h2A2.7 2.7 0 0 1 20.5 9.2v7.3a2.7 2.7 0 0 1-2.7 2.7H6.2a2.7 2.7 0 0 1-2.7-2.7z"/><circle cx="12" cy="12.8" r="3.1"/></svg></div>
             <span class="attach-label" data-inspector-id="html:3b8ecc51:1073">拍摄</span>
+        </div>
+        <div class="attach-item" onclick="openImgShotModal()">
+            <div class="attach-icon"><svg viewBox="0 0 24 24"><path d="M4.2 8.8A2.4 2.4 0 0 1 6.6 6.4h1.5l1.1-1.6h5.6l1.1 1.6h1.5a2.4 2.4 0 0 1 2.4 2.4v7a2.4 2.4 0 0 1-2.4 2.4H6.6a2.4 2.4 0 0 1-2.4-2.4z"/><path d="M12 9.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></div>
+            <span class="attach-label">生图</span>
         </div>
         <div class="attach-item" onclick="startOutgoingCall()" data-inspector-id="html:3b8ecc51:1074">
             <div class="attach-icon"><svg viewBox="0 0 24 24"><path d="M7.6 4.2h2.6l1.5 3.4-1.9 1.3a11.4 11.4 0 0 0 4.9 4.9l1.3-1.9 3.4 1.5v2.6a2 2 0 0 1-2 2A15.4 15.4 0 0 1 5.6 6.2a2 2 0 0 1 2-2z"/></svg></div>
@@ -8867,6 +8888,7 @@
         const apiConf = safeParseJSON(localStorage.getItem('settings_api_config'), null);
         const apiStatusEl = document.getElementById('api-status-text');
         if (apiConf && apiConf.model) { apiStatusEl.innerText = '已连接'; apiStatusEl.classList.add('online'); } else { apiStatusEl.innerText = '未连接'; apiStatusEl.classList.remove('online'); }
+        refreshImgApiStatusText();
         const ringName = localStorage.getItem('settings_ringtone_name');
         if (ringName) { document.getElementById('ringtone-play-btn').style.display = 'block'; } else { document.getElementById('ringtone-play-btn').style.display = 'none'; }
         const savedName = localStorage.getItem('settings_account_name');
@@ -11103,6 +11125,26 @@
             processedText = processedText.replace(match[0], '');
         }
 
+
+        // 生图指令：[发照片:类型:描述] / ［发照片：类型：描述］
+        const photoRegex = /[\[［]{1,2}发照片\s*[:：]\s*([^\]］:：]*)\s*[:：]\s*([^\]］]*)[\]］]{1,2}/g;
+        const photoJobs = [];
+        let photoMatch;
+        while ((photoMatch = photoRegex.exec(processedText)) !== null) {
+            photoJobs.push({
+                type: (photoMatch[1] || '').trim() || '日常',
+                scene: (photoMatch[2] || '').trim()
+            });
+        }
+        if (photoJobs.length) {
+            processedText = processedText.replace(photoRegex, '').trim();
+            const job = photoJobs[0];
+            if (imgApiConfigured() && currentChatCharId === charId) {
+                setTimeout(function () {
+                    generateAndSendCharImage(job.type, job.scene, { charId: charId, silent: true });
+                }, 700);
+            }
+        }
         return { text: processedText.trim(), newMsgs, hasCall };
     }
 
@@ -11264,6 +11306,15 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 4. 是否像手机聊天，而不是小说或文章？
 任何一项不合格，就改成更短、更具体、更像本人的说法。`;
 
+        const imgAbilityPrompt = imgApiConfigured() ? `【发照片｜你此刻可以真的拍一张照片发过去】
+这不是画，是你用手机拍下来的照片，发过去就是一张真实的图片消息。
+需要发的时候，单独输出一截：[发照片:类型:画面描述]
+类型只能填：自拍 / 他拍 / 日常 / 随手拍。
+- 自拍：你举着手机前置镜头拍的自己；他拍：别人帮你拍的；日常：随手记录你此刻在做什么；随手拍：拍眼前的东西、桌面、窗外、吃的。
+- 画面描述写清楚：景别、场景、光线、你在做什么、表情、穿着、正在发生的事；不要写“AI”“生成”“图片”“画质”这类词。
+- 只在真的想分享此刻时用，一次回复最多一张；发完可以补一句很短的话，但不要解释照片是怎么来的。
+` : '';
+
         const systemPrompt = [
             globalPromptBlock,
             roleContract,
@@ -11276,6 +11327,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             stylePrompt,
             formatPrompt,
             stickerPrompt,
+            imgAbilityPrompt,
             selfCheckPrompt,
             globalReinforce,
             languageTailPrompt
@@ -26251,5 +26303,649 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
     else boot();
 })();
 </script>
+<style id="img-gen-styles">
+/* ===== 生图 / 发照片（v3.47） ===== */
+#imgapi-screen{background:#fff!important;padding:0!important;display:none;justify-content:flex-start;align-items:stretch;z-index:6000;}
+#imgapi-screen.active{display:block!important;}
+.ig-page{padding:calc(var(--sat) + 8px) 26px calc(40px + env(safe-area-inset-bottom));box-sizing:border-box;min-height:100%;}
+.ig-nav{height:36px;display:flex;align-items:center;}
+.ig-back{width:34px;height:34px;margin-left:-7px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.ig-back:active{opacity:.45;}
+.ig-back svg{width:21px;height:21px;fill:none;stroke:#111;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ig-kicker{margin-top:18px;font-size:9px;font-weight:700;letter-spacing:2.8px;color:#a8a8a8;}
+.ig-title{margin-top:7px;font-size:26px;font-weight:800;letter-spacing:-.6px;color:#111;line-height:1.2;}
+.ig-sub{margin-top:9px;font-size:11.5px;line-height:1.7;color:#8e8e93;}
+.ig-field{position:relative;padding:16px 0 11px;border-bottom:1px solid #e2e2e2;}
+.ig-field:focus-within{border-bottom-color:#111;}
+.ig-label{font-size:9px;font-weight:700;letter-spacing:1.8px;color:#a8a8a8;margin-bottom:7px;}
+.ig-input{width:100%;box-sizing:border-box;border:none;background:transparent;font-family:inherit;font-size:15px;font-weight:500;color:#111;padding:3px 0;outline:none;-webkit-appearance:none;}
+.ig-input::placeholder{color:#bcbcc1;font-weight:400;}
+.ig-seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;}
+.ig-seg-btn{border:1px solid #e2e2e2;background:#fff;color:#666;font-family:inherit;font-size:12px;padding:8px 13px;border-radius:999px;cursor:pointer;line-height:1;font-weight:500;}
+.ig-seg-btn.on{background:#111;border-color:#111;color:#fff;font-weight:600;}
+.ig-hint{margin-top:9px;font-size:10.5px;line-height:1.65;color:#a0a0a6;}
+.ig-actions{display:flex;gap:10px;margin-top:26px;}
+.ig-btn{flex:1;border:none;border-radius:14px;font-family:inherit;font-size:14.5px;font-weight:650;padding:15px 0;cursor:pointer;background:#111;color:#fff;}
+.ig-btn.ghost{background:#fff;color:#111;border:1px solid #dcdcdf;}
+.ig-btn:active{opacity:.82;}
+.ig-btn[disabled]{opacity:.5;}
+.ig-foot{margin-top:14px;font-size:10.5px;color:#a8a8a8;text-align:center;line-height:1.7;}
+.ig-preview{margin-top:16px;display:none;}
+.ig-preview img{width:100%;border-radius:14px;display:block;}
+.ig-preview-tip{margin-top:8px;font-size:10.5px;color:#8e8e93;}
+
+#char-img-modal,#img-shot-modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.42);z-index:9800;display:none;align-items:flex-end;justify-content:center;}
+#char-img-modal.active,#img-shot-modal.active{display:flex;}
+.cim-sheet{width:100%;max-height:88vh;background:#fff;border-radius:22px 22px 0 0;box-sizing:border-box;padding:0 20px calc(22px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.cim-head{position:sticky;top:0;background:#fff;padding:18px 0 12px;display:flex;align-items:center;justify-content:space-between;z-index:2;}
+.cim-title{font-size:17px;font-weight:750;color:#111;letter-spacing:-.2px;}
+.cim-close{width:30px;height:30px;border-radius:50%;background:#f2f2f4;color:#8e8e93;display:flex;align-items:center;justify-content:center;font-size:16px;border:none;font-family:inherit;cursor:pointer;line-height:1;padding:0;}
+.cim-sec{margin-top:20px;}
+.cim-sec-title{font-size:13px;font-weight:700;color:#111;display:flex;align-items:center;justify-content:space-between;}
+.cim-sec-desc{margin-top:5px;font-size:11px;line-height:1.65;color:#8e8e93;}
+.cim-faces{display:flex;gap:10px;margin-top:11px;flex-wrap:wrap;}
+.cim-face{width:66px;height:66px;border-radius:16px;background:#f4f4f6;border:1px dashed #d8d8dc;display:flex;align-items:center;justify-content:center;color:#b6b6bc;font-size:22px;position:relative;cursor:pointer;overflow:hidden;background-size:cover;background-position:center;}
+.cim-face.has-img{border-style:solid;border-color:#e6e6e9;}
+.cim-face .cim-del{position:absolute;top:3px;right:3px;width:17px;height:17px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;line-height:1;}
+.cim-ta{width:100%;box-sizing:border-box;margin-top:9px;min-height:62px;border:1px solid #e6e6e9;border-radius:13px;padding:11px 12px;font-family:inherit;font-size:12.5px;line-height:1.6;color:#111;background:#fff;resize:vertical;outline:none;}
+.cim-ta:focus{border-color:#111;}
+.cim-ta::placeholder{color:#b8b8bd;}
+.cim-status{margin-top:13px;display:flex;align-items:center;gap:8px;font-size:11.5px;color:#8e8e93;}
+.cim-dot{width:7px;height:7px;border-radius:50%;background:#c9c9cf;flex:0 0 auto;}
+.cim-dot.on{background:#34c759;}
+.cim-link{margin-left:auto;color:#111;font-weight:650;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-size:11.5px;}
+.cim-save{margin-top:22px;width:100%;border:none;border-radius:14px;background:#111;color:#fff;font-family:inherit;font-size:14.5px;font-weight:650;padding:15px 0;cursor:pointer;}
+.cim-save:active{opacity:.82;}
+#img-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:rgba(20,20,22,.9);color:#fff;font-size:12.5px;line-height:1.4;padding:10px 16px;border-radius:12px;z-index:6000;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:78vw;text-align:center;}
+#img-toast.on{opacity:1;transform:translate(-50%,0);}
+</style>
+
+<div class="fullscreen-screen" id="imgapi-screen">
+    <div class="ig-page">
+        <div class="ig-nav">
+            <div class="ig-back" onclick="closeScreen('imgapi-screen')" role="button" aria-label="返回">
+                <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg>
+            </div>
+        </div>
+        <div class="ig-kicker">IMAGE API</div>
+        <div class="ig-title">生图接口</div>
+        <div class="ig-sub">单独接一套出图接口，角色才能把「此刻」拍成照片发给你。和聊天接口互不影响。</div>
+
+        <div class="ig-field">
+            <div class="ig-label">API URL</div>
+            <input type="text" class="ig-input" id="ig-url" placeholder="https://api.openai.com/v1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+            <div class="ig-hint">填到 /v1 这一层即可，后面会自动拼 /images/generations 或 /images/edits。</div>
+        </div>
+
+        <div class="ig-field">
+            <div class="ig-label">API KEY</div>
+            <input type="password" class="ig-input" id="ig-key" placeholder="sk-…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        </div>
+
+        <div class="ig-field">
+            <div class="ig-label">MODEL</div>
+            <input type="text" class="ig-input" id="ig-model" placeholder="例如 gpt-image-1 / flux-dev / seedream" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        </div>
+
+        <div class="ig-field">
+            <div class="ig-label">调用方式</div>
+            <div class="ig-seg" id="ig-mode-seg">
+                <button type="button" class="ig-seg-btn on" data-mode="auto" onclick="setImgApiMode('auto')">自动</button>
+                <button type="button" class="ig-seg-btn" data-mode="t2i" onclick="setImgApiMode('t2i')">文生图</button>
+                <button type="button" class="ig-seg-btn" data-mode="edit" onclick="setImgApiMode('edit')">参考图改图</button>
+                <button type="button" class="ig-seg-btn" data-mode="chat" onclick="setImgApiMode('chat')">对话式出图</button>
+            </div>
+            <div class="ig-hint" id="ig-mode-hint">自动：有锁脸参考图时走改图接口，没有就走文生图。锁脸是否生效取决于接口支不支持参考图。</div>
+        </div>
+
+        <div class="ig-field">
+            <div class="ig-label">尺寸</div>
+            <div class="ig-seg" id="ig-size-seg">
+                <button type="button" class="ig-seg-btn on" data-size="1024x1024" onclick="setImgApiSize('1024x1024')">1:1</button>
+                <button type="button" class="ig-seg-btn" data-size="832x1216" onclick="setImgApiSize('832x1216')">3:4</button>
+                <button type="button" class="ig-seg-btn" data-size="768x1344" onclick="setImgApiSize('768x1344')">9:16</button>
+                <button type="button" class="ig-seg-btn" data-size="1216x832" onclick="setImgApiSize('1216x832')">4:3</button>
+            </div>
+        </div>
+
+        <div class="ig-actions">
+            <button type="button" class="ig-btn ghost" onclick="testImgApi(this)">测试出图</button>
+            <button type="button" class="ig-btn" onclick="saveImgApiConfig()">保存配置</button>
+        </div>
+        <div class="ig-preview" id="ig-preview">
+            <img id="ig-preview-img" alt="测试出图">
+            <div class="ig-preview-tip">测试图只在这里显示，不会发进聊天。</div>
+        </div>
+        <div class="ig-foot">配置只保存在这台设备上</div>
+    </div>
+</div>
+
+<div id="char-img-modal">
+    <div class="cim-sheet" id="cim-sheet">
+        <div class="cim-head">
+            <div class="cim-title">角色发图</div>
+            <button type="button" class="cim-close" onclick="closeCharImgModal()">×</button>
+        </div>
+
+        <div class="cim-status">
+            <span class="cim-dot" id="cim-api-dot"></span>
+            <span id="cim-api-text">还没配置生图接口</span>
+            <span class="cim-link" onclick="closeCharImgModal(); openImgApiScreen();">去配置</span>
+        </div>
+
+        <div class="cim-sec">
+            <div class="cim-sec-title"><span>锁住角色的脸</span><span style="color:#b0b0b6;font-weight:500;font-size:11px;" id="cim-char-count">0/3</span></div>
+            <div class="cim-sec-desc">最多 3 张，越清楚越好。之后每次出图都会把这些照片当作参考，让脸始终是同一个人（需要接口支持参考图）。</div>
+            <div class="cim-faces" id="cim-faces-char"></div>
+        </div>
+
+        <div class="cim-sec">
+            <div class="cim-sec-title"><span>锁住我的脸</span><span style="color:#b0b0b6;font-weight:500;font-size:11px;" id="cim-user-count">0/3</span></div>
+            <div class="cim-sec-desc">画面里出现你的时候，用这几张照片认脸。</div>
+            <div class="cim-faces" id="cim-faces-user"></div>
+        </div>
+
+        <div class="cim-sec">
+            <div class="cim-sec-title"><span>正向提示词</span></div>
+            <div class="cim-sec-desc">每次出图都会附加，用来定风格。留空就用默认的手机随手拍风格。</div>
+            <textarea class="cim-ta" id="cim-pos" placeholder="例如：写实摄影，胶片颗粒，柔光，日常生活感"></textarea>
+        </div>
+
+        <div class="cim-sec">
+            <div class="cim-sec-title"><span>负向提示词</span></div>
+            <div class="cim-sec-desc">不想出现的东西写这里。</div>
+            <textarea class="cim-ta" id="cim-neg" placeholder="例如：低清晰度，畸形，多余手指，水印，文字，插画风"></textarea>
+        </div>
+
+        <button type="button" class="cim-save" onclick="saveCharImgSettings()">保存</button>
+    </div>
+</div>
+
+<div id="img-shot-modal">
+    <div class="cim-sheet">
+        <div class="cim-head">
+            <div class="cim-title">让角色拍一张</div>
+            <button type="button" class="cim-close" onclick="closeImgShotModal()">×</button>
+        </div>
+        <div class="cim-sec">
+            <div class="cim-sec-title"><span>拍什么</span></div>
+            <div class="ig-seg" id="img-shot-type-seg">
+                <button type="button" class="ig-seg-btn on" data-type="自拍" onclick="setImgShotType('自拍')">自拍</button>
+                <button type="button" class="ig-seg-btn" data-type="他拍" onclick="setImgShotType('他拍')">他拍</button>
+                <button type="button" class="ig-seg-btn" data-type="日常" onclick="setImgShotType('日常')">日常</button>
+                <button type="button" class="ig-seg-btn" data-type="随手拍" onclick="setImgShotType('随手拍')">随手拍</button>
+            </div>
+        </div>
+        <div class="cim-sec">
+            <div class="cim-sec-title"><span>画面</span></div>
+            <div class="cim-sec-desc">可以留空，交给角色自己决定；写清楚场景会更准。</div>
+            <textarea class="cim-ta" id="img-shot-scene" placeholder="例如：刚洗完澡，头发还湿着，浴室镜子前"></textarea>
+        </div>
+        <button type="button" class="cim-save" onclick="runImgShot()">生成并发给我</button>
+    </div>
+</div>
+
+<input type="file" id="cim-face-upload" accept="image/*" style="display:none;">
+
+<script>
+/* ================= 生图 / 角色发照片（v3.47） ================= */
+const IMG_API_LS_KEY = 'settings_img_api_config';
+const IMG_POS_DEFAULT = '真实手机随手拍视角，自然光，皮肤质感真实，五官清晰，生活感，高清细节';
+const IMG_NEG_DEFAULT = '低清晰度，模糊，畸形，多余手指，肢体错误，水印，文字，logo，插画风，纯色背景';
+let imgApiModeDraft = 'auto';
+let imgApiSizeDraft = '1024x1024';
+let imgFaceUploadKind = 'char';
+let imgShotTypeDraft = '自拍';
+
+function getImgApiConfig() {
+    const c = safeParseJSON(localStorage.getItem(IMG_API_LS_KEY), null);
+    return (c && c.url) ? c : null;
+}
+function imgApiConfigured() {
+    const c = getImgApiConfig();
+    return !!(c && c.url && c.model);
+}
+function refreshImgApiStatusText() {
+    const el = document.getElementById('img-api-status-text');
+    if (!el) return;
+    if (imgApiConfigured()) { el.innerText = '已连接'; el.classList.add('online'); }
+    else { el.innerText = '未配置'; el.classList.remove('online'); }
+}
+
+function openImgApiScreen() {
+    openScreen('imgapi-screen');
+    const c = getImgApiConfig() || {};
+    document.getElementById('ig-url').value = c.url || '';
+    document.getElementById('ig-key').value = c.key || '';
+    document.getElementById('ig-model').value = c.model || '';
+    imgApiModeDraft = c.mode || 'auto';
+    imgApiSizeDraft = c.size || '1024x1024';
+    paintImgModeButtons();
+    paintImgSizeButtons();
+    document.getElementById('ig-preview').style.display = 'none';
+    document.getElementById('ig-preview-img').removeAttribute('src');
+}
+function setImgApiMode(m) { imgApiModeDraft = m; paintImgModeButtons(); }
+function paintImgModeButtons() {
+    document.querySelectorAll('#ig-mode-seg .ig-seg-btn').forEach(b => b.classList.toggle('on', b.dataset.mode === imgApiModeDraft));
+    const hint = document.getElementById('ig-mode-hint');
+    if (!hint) return;
+    const map = {
+        auto: '自动：有锁脸参考图时走改图接口，没有就走文生图。锁脸是否生效取决于接口支不支持参考图。',
+        t2i: '文生图：只根据文字描述出图，速度最快，但脸每次都可能不一样。',
+        edit: '参考图改图：把锁脸照片一起提交（multipart），脸最稳，需要接口支持 /images/edits。',
+        chat: '对话式出图：把描述和参考图发进 /chat/completions，适合多模态模型自己出图。'
+    };
+    hint.innerText = map[imgApiModeDraft] || map.auto;
+}
+function setImgApiSize(s) { imgApiSizeDraft = s; paintImgSizeButtons(); }
+function paintImgSizeButtons() {
+    document.querySelectorAll('#ig-size-seg .ig-seg-btn').forEach(b => b.classList.toggle('on', b.dataset.size === imgApiSizeDraft));
+}
+
+function saveImgApiConfig() {
+    const url = document.getElementById('ig-url').value.trim();
+    const key = document.getElementById('ig-key').value.trim();
+    const model = document.getElementById('ig-model').value.trim();
+    if (!url || !model) { alert('生图 URL 和模型名称不能为空'); return; }
+    localStorage.setItem(IMG_API_LS_KEY, JSON.stringify({
+        url: url, key: key, model: model,
+        mode: imgApiModeDraft, size: imgApiSizeDraft
+    }));
+    refreshImgApiStatusText();
+    showImgToast('生图接口已保存');
+    closeScreen('imgapi-screen');
+}
+
+/* ---- 请求层 ---- */
+function normalizeImgBase(url) {
+    let u = (url || '').trim().replace(/\/+$/, '');
+    u = u.replace(/\/(images\/(generations|edits)|chat\/completions)$/i, '');
+    return u;
+}
+function imgEndpoint(base, kind) {
+    const u = normalizeImgBase(base);
+    if (!u) return '';
+    if (kind === 'chat') return u + '/chat/completions';
+    return u + '/images/' + kind;
+}
+function dataUrlToBlob(dataUrl) {
+    const parts = String(dataUrl).split(',');
+    const head = parts[0] || '';
+    const b64 = parts[1] || '';
+    const mime = (head.match(/:(.*?);/) || [])[1] || 'image/jpeg';
+    const bin = atob(b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+}
+function extractImagePayload(json) {
+    const out = [];
+    const push = (v) => {
+        if (!v) return;
+        if (typeof v === 'string') { out.push(v); return; }
+        if (typeof v === 'object') {
+            if (v.b64_json) out.push('b64:' + v.b64_json);
+            else if (v.url) out.push(v.url);
+            else if (v.image_url && typeof v.image_url === 'string') out.push(v.image_url);
+        }
+    };
+    const buckets = [json && json.data, json && json.images, json && json.output, json && json.artifacts, json && json.result];
+    buckets.forEach(b => {
+        if (Array.isArray(b)) b.forEach(push);
+        else if (b && typeof b === 'object') {
+            if (Array.isArray(b.data)) b.data.forEach(push);
+            if (Array.isArray(b.images)) b.images.forEach(push);
+            if (b.b64_json || b.url) push(b);
+        }
+    });
+    if (!out.length && json && json.choices) {
+        const content = json.choices[0] && json.choices[0].message ? json.choices[0].message.content : '';
+        const txt = typeof content === 'string' ? content : (Array.isArray(content) ? content.map(p => (p && p.text) || '').join('') : '');
+        const md = txt.match(/!\[[^\]]*\]\((https?:\/\/[^\s)]+|data:image\/[^)\s]+)\)/);
+        if (md) out.push(md[1]);
+        else {
+            const b64m = txt.match(/data:image\/[a-z+]+;base64,[A-Za-z0-9+/=]+/);
+            if (b64m) out.push(b64m[0]);
+            else {
+                const raw = txt.match(/https?:\/\/[^\s"')\]]+/);
+                if (raw) out.push(raw[0]);
+            }
+        }
+        if (!out.length) {
+            const inline = txt.match(/"b64_json"\s*:\s*"([^"]+)"/);
+            if (inline) out.push('b64:' + inline[1]);
+        }
+    }
+    return out;
+}
+async function imageRefToDataUrl(src) {
+    if (!src) return '';
+    if (src.indexOf('data:') === 0) return src;
+    if (src.indexOf('b64:') === 0) return 'data:image/png;base64,' + src.slice(4);
+    try {
+        const r = await fetch(src, { mode: 'cors' });
+        if (!r.ok) throw new Error('http ' + r.status);
+        const b = await r.blob();
+        return await new Promise(resolve => {
+            const fr = new FileReader();
+            fr.onload = () => resolve(fr.result);
+            fr.readAsDataURL(b);
+        });
+    } catch (e) {
+        return src;
+    }
+}
+async function requestImageGeneration(opts) {
+    const cfg = getImgApiConfig();
+    if (!cfg) throw new Error('还没有配置生图接口');
+    const prompt = (opts && opts.prompt) || '';
+    const negative = (opts && opts.negative) || '';
+    const refs = ((opts && opts.refs) || []).filter(Boolean).slice(0, 4);
+    const size = (opts && opts.size) || cfg.size || '1024x1024';
+    let mode = cfg.mode || 'auto';
+    if (mode === 'auto') mode = refs.length ? 'edit' : 't2i';
+    if (mode === 'edit' && !refs.length) mode = 't2i';
+
+    const headers = { 'Authorization': 'Bearer ' + cfg.key };
+    let res = null, json = null;
+
+    if (mode === 'chat') {
+        const content = [{ type: 'text', text: prompt }];
+        refs.forEach(r => content.push({ type: 'image_url', image_url: { url: r } }));
+        res = await fetch(imgEndpoint(cfg.url, 'chat'), {
+            method: 'POST',
+            headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
+            body: JSON.stringify({ model: cfg.model, messages: [{ role: 'user', content: content }] })
+        });
+        json = await res.json().catch(() => null);
+    } else if (mode === 'edit') {
+        const fd = new FormData();
+        fd.append('model', cfg.model);
+        fd.append('prompt', prompt);
+        if (negative) fd.append('negative_prompt', negative);
+        fd.append('n', '1');
+        fd.append('size', size);
+        refs.forEach((r, i) => {
+            try { fd.append('image', dataUrlToBlob(r), 'ref' + i + '.jpg'); } catch (e) {}
+        });
+        res = await fetch(imgEndpoint(cfg.url, 'edits'), { method: 'POST', headers: headers, body: fd });
+        json = await res.json().catch(() => null);
+    } else {
+        const body = { model: cfg.model, prompt: prompt, n: 1, size: size, response_format: 'b64_json' };
+        if (negative) body.negative_prompt = negative;
+        res = await fetch(imgEndpoint(cfg.url, 'generations'), {
+            method: 'POST',
+            headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
+            body: JSON.stringify(body)
+        });
+        json = await res.json().catch(() => null);
+    }
+
+    if (!res || !res.ok) {
+        let msg = 'HTTP ' + (res ? res.status : '?');
+        if (json) msg = (json.error && (json.error.message || json.error.code)) || json.message || json.msg || msg;
+        throw new Error(msg);
+    }
+    const payloads = extractImagePayload(json);
+    if (!payloads.length) throw new Error('接口没有返回图片数据');
+    return await imageRefToDataUrl(payloads[0]);
+}
+
+async function testImgApi(btn) {
+    const url = document.getElementById('ig-url').value.trim();
+    const key = document.getElementById('ig-key').value.trim();
+    const model = document.getElementById('ig-model').value.trim();
+    if (!url || !model) { alert('先填 URL 和模型名称'); return; }
+    localStorage.setItem(IMG_API_LS_KEY, JSON.stringify({ url: url, key: key, model: model, mode: imgApiModeDraft, size: imgApiSizeDraft }));
+    refreshImgApiStatusText();
+    const orig = btn.innerText;
+    btn.innerText = '出图中…';
+    btn.disabled = true;
+    try {
+        const dataUrl = await requestImageGeneration({ prompt: '一张桌面上的红苹果，白天自然光，手机随手拍', negative: IMG_NEG_DEFAULT });
+        const preview = document.getElementById('ig-preview');
+        preview.style.display = 'block';
+        document.getElementById('ig-preview-img').src = dataUrl;
+        preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        showImgToast('出图成功');
+    } catch (e) {
+        alert('出图失败：' + (e && e.message ? e.message : e));
+    } finally {
+        btn.innerText = orig;
+        btn.disabled = false;
+    }
+}
+
+/* ---- 锁脸照片 ---- */
+function imgFaceListKey(kind) { return 'img_face_' + kind + '_' + (currentChatCharId || 'default'); }
+function getImgFaceKeys(kind) { return safeParseJSON(localStorage.getItem(imgFaceListKey(kind)), []) || []; }
+async function getImgFaceImages(kind) {
+    const keys = getImgFaceKeys(kind);
+    const out = [];
+    for (let i = 0; i < keys.length; i++) {
+        const v = await getImageFromDB(keys[i]);
+        if (v) out.push(v);
+    }
+    return out;
+}
+async function addImgFace(kind, dataUrl) {
+    const keys = getImgFaceKeys(kind);
+    const key = 'imgface_' + kind + '_' + (currentChatCharId || 'default') + '_' + Date.now();
+    await saveImageToDB(key, dataUrl);
+    keys.push(key);
+    while (keys.length > 3) {
+        const drop = keys.shift();
+        try { await deleteImageFromDB(drop); } catch (e) {}
+    }
+    localStorage.setItem(imgFaceListKey(kind), JSON.stringify(keys));
+}
+async function removeImgFace(kind, idx) {
+    const keys = getImgFaceKeys(kind);
+    if (idx < 0 || idx >= keys.length) return;
+    const key = keys.splice(idx, 1)[0];
+    localStorage.setItem(imgFaceListKey(kind), JSON.stringify(keys));
+    try { await deleteImageFromDB(key); } catch (e) {}
+}
+
+/* ---- 提示词 ---- */
+function imgPromptKey() { return 'img_prompt_' + (currentChatCharId || 'default'); }
+function getImgPromptCfg() {
+    const c = safeParseJSON(localStorage.getItem(imgPromptKey()), null) || {};
+    return { positive: String(c.positive || ''), negative: String(c.negative || '') };
+}
+
+/* ---- 角色发图弹窗 ---- */
+async function openCharImgModal() {
+    if (!currentChatCharId) { alert('请先进入和角色的单聊'); return; }
+    document.getElementById('char-img-modal').classList.add('active');
+    await renderCharImgModal();
+}
+function closeCharImgModal() { document.getElementById('char-img-modal').classList.remove('active'); }
+async function renderCharImgModal() {
+    const ok = imgApiConfigured();
+    document.getElementById('cim-api-dot').classList.toggle('on', ok);
+    document.getElementById('cim-api-text').innerText = ok ? ('生图接口已连接 · ' + getImgApiConfig().model) : '还没配置生图接口';
+    const kinds = ['char', 'user'];
+    for (let i = 0; i < kinds.length; i++) {
+        const kind = kinds[i];
+        const wrap = document.getElementById(kind === 'char' ? 'cim-faces-char' : 'cim-faces-user');
+        const countEl = document.getElementById(kind === 'char' ? 'cim-char-count' : 'cim-user-count');
+        const imgs = await getImgFaceImages(kind);
+        wrap.innerHTML = '';
+        countEl.innerText = imgs.length + '/3';
+        imgs.forEach((src, idx) => {
+            const d = document.createElement('div');
+            d.className = 'cim-face has-img';
+            d.style.backgroundImage = 'url(' + src + ')';
+            const del = document.createElement('span');
+            del.className = 'cim-del';
+            del.innerText = '×';
+            d.appendChild(del);
+            d.onclick = async () => {
+                await removeImgFace(kind, idx);
+                await renderCharImgModal();
+            };
+            wrap.appendChild(d);
+        });
+        if (imgs.length < 3) {
+            const add = document.createElement('div');
+            add.className = 'cim-face';
+            add.innerText = '＋';
+            add.onclick = () => {
+                imgFaceUploadKind = kind;
+                document.getElementById('cim-face-upload').click();
+            };
+            wrap.appendChild(add);
+        }
+    }
+    const p = getImgPromptCfg();
+    document.getElementById('cim-pos').value = p.positive;
+    document.getElementById('cim-neg').value = p.negative;
+}
+async function saveCharImgSettings() {
+    const positive = document.getElementById('cim-pos').value.trim();
+    const negative = document.getElementById('cim-neg').value.trim();
+    localStorage.setItem(imgPromptKey(), JSON.stringify({ positive: positive, negative: negative }));
+    showImgToast('已保存');
+    closeCharImgModal();
+}
+
+/* ---- 手动让角色拍一张 ---- */
+function openImgShotModal() {
+    if (!currentChatCharId) { alert('请先进入和角色的单聊'); return; }
+    if (!imgApiConfigured()) {
+        if (confirm('还没有配置生图接口，现在去配置？')) openImgApiScreen();
+        return;
+    }
+    imgShotTypeDraft = '自拍';
+    paintImgShotTypes();
+    document.getElementById('img-shot-scene').value = '';
+    document.getElementById('img-shot-modal').classList.add('active');
+}
+function closeImgShotModal() { document.getElementById('img-shot-modal').classList.remove('active'); }
+function setImgShotType(t) { imgShotTypeDraft = t; paintImgShotTypes(); }
+function paintImgShotTypes() {
+    document.querySelectorAll('#img-shot-type-seg .ig-seg-btn').forEach(b => b.classList.toggle('on', b.dataset.type === imgShotTypeDraft));
+}
+function runImgShot() {
+    const scene = document.getElementById('img-shot-scene').value.trim();
+    closeImgShotModal();
+    generateAndSendCharImage(imgShotTypeDraft, scene, {});
+}
+
+/* ---- 文案与出图 ---- */
+const IMG_SHOT_TYPE_TEXT = {
+    '自拍': '自拍：角色举着手机用前置镜头拍自己，手臂可能入镜，镜头离脸近，轻微广角，室内或室外自然光',
+    '他拍': '他拍：由别人用手机替角色拍，半身或全身，站在真实环境里，随意的抓拍感',
+    '日常': '日常：记录角色此刻正在做的事，生活随手拍，环境占画面一半以上，可能侧脸或背影',
+    '随手拍': '随手拍：角色对着眼前的东西拍一张，桌面、窗外、食物或街景，人不一定入镜'
+};
+function buildCharImagePrompt(type, scene) {
+    const char = contacts.find(c => c.id === currentChatCharId);
+    const charName = char ? (char.remark || char.name || '') : '';
+    const bio = char ? String(char.bio || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 220) : '';
+    const typeKey = IMG_SHOT_TYPE_TEXT[type] ? type : '日常';
+    const who = char ? ('画面中的人是「' + charName + '」，' + (char.gender ? char.gender + '，' : '') + (char.identity ? char.identity + '，' : '') + (bio || '')) : '';
+    const lines = [IMG_SHOT_TYPE_TEXT[typeKey]];
+    if (scene) lines.push('这一张拍的是：' + scene);
+    if (who) lines.push(who);
+    const face = [];
+    if (getImgFaceKeys('char').length) face.push('参考图里是同一个人的脸，五官、脸型、发型必须保持一致，不能换脸');
+    if (getImgFaceKeys('user').length) face.push('如果画面里另一个人是我，那张脸也要和参考图一致');
+    if (face.length) lines.push(face.join('；'));
+    const cfgp = getImgPromptCfg();
+    lines.push('风格：' + ((cfgp.positive || '').trim() || IMG_POS_DEFAULT));
+    lines.push('竖向构图，像手机相册里的真实照片，不要文字、水印、边框');
+    return lines.join('\n');
+}
+
+function showImgToast(text, ms) {
+    let t = document.getElementById('img-toast');
+    if (!t) {
+        t = document.createElement('div');
+        t.id = 'img-toast';
+        document.body.appendChild(t);
+    }
+    t.innerText = text;
+    t.classList.add('on');
+    clearTimeout(window.__imgToastTimer);
+    window.__imgToastTimer = setTimeout(() => t.classList.remove('on'), ms || 2400);
+}
+
+async function generateAndSendCharImage(type, scene, opts) {
+    const options = opts || {};
+    const charId = options.charId || currentChatCharId;
+    if (!charId) { if (!options.silent) alert('请先进入和角色的单聊'); return null; }
+    if (!imgApiConfigured()) {
+        if (!options.silent) alert('还没有配置生图接口：设置 → 生图接口');
+        return null;
+    }
+    const cfgp = getImgPromptCfg();
+    const prompt = buildCharImagePrompt(type, scene);
+    const negative = (cfgp.negative || '').trim() || IMG_NEG_DEFAULT;
+    showImgToast('正在生成照片…', 90000);
+    try {
+        const refs = (await getImgFaceImages('char')).concat(await getImgFaceImages('user'));
+        const raw = await requestImageGeneration({ prompt: prompt, negative: negative, refs: refs });
+        let dataUrl = raw;
+        if (raw && raw.indexOf('data:') === 0) {
+            try { dataUrl = await new Promise(resolve => compressImage(raw, 1280, resolve, 0.9)); }
+            catch (e) { dataUrl = raw; }
+        }
+        await pushCharImageToChat(dataUrl, charId);
+        showImgToast('照片已发送', 1600);
+        return dataUrl;
+    } catch (e) {
+        console.warn('生图失败', e);
+        showImgToast('生图失败：' + ((e && e.message) ? e.message : e), 3600);
+        return null;
+    }
+}
+
+async function pushCharImageToChat(dataUrl, charId) {
+    const msgId = Date.now().toString() + Math.floor(Math.random() * 1000);
+    const msgTime = Date.now();
+    const container = document.getElementById('chat-container');
+    const lastRow = container ? container.querySelector('.chat-msg-row:last-child') : null;
+    if (!lastRow || (msgTime - parseInt(lastRow.dataset.time || 0) > 300000)) {
+        appendTimeDivider(msgTime, 'chat-container');
+    }
+    await renderChatMessage('[图片]', false, true, dataUrl, 'image', null, '', msgId, 'chat-container', msgTime);
+    const newRow = document.querySelector('.chat-msg-row[data-msg-id="' + msgId + '"]');
+    if (newRow) newRow.dataset.time = msgTime;
+    const history = await getChatHistory(charId);
+    history.push({ id: msgId, type: 'image', text: '[图片]', image: dataUrl, isSelf: false, time: msgTime });
+    await saveChatHistory(charId, history);
+}
+
+/* 上传锁脸照片 */
+document.getElementById('cim-face-upload').addEventListener('change', function () {
+    const file = this.files && this.files[0];
+    this.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+        compressImage(ev.target.result, 900, async function (small) {
+            await addImgFace(imgFaceUploadKind, small);
+            await renderCharImgModal();
+        });
+    };
+    reader.readAsDataURL(file);
+});
+
+/* 点遮罩关闭 */
+document.getElementById('char-img-modal').addEventListener('click', function (e) {
+    if (e.target === this) closeCharImgModal();
+});
+document.getElementById('img-shot-modal').addEventListener('click', function (e) {
+    if (e.target === this) closeImgShotModal();
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+    refreshImgApiStatusText();
+});
+</script>
+
 </body>
 </html>
