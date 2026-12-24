@@ -4415,7 +4415,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.54</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.55</div>
         </div>
     </div>
 
@@ -4433,9 +4433,20 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.54 · 共 64 次改动</div>
+        <div class="chg-sub">v2.1 → v3.55 · 共 65 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.55</span></div>
+            <div class="chg-name">重发不再乱烧额度：只在「根本没到模型」时才换路</div>
+            <ul class="chg-notes">
+                    <li>先说清成本：正常情况下一条消息只发 1 次请求，成功了就停，四条路一个都不会触发，不多花一分额度</li>
+                    <li>原因：上一版只要断线就换路重发，可有些断线其实是「站子已经在生成、只是返回路上断了」，那一次本来就会计费，再重发就是双份</li>
+                    <li>改法：按断得多快来判断——4 秒内就断的（预检被拦、连接被拒、DNS 失败）说明请求没碰到模型，重发不花钱，可以放心换路</li>
+                    <li>改法：断得久的、或者等到超时的，一律不再自动重发，直接告诉你「这次可能已经发过去了，点一次再试」；一条消息最多发 5 次封顶</li>
+                    <li>实测：正常请求 1 次就成功（无额外请求）；模拟预检被拦（秒断）第 2 次成功；模拟「发了 6 秒才断」时只发 1 次就停下并给出提示，没有多余的请求</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.54</span></div>
             <div class="chg-name">发图不再必失败 + 回复不再等到天荒地老</div>
@@ -11100,13 +11111,15 @@
         let attempt = 0;
         const leftMs = function () { return budget - (Date.now() - tStart); };
         const hasVision = JSON.stringify((payload && payload.messages) || []).indexOf('image_url') >= 0;
+        const MAX_TRIES = 5;                       // 一条消息最多发 5 次，防止意外连环重发烧额度
+        const FAST_FAIL_MS = 4000;                 // 4 秒内就断＝根本没碰到模型，重发不花钱
         if (!urls.length) {
             const er = new Error('接口地址格式不对'); er.kind = 'network'; throw er;
         }
 
         const onceFetch = async function (url, body, mode) {
             const remain = leftMs();
-            if (remain < 4000) {
+            if (remain < 4000 || attempt >= MAX_TRIES) {
                 const eb = new Error('等太久了，先停下');
                 eb.kind = 'budget'; throw eb;
             }
@@ -11149,6 +11162,9 @@
                 const err = new Error((e && e.message) || 'Load failed');
                 err.kind = aborted ? 'timeout' : 'network';
                 err.raw = e; err.ms = Date.now() - t0;
+                /* 断得太快＝请求没到模型；断了很久＝站子可能已经生成并开始算钱，不能再重发 */
+                err.fastFail = err.ms <= FAST_FAIL_MS;
+                if (!err.fastFail) err.maybeBilled = true;
                 throw err;
             } finally { a.clear(); }
         };
@@ -11165,12 +11181,21 @@
                 catch (e) {
                     errs.push(e);
                     if (e.kind === 'http') { if (isConfigError(e)) throw e; continue; }
-                    /* 网络层被掐断了：先绕开预检，再换 XHR（只在这一个地址上试，避免重复发太多遍） */
+                    if (e.maybeBilled) throw e;   // 已经发出去很久了，可能在生成，不再重发
+                    /* 秒断＝被预检/拦截掐掉，没到模型：先绕开预检，再换 XHR */
                     try { return await onceFetch(u, body, 'simple'); }
-                    catch (e2) { errs.push(e2); if (isConfigError(e2)) throw e2; }
-                    if (leftMs() < 6000) break;
+                    catch (e2) { errs.push(e2); if (isConfigError(e2)) throw e2; if (e2.maybeBilled) throw e2; }
+                    if (leftMs() < 6000 || attempt >= MAX_TRIES) break;
+                    const tx = Date.now();
                     try { return await llmXhr(u, body, key, Math.max(7000, Math.min(retryTimeout, leftMs()))); }
-                    catch (e3) { errs.push(e3); if (isConfigError(e3)) throw e3; }
+                    catch (e3) {
+                        e3.ms = Date.now() - tx;
+                        e3.fastFail = e3.ms <= FAST_FAIL_MS;
+                        if (!e3.fastFail) e3.maybeBilled = true;
+                        errs.push(e3);
+                        if (isConfigError(e3)) throw e3;
+                        if (e3.maybeBilled) throw e3;
+                    }
                 }
             }
             const httpErr = errs.filter(function (x) { return x && x.kind === 'http'; }).pop();
@@ -11185,12 +11210,13 @@
         } catch (e1) {
             const visionRetryCodes = e1.kind === 'http' && (e1.status === 400 || e1.status === 409 || e1.status === 413 || e1.status === 415 || e1.status === 422 || e1.status === 429 || e1.status >= 500);
             if (e1.kind === 'budget') throw e1;
+            if (e1.maybeBilled) throw e1;
             if (hasVision && visionRetryCodes) {
                 const rv = await runRound(Object.assign({}, payload, { messages: stripVisionFromMessages(payload.messages) }));
                 rv.droppedVision = true; rv.droppedReason = 'server'; rv.firstHttp = e1.status;
                 return rv;
             }
-            if (hasVision) {
+            if (hasVision && e1.fastFail) {          // 只有「请求压根没到模型」才值得去掉图再试一次
                 try {
                     const r = await runRound(Object.assign({}, payload, { messages: stripVisionFromMessages(payload.messages) }));
                     r.droppedVision = true;
@@ -11228,8 +11254,11 @@
             }
             return t;
         }
+        if (e && e.maybeBilled) {
+            return '请求已经发到站子那边了，但没等到它把话说完，连接就断了（模型读图时最常见）。\n\n为避免同一条消息重复扣额度，这一版不再自动重发——你再点一次发送/回复键就会重新请求一次。\n\n已经等了 ' + Math.round((e.ms || 0) / 1000) + ' 秒。';
+        }
         if (e && e.kind === 'timeout') {
-            return '等了 90 秒没有回应：这个站太慢，或者网络在半路断了。\n\n换一个响应快的站，或者到信号好一点的地方再试。';
+            return '等了太久没有回应：这个站太慢，或者网络在半路断了。\n\n换一个响应快的站，或者到信号好一点的地方再试。';
         }
         if (pageProto === 'https:' && apiProto === 'http:') {
             return '接口是 http 开头的，但 App 现在是 https 打开的，浏览器会直接拦掉这种请求（混合内容），所以一定失败。\n\n把接口地址换成 https 的就能通。';
@@ -11237,7 +11266,7 @@
         if (!apiProto) {
             return '接口地址格式不对：要以 http:// 或 https:// 开头，一般填到 /v1 这一层。';
         }
-        return '网络层就断了，跟 Key、模型名没关系：可能是这个站不允许当前页面跨域访问，也可能请求发出去后连接被中断（图片太大最常见）。\n\n当前页面：' + location.origin + '\n接口地址：' + String(cfg && cfg.url || '') + '\n\n已经自动重试过两次（含去掉图片重发），你可以先点设置里的「测试连接」看是哪一步断的。';
+        return '网络层就断了，跟 Key、模型名没关系：可能是这个站不允许当前页面跨域访问，也可能是连接被中途掐掉。\n\n当前页面：' + location.origin + '\n接口地址：' + String(cfg && cfg.url || '') + '\n\n已经自动换路试过（没成功才会报错，成功的那一次不会再发），你可以先点设置里的「测试连接」看是哪一步断的。';
     }
 
     function compressImage(base64, maxWidth, callback, quality) {
