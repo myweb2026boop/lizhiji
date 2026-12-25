@@ -4388,6 +4388,12 @@
             <div id="ringtone-play-btn" style="display:none; cursor:pointer; padding:5px; margin-right:4px;" onclick="event.stopPropagation(); playRingtone()" data-inspector-id="html:3b8ecc51:265"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:#7d6f64;" data-inspector-id="html:3b8ecc51:266"><path d="M8 5v14l11-7z" data-inspector-id="html:3b8ecc51:267"/></svg></div>
             <div class="st-arrow" onclick="document.getElementById('ringtone-upload').click()" data-inspector-id="html:3b8ecc51:268"></div>
         </div>
+        <div class="st-row" onclick="toggleAutoReq()">
+            <div class="st-ico"><svg viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></div>
+            <div class="st-text"><div class="st-title">自动请求</div><div class="st-desc">关掉后只有你点发送/回复才会请求模型</div></div>
+            <div class="set-status" id="auto-req-status">已关闭</div>
+            <div class="st-arrow"></div>
+        </div>
         <div class="st-row" onclick="openBgAliveModal()">
             <div class="st-ico"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
             <div class="st-text"><div class="st-title">后台保活与通知</div><div class="st-desc">切出去也能收到角色的消息弹窗</div></div>
@@ -4415,7 +4421,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.55</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.56</div>
         </div>
     </div>
 
@@ -4433,9 +4439,20 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.55 · 共 65 次改动</div>
+        <div class="chg-sub">v2.1 → v3.56 · 共 66 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.56</span></div>
+            <div class="chg-name">自动请求全关：只有你点发送/回复，才会花额度</div>
+            <ul class="chg-notes">
+                    <li>原因：后台还有几处会自己发请求——自动记忆总结、通话结束写记忆、切回前台补一次回复、以及失败后的换路重发，这些都会在你没点的情况下扣额度</li>
+                    <li>改法：新增「自动请求」总开关（设置 → 连接），默认关闭；关闭时以上后台请求全部不执行，一轮对话只发 1 次，失败直接告诉你原因，不偷偷重发</li>
+                    <li>改法：严格模式下唯一例外是「地址不存在（404/405）」——这种错误不会生成任何内容，只会换到正确的接口地址，再试一次</li>
+                    <li>改法：需要自动兜底时自己打开这个开关，四条路兜底、去图重发、后台补发才会恢复</li>
+                    <li>实测：关掉后正常一轮只有 1 次请求；模拟秒断时也是 1 次、直接报错；打开后恢复「秒断换路成功」的表现</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.55</span></div>
             <div class="chg-name">重发不再乱烧额度：只在「根本没到模型」时才换路</div>
@@ -9176,6 +9193,7 @@
         const bgState = localStorage.getItem('settings_bg_keepalive') === 'true';
         document.getElementById('toggle-bg-keepalive')?.classList.toggle('on', bgState);
         try { if (typeof refreshBgAliveUi === 'function') refreshBgAliveUi(); } catch (e) {}
+        try { if (typeof refreshAutoReqUi === 'function') refreshAutoReqUi(); } catch (e) {}
         const apiConf = safeParseJSON(localStorage.getItem('settings_api_config'), null);
         const apiStatusEl = document.getElementById('api-status-text');
         if (apiConf && apiConf.model) { apiStatusEl.innerText = '已连接'; apiStatusEl.classList.add('online'); } else { apiStatusEl.innerText = '未连接'; apiStatusEl.classList.remove('online'); }
@@ -11111,7 +11129,8 @@
         let attempt = 0;
         const leftMs = function () { return budget - (Date.now() - tStart); };
         const hasVision = JSON.stringify((payload && payload.messages) || []).indexOf('image_url') >= 0;
-        const MAX_TRIES = 5;                       // 一条消息最多发 5 次，防止意外连环重发烧额度
+        const strict = !autoReqOn();               // 自动请求关闭＝这一轮只发一次，失败就报错
+        const MAX_TRIES = strict ? 1 : 5;          // 一条消息最多发 5 次，防止意外连环重发烧额度
         const FAST_FAIL_MS = 4000;                 // 4 秒内就断＝根本没碰到模型，重发不花钱
         if (!urls.length) {
             const er = new Error('接口地址格式不对'); er.kind = 'network'; throw er;
@@ -11180,7 +11199,13 @@
                 try { return await onceFetch(u, body, 'json'); }
                 catch (e) {
                     errs.push(e);
-                    if (e.kind === 'http') { if (isConfigError(e)) throw e; continue; }
+                    if (e.kind === 'http') {
+                        if (isConfigError(e)) throw e;
+                        /* 严格模式只在「地址不存在」这种不生成内容的错误上换地址 */
+                        if (strict && e.status !== 404 && e.status !== 405) throw e;
+                        continue;
+                    }
+                    if (strict) { e.strictMode = true; throw e; }   // 严格模式：网络层断了就报错，不再换路重发
                     if (e.maybeBilled) throw e;   // 已经发出去很久了，可能在生成，不再重发
                     /* 秒断＝被预检/拦截掐掉，没到模型：先绕开预检，再换 XHR */
                     try { return await onceFetch(u, body, 'simple'); }
@@ -11210,6 +11235,7 @@
         } catch (e1) {
             const visionRetryCodes = e1.kind === 'http' && (e1.status === 400 || e1.status === 409 || e1.status === 413 || e1.status === 415 || e1.status === 422 || e1.status === 429 || e1.status >= 500);
             if (e1.kind === 'budget') throw e1;
+            if (strict) { e1.strictMode = true; throw e1; }   // 严格模式：一次都不重发
             if (e1.maybeBilled) throw e1;
             if (hasVision && visionRetryCodes) {
                 const rv = await runRound(Object.assign({}, payload, { messages: stripVisionFromMessages(payload.messages) }));
@@ -11254,6 +11280,9 @@
             }
             return t;
         }
+        if (e && e.strictMode) {
+            return '请求发出去了，但没接到回应（' + ((e && e.kind === 'http') ? ('HTTP ' + e.status) : '连接断开') + '）。\n\n「自动请求」现在关着，这一轮只发了这 1 次、没有偷偷重发，所以不会多扣额度。\n\n再点一次发送/回复键就会重新请求。';
+        }
         if (e && e.maybeBilled) {
             return '请求已经发到站子那边了，但没等到它把话说完，连接就断了（模型读图时最常见）。\n\n为避免同一条消息重复扣额度，这一版不再自动重发——你再点一次发送/回复键就会重新请求一次。\n\n已经等了 ' + Math.round((e.ms || 0) / 1000) + ' 秒。';
         }
@@ -11266,7 +11295,7 @@
         if (!apiProto) {
             return '接口地址格式不对：要以 http:// 或 https:// 开头，一般填到 /v1 这一层。';
         }
-        return '网络层就断了，跟 Key、模型名没关系：可能是这个站不允许当前页面跨域访问，也可能是连接被中途掐掉。\n\n当前页面：' + location.origin + '\n接口地址：' + String(cfg && cfg.url || '') + '\n\n已经自动换路试过（没成功才会报错，成功的那一次不会再发），你可以先点设置里的「测试连接」看是哪一步断的。';
+        return '网络层就断了，跟 Key、模型名没关系：可能是这个站不允许当前页面跨域访问，也可能是连接被中途掐掉。' + (autoReqOn() ? '\n\n已经自动换路试过（成功的那次不会再发）。' : '\n\n「自动请求」现在关着，所以这一轮只发了 1 次、没有任何额外请求；想让它自动换路重试，去 设置 → 自动请求 打开。') + '\n\n当前页面：' + location.origin + '\n接口地址：' + String(cfg && cfg.url || '') + '\n\n你可以先点设置里的「测试连接」看是哪一步断的。';
     }
 
     function compressImage(base64, maxWidth, callback, quality) {
@@ -12940,6 +12969,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
     }
 
     async function summarizeCallMemory(charId) {
+        if (!autoReqOn()) return;                 // 自动请求关闭时，不做通话后台记忆
         const configStr = localStorage.getItem('settings_api_config'); 
         if (!configStr) return;
         const config = safeParseJSON(configStr, null);
@@ -23124,6 +23154,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
     }
 
     async function checkAutoMemorySummary() {
+        if (!autoReqOn()) return;                 // 自动请求关闭时，不做后台记忆总结
         if (!currentChatCharId) return;
         const autoCountStr = localStorage.getItem(`memory_auto_count_${currentChatCharId}`);
         if (!autoCountStr) return;
@@ -27284,6 +27315,21 @@ let bgReplyStartedAt = 0;
 let bgSwPromise = null;
 
 function bgAliveOn() { return localStorage.getItem(BG_ALIVE_KEY) === 'true'; }
+/* 「自动请求」总开关：默认关闭——除了你自己点发送/回复，App 不发任何 API 请求 */
+function autoReqOn() { return localStorage.getItem('lzj_auto_request') === 'true'; }
+function refreshAutoReqUi() {
+    const st = document.getElementById('auto-req-status');
+    if (st) st.innerText = autoReqOn() ? '已开启' : '已关闭';
+}
+function toggleAutoReq() {
+    const next = !autoReqOn();
+    try { localStorage.setItem('lzj_auto_request', next ? 'true' : 'false'); } catch (e) {}
+    refreshAutoReqUi();
+    if (typeof showImgToast === 'function') {
+        showImgToast(next ? '自动请求已开启：换路重发、后台补发会重新生效'
+                          : '自动请求已关闭：只有你点了发送/回复才会请求');
+    }
+}
 function bgIsStandalone() {
     try {
         return window.navigator.standalone === true ||
@@ -27480,6 +27526,7 @@ async function bgResumeFromBackground() {
         const raw = localStorage.getItem(BG_PENDING_KEY);
         pending = raw ? JSON.parse(raw) : null;
     } catch (e) {}
+    if (!autoReqOn()) { try { localStorage.removeItem(BG_PENDING_KEY); } catch (e) {} return; }
     if (!bgAliveOn()) return;
     const away = hiddenAt ? (Date.now() - hiddenAt) : 0;
     if (!pending || !pending.charId) return;
