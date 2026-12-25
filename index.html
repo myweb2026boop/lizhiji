@@ -4421,7 +4421,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.57</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.58</div>
         </div>
     </div>
 
@@ -4439,9 +4439,20 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.57 · 共 67 次改动</div>
+        <div class="chg-sub">v2.1 → v3.58 · 共 68 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.58</span></div>
+            <div class="chg-name">导入人设文件后，名字/性别/年龄/身份自动填好</div>
+            <ul class="chg-notes">
+                    <li>原因：以前上传 docx 只把全文塞进【生平】，上面的名字、网名、性别、年龄、身份还得自己一个个抄</li>
+                    <li>改法：解析完文件先读正文，按「姓名：」「网名：」「性别：」「年龄：」「身份 / 定位 / 职业 / 组合：」这些写法把值认出来，自动填进对应的框</li>
+                    <li>改法：某个框里已经有内容就不覆盖，只补空着的那几项；年龄只取数字（「20（韩国年龄22）」会取 20）</li>
+                    <li>改法：没有标签时退一步认标题行（「李智焕 人物设定」取名字）和「XX岁」的写法；认不出来的字段不乱填</li>
+                    <li>实测：导入一份带【基础信息】的人设 docx，名字=李智焕、性别=男、年龄=20 自动填上，生平保持原文</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.57</span></div>
             <div class="chg-name">记忆不跟着关：自动记忆总结、通话记忆照常写</div>
@@ -10436,10 +10447,75 @@
         renderRelationTags(); closeRelationModal();
     }
 
+    /* 从人设文本里认出姓名/网名/性别/年龄/身份，自动填进上面的输入框（只填空着的，不覆盖你改过的内容） */
+    function autofillPersonaFields(rawText) {
+        const text = String(rawText || '').replace(/\r/g, '');
+        const filled = [];
+        const grab = function (res) {
+            for (let i = 0; i < res.length; i++) {
+                const m = text.match(res[i]);
+                if (m) {
+                    const v = String(m[1] || '').replace(/[\s　]+/g, ' ').replace(/^[·\-—:：]+|[·\-—:：，,。．]+$/g, '').trim();
+                    if (v) return v;
+                }
+            }
+            return '';
+        };
+        const put = function (id, val, label) {
+            if (!val) return;
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (el.value && el.value.trim()) return;   // 已经有内容就不动
+            el.value = val;
+            filled.push(label);
+        };
+
+        // 名字：先找「姓名：」「名字：」，再退一步用标题行
+        let name = grab([/(?:姓名|名字)\s*[:：]\s*([^\n]{1,24})/, /名字\s*[：:]?\s*([^\n]{1,24})/]);
+        if (!name) {
+            const firstLine = (text.split('\n').map(function (x) { return x.trim(); }).filter(Boolean)[0] || '');
+            const m2 = firstLine.match(/^([\u4e00-\u9fa5A-Za-z·]{2,12})(?:\s|的)?(?:人物设定|人设|角色|设定|档案)/);
+            if (m2) name = m2[1];
+        }
+        put('ce-name', name, '名字');
+
+        put('ce-remark', grab([/(?:网名|昵称|艺名|花名)\s*[:：]\s*([^\n]{1,24})/]), '网名');
+
+        let gender = grab([/性别\s*[:：]\s*([^\n，,]{1,6})/]);
+        if (!gender) {
+            if (/\b男\b|男性|(^|[^女])男(?=，|,|\s|$)/.test(text.slice(0, 400))) gender = '男';
+            else if (/女性|女孩子|女生/.test(text.slice(0, 400))) gender = '女';
+        }
+        gender = (gender || '').replace(/^性别\s*[:：]?/, '').trim();
+        put('ce-gender', gender, '性别');
+
+        let age = grab([/年龄\s*[:：]\s*([0-9]{1,3})/, /([0-9]{2})\s*岁/]);
+        if (age) age = (age.match(/[0-9]{1,3}/) || [''])[0];
+        put('ce-age', age, '年龄');
+
+        put('ce-identity', grab([/(?:身份|定位|职业|组合|所属|团体|职位)\s*[:：]\s*([^\n]{1,40})/]), '身份');
+
+        return filled;
+    }
+
     document.getElementById('ce-docx-upload').addEventListener('change', function(e) {
         const file = e.target.files[0]; if (!file) return;
-        const reader = new FileReader(); reader.onload = function(event) { mammoth.extractRawText({arrayBuffer: event.target.result}).then(function(result){ document.getElementById('ce-bio').value = result.value; checkSaveBtnState(); alert("人设文件解析成功！文字已导入下方【生平】框中。"); }).catch(function(err){ alert("文件解析失败：" + err.message); }); };
-        reader.readAsArrayBuffer(file); this.value = ''; 
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            mammoth.extractRawText({arrayBuffer: event.target.result}).then(function(result){
+                const text = result.value || '';
+                document.getElementById('ce-bio').value = text;
+                const filled = autofillPersonaFields(text);
+                checkSaveBtnState();
+                if (typeof twToast === 'function') {
+                    twToast(filled.length ? ('已自动填入：' + filled.join(' / ')) : '文字已导入【生平】');
+                }
+                alert('人设文件解析成功！\n\n文字已导入下方【生平】框。' + (filled.length
+                    ? '\n上面这几项也认出来了，已经自动填好：' + filled.join('、') + '。\n（原来就有内容的那一项没有覆盖，你检查一下再保存。）'
+                    : '\n没能从文件里认出名字/年龄这些字段，你手动补一下上面的框。'));
+            }).catch(function(err){ alert("文件解析失败：" + err.message); });
+        };
+        reader.readAsArrayBuffer(file); this.value = '';
     });
 
     document.getElementById('ce-avatar-upload').addEventListener('change', function(e) {
