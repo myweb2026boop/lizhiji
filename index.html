@@ -1037,8 +1037,8 @@
     .cd-pager::-webkit-scrollbar { display: none; }
     .cd-page { flex: 0 0 100%; width: 100%; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; scroll-snap-align: start; }
     .cd-page-inner { padding: 14px 16px 20px; }
-    .cd-profile-row { display: flex; gap: 12px; justify-content: space-around; align-items: center; padding: 8px 6px 18px; border-bottom: 1px solid #f2f2f4; }
-    .cd-profile-cell { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1 1 0; }
+    .cd-profile-row { display: flex; gap: 28px; justify-content: center; align-items: center; padding: 8px 6px 18px; border-bottom: 1px solid #f2f2f4; }
+    .cd-profile-cell { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 0 0 auto; width: 92px; }
     .cd-profile-cell span { font-size: 10.5px; color: #8e8e93; }
     .cd-settings-list { border: 1px solid #f0f0f0; border-radius: 14px; overflow: hidden; margin-top: 14px; background: #fff; }
     .cd-settings-list .chat-detail-item { padding: 14px 14px; font-size: 14px; }
@@ -4421,7 +4421,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.58</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.59</div>
         </div>
     </div>
 
@@ -4439,9 +4439,19 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.58 · 共 68 次改动</div>
+        <div class="chg-sub">v2.1 → v3.59 · 共 69 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.59</span></div>
+            <div class="chg-name">聊天设置里两个头像靠近一点</div>
+            <ul class="chg-notes">
+                    <li>原因：原来这一行用两端撑开的排法，两个头像被推到弹窗最左右两边，看着像两块分开的东西</li>
+                    <li>改法：改成居中排列、固定间距，两格各自宽度固定，头像和下面的文字一起往中间靠</li>
+                    <li>改法：只动这一行的排布，头像大小、点击换图、下面的设置项都没改</li>
+                    <li>实测：1242 宽弹窗截图下，两个头像间距从原来撑满约 370px 收到 28px，视觉上贴在一起居中</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.58</span></div>
             <div class="chg-name">导入人设文件后，名字/性别/年龄/身份自动填好</div>
