@@ -4390,7 +4390,7 @@
         </div>
         <div class="st-row" onclick="toggleAutoReq()">
             <div class="st-ico"><svg viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></div>
-            <div class="st-text"><div class="st-title">自动请求</div><div class="st-desc">关掉后只有你点发送/回复才会请求模型</div></div>
+            <div class="st-text"><div class="st-title">自动请求</div><div class="st-desc">关掉后只有你点发送/回复才请求；记忆照常写</div></div>
             <div class="set-status" id="auto-req-status">已关闭</div>
             <div class="st-arrow"></div>
         </div>
@@ -4421,7 +4421,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.56</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.57</div>
         </div>
     </div>
 
@@ -4439,9 +4439,20 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.56 · 共 66 次改动</div>
+        <div class="chg-sub">v2.1 → v3.57 · 共 67 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.57</span></div>
+            <div class="chg-name">记忆不跟着关：自动记忆总结、通话记忆照常写</div>
+            <ul class="chg-notes">
+                    <li>原因：上一版把「自动请求」关掉时，连自动记忆总结和通话结束写记忆一起停了，角色会开始忘事</li>
+                    <li>改法：这两项不再受开关控制——聊天攒够条数照常总结、挂了电话照常写记忆</li>
+                    <li>改法：开关现在只管「重发」这一类：换路兜底、去图重发、切回前台补发，仍然默认关闭</li>
+                    <li>改法：设置里那行的说明改成「关掉后只有你点发送/回复才请求；记忆照常写」，免得误会</li>
+                    <li>实测：关闭状态下连聊多轮，记忆总结照常触发并写入；回复请求本身仍只有 1 次</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.56</span></div>
             <div class="chg-name">自动请求全关：只有你点发送/回复，才会花额度</div>
@@ -12969,7 +12980,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
     }
 
     async function summarizeCallMemory(charId) {
-        if (!autoReqOn()) return;                 // 自动请求关闭时，不做通话后台记忆
+        /* 通话记忆不跟「自动请求」开关联动：挂了电话就该留下记忆，否则角色会忘事 */
         const configStr = localStorage.getItem('settings_api_config'); 
         if (!configStr) return;
         const config = safeParseJSON(configStr, null);
@@ -23154,7 +23165,7 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
     }
 
     async function checkAutoMemorySummary() {
-        if (!autoReqOn()) return;                 // 自动请求关闭时，不做后台记忆总结
+        /* 记忆总结不跟「自动请求」开关联动：记忆是角色记住你的事，不能因为省额度就丢 */
         if (!currentChatCharId) return;
         const autoCountStr = localStorage.getItem(`memory_auto_count_${currentChatCharId}`);
         if (!autoCountStr) return;
