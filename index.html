@@ -135,6 +135,11 @@
            由脚本按机型补一个 --sat-fb 兜底值，避免顶栏顶到状态栏里 */
         --sat-fb: 0px;
         --sat: max(env(safe-area-inset-top, 0px), var(--sat-fb, 0px));
+        --sab-fb: 0px;
+        --sab: max(env(safe-area-inset-bottom, 0px), var(--sab-fb, 0px));
+        /* 聊天页往系统区里「借」多少空间：顶栏往上、底栏往下 */
+        --chat-top-pull: 10px;
+        --chat-bottom-pull: 14px;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -4421,7 +4426,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.59</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.60</div>
         </div>
     </div>
 
@@ -4439,9 +4444,21 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.59 · 共 69 次改动</div>
+        <div class="chg-sub">v2.1 → v3.60 · 共 70 次改动</div>
 
         <div class="chg-list">
+        <div class="chg-item">
+            <div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.60</span></div>
+            <div class="chg-name">顶栏真的往上走了 10px，输入栏往下走了 14px</div>
+            <ul class="chg-notes">
+                    <li>先说清原理：状态栏和底部 Home 横条是系统的，网页没法把系统 UI 移开；能做的只是让内容往这两块区域里「借」一点空间</li>
+                    <li>原因：以前顶栏的 padding 和最小高度都固定写着「安全区 + 34px」，所以无论怎么改都只是原地不动；底栏的 20px 下边距又叠在安全区上，看起来被顶得很高</li>
+                    <li>改法：把这两个固定值改成带变量的算式，顶栏 = 安全区 + 2px − 10px、底栏 = 20px + 安全区 − 14px，底部还留 4px 最低保底，不会掉到屏幕外</li>
+                    <li>改法：底部安全区也换成 --sab 变量，跟顶部一致，以后按机型微调只改一个数值</li>
+                    <li>改法：表情包/附件面板展开时输入栏自动回到底部原位，不会压住面板</li>
+                    <li>实测：按 iPhone 安全区（顶 47 / 底 34）模拟，顶栏上内边距 49→39、整条高度 91→81，标题跟着上移；输入栏离屏幕底的距离 54→40，整体往下 14px</li>
+            </ul>
+        </div>
         <div class="chg-item">
             <div class="chg-head"><span class="chg-date">2026.12.25</span><span class="chg-ver">v3.59</span></div>
             <div class="chg-name">聊天设置里两个头像靠近一点</div>
@@ -27232,6 +27249,23 @@ html.app-standalone body #chat-screen#chat-screen.theme-wechat:not(.group-chat-s
 .cim-link{margin-left:auto;color:#111;font-weight:650;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-size:11.5px;}
 .cim-save{margin-top:22px;width:100%;border:none;border-radius:14px;background:#111;color:#fff;font-family:inherit;font-size:14.5px;font-weight:650;padding:15px 0;cursor:pointer;}
 .cim-save:active{opacity:.82;}
+/* 聊天页：顶栏向状态栏方向借 10px，输入栏向底部 Home 区借 14px */
+html body #chat-screen#chat-screen#chat-screen .chat-header,
+html body #chat-screen#chat-screen#chat-screen #chat-room-header-default,
+html body #chat-screen#chat-screen#chat-screen #chat-room-header-group {
+    padding-top: max(0px, calc(var(--sat) + 2px - var(--chat-top-pull))) !important;
+    min-height: max(22px, calc(44px + var(--sat) - var(--chat-top-pull))) !important;
+    height: auto !important;
+}
+html body #chat-screen#chat-screen #chat-input-bar {
+    margin-bottom: max(4px, calc(20px + var(--sab) - var(--chat-bottom-pull))) !important;
+}
+/* 表情/附件面板展开时，输入栏回到底部原位，避免压住面板 */
+html body #chat-screen#chat-screen.panel-open #chat-input-bar,
+html body #chat-screen#chat-screen #attachment-panel.active ~ #chat-input-bar,
+html body #chat-screen#chat-screen #sticker-panel.active ~ #chat-input-bar {
+    margin-bottom: calc(20px + var(--sab)) !important;
+}
 #img-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:rgba(20,20,22,.9);color:#fff;font-size:12.5px;line-height:1.4;padding:10px 16px;border-radius:12px;z-index:6000;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:78vw;text-align:center;}
 #img-toast.on{opacity:1;transform:translate(-50%,0);}
 </style>
