@@ -138,7 +138,7 @@
         --sab-fb: 0px;
         --sab: max(env(safe-area-inset-bottom, 0px), var(--sab-fb, 0px));
         /* 聊天页往系统区里「借」多少空间：顶栏往上、底栏往下 */
-        --chat-top-pull: 10px;
+        --chat-top-pull: 16px;
         --chat-bottom-pull: 14px;
     }
 
@@ -4426,7 +4426,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.61</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.62</div>
         </div>
     </div>
 
@@ -4444,9 +4444,14 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.61 · 共 71 次改动</div>
+        <div class="chg-sub">v2.1 → v3.62 · 共 72 次改动</div>
 
-        <div class="chg-list"><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.61</span></div><div class="chg-name">修掉输入栏下面那条空白，输入栏真的往下走了</div><ul class="chg-notes">
+        <div class="chg-list"><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.62</span></div><div class="chg-name">顶栏再往上挪 6px（10 → 16）</div><ul class="chg-notes">
+<li>原因：v3.60 上了 10px 之后看着还是偏高，用户要求再往上一点</li>
+<li>改法：只改顶部位移变量 --chat-top-pull，10px → 16px，顶栏内边距、整条高度跟着一起收，其它一律不动</li>
+<li>安全线：返回箭头此时顶边位于 36px，仍在状态栏时间（约 13–31px）下方，不会撞到时间和信号</li>
+<li>实测：模拟 iPhone 安全区（顶 47 / 底 34），顶栏上内边距 49→33、整条高度 91→75，标题中心 69→61；底栏不变，底边仍贴着屏幕底</li>
+</ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.61</span></div><div class="chg-name">修掉输入栏下面那条空白，输入栏真的往下走了</div><ul class="chg-notes">
 <li>现象：真机上输入栏往下走了一点，可它下面多出一条白（灰）空白，看着像底栏被顶起来、悬在半空</li>
 <li>原因：上一版是靠「外边距」把底栏整体往上推的，栏体和屏幕底之间被让出了一段，屏幕底色就露出来了</li>
 <li>改法：底栏外边距归零、底边死贴屏幕底，只缩小它自己的下内边距；白色背景因此一直铺到最底，再也不会露出空白</li>
