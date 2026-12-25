@@ -4426,7 +4426,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.63</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.64</div>
         </div>
     </div>
 
@@ -4444,9 +4444,13 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.63 · 共 73 次改动</div>
+        <div class="chg-sub">v2.1 → v3.64 · 共 74 次改动</div>
 
-        <div class="chg-list"><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.63</span></div><div class="chg-name">返回箭头收小、右上「…」放大</div><ul class="chg-notes">
+        <div class="chg-list"><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.64</span></div><div class="chg-name">右上「…」再收细收小一点，不再像个实心按键</div><ul class="chg-notes">
+<li>反馈：v3.63 把点加粗后，三个点连起来像一块实心按键，偏粗偏大</li>
+<li>改法：点径 2.7→2.35、整体绘制宽度 24→21px、颜色 #111→#222 柔和一档，位置和点击区（30px）都不动</li>
+<li>实测：放大核对，三个点彼此分开、边缘不粘连，和细返回箭头观感一致</li>
+</ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.63</span></div><div class="chg-name">返回箭头收小、右上「…」放大</div><ul class="chg-notes">
 <li>现象：返回箭头（左上）看着过大，右上「…」又小得几乎看不清，两头不协调</li>
 <li>改法：返回箭头改成按 18px 渲染（原来 32px），箭头图形仍是主题自带那一张，只缩尺寸，按钮点击范围仍是 32px 不受影响</li>
 <li>改法：右上「…」重画成三个实心点，按钮 30px 见方、点径调粗，点击区域比原来更大更好点</li>
@@ -27304,8 +27308,8 @@ html body #chat-screen#chat-screen#chat-screen #chat-room-header-default #chat-s
     transform: none !important;
     background-repeat: no-repeat !important;
     background-position: center center !important;
-    background-size: 24px 7px !important;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 9'><g fill='%23111111'><circle cx='4' cy='4.5' r='2.7'/><circle cx='15' cy='4.5' r='2.7'/><circle cx='26' cy='4.5' r='2.7'/></g></svg>") !important;
+    background-size: 21px 6px !important;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 9'><g fill='%23222222'><circle cx='4' cy='4.5' r='2.35'/><circle cx='15' cy='4.5' r='2.35'/><circle cx='26' cy='4.5' r='2.35'/></g></svg>") !important;
 }
 html body #chat-screen#chat-screen.panel-open #chat-input-bar,
 html body #chat-screen#chat-screen #attachment-panel.active ~ #chat-input-bar,
