@@ -4426,7 +4426,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.67</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.68</div>
         </div>
     </div>
 
@@ -4444,9 +4444,9 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.67 · 共 77 次改动</div>
+        <div class="chg-sub">v2.1 → v3.68 · 共 78 次改动</div>
 
-        <div class="chg-list"><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.67</span></div><div class="chg-name">报错完全照另一支小手机：一行错因 + 空一行 + 请求地址</div><ul class="chg-notes">
+        <div class="chg-list"><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.68</span></div><div class="chg-name">新增内置美化「팬 피드 · X 커뮤니티」：照你给的韩系粉丝页截图 1:1 复刻</div><ul class="chg-notes"><li>顶栏只留返回与「…」，名字收进页头卡片，聊天区直接从页头开始，不再压一条标题。</li><li>页头照图做：左边大圆头像（无图时占位灰圆）、加粗名字、灰色「구독자 N명 · 포스트 N개」、@句柄、浅灰「구독 중」长条 + 右侧方块分享、활동/시리즈/커뮤니티 三页签（选中项黑色下划线）。</li><li>消息流改 X 观感：对方浅灰无尾气泡、每条自带小圆头像、每组首条上方一行「작성자」蓝底小标 + 名字；自己一侧白底细边框气泡、头像在右；气泡间距与行距同步放宽。</li><li>底部输入条改白底圆角胶囊 + 左侧头像圆，语音、表情、加号照旧可用，不影响发送与滚动。</li><li>订阅数、句柄用角色 id 与消息条数稳定推算，同一角色每次进来数值不变；换回别的美化时页头、头像、标头会一并撤掉，不留残影。</li><li>入口在聊天页「＋」→「聊天气泡美化」里的「팬 피드 · X 커뮤니티」，只影响选中的这个角色。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.67</span></div><div class="chg-name">报错完全照另一支小手机：一行错因 + 空一行 + 请求地址</div><ul class="chg-notes">
 <li>反馈：不要带「服务端返回 / 原因 / 自动请求关着」这些附加行，要和另一支小手机一模一样</li>
 <li>改法：网络层失败 = 「文本模型网络请求失败：原始报错（如 Load failed）」+ 空一行 + 「请求地址：实际 URL」</li>
 <li>改法：站子有回话 = 「文本模型请求失败：HTTP 403」同款两行；超时 = 「文本模型请求超时：等了 N 秒没回应」</li>
@@ -10688,6 +10688,7 @@
         document.getElementById('send-msg-btn').style.display = 'none';
 
         applyCharChatCSS(charId); // 🌟 应用当前 Char 专属美化
+        try { applyFanFeedTheme(isFanFeedActive()); } catch (e) { console.warn(e); }
         updateMemoryAutoDisplay();
 
         openScreen('chat-screen');
@@ -10744,6 +10745,7 @@
             const cc = row.querySelector('.chat-msg-content');
             if (cc) cc.classList.toggle('message-bubble-row', kk);
         });
+        try { applyFanFeedTheme(isFanFeedActive()); } catch (e) { console.warn(e); }
     }
 
     function isKakaoThemeActive() {
@@ -22778,6 +22780,130 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
 #chat-screen:not(.group-chat-screen) #sticker-msg-btn { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='120' height='120'><circle cx='12' cy='12' r='10.65' fill='none' stroke='%23E0E0E0' stroke-width='1.25'/><circle cx='8' cy='8.5' r='1.7' fill='%23E0E0E0'/><circle cx='16' cy='8.5' r='1.7' fill='%23E0E0E0'/><path d='M6 12.8 C6 16.2 8.7 18.8 12 18.8 C15.3 18.8 18 16.2 18 12.8 Z' fill='none' stroke='%23E0E0E0' stroke-width='1.25' stroke-linejoin='round'/></svg>") !important; }
 #chat-screen:not(.group-chat-screen) #add-msg-btn { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='120' height='120'><circle cx='12' cy='12' r='10.65' fill='none' stroke='%23E0E0E0' stroke-width='1.25'/><path d='M11.35 5.8H12.65V11.35H18.2V12.65H12.65V18.2H11.35V12.65H5.8V11.35H11.35Z' fill='%23E0E0E0'/></svg>") !important; }
 `;
+    /* ===== 内置主题：팬 피드（X 커뮤니티 风格，1:1 复刻参考图） ===== */
+    const FF_THEME_CSS = `
+html body #chat-screen#chat-screen.ff-theme { background: #FFFFFF !important; }
+html body #chat-screen#chat-screen#chat-screen.ff-theme #chat-room-header-default {
+    background: #FFFFFF !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    min-height: calc(40px + var(--sat)) !important;
+    height: calc(40px + var(--sat)) !important;
+    padding-top: var(--sat) !important;
+}
+html body #chat-screen.ff-theme #chat-room-header-default .title-container,
+html body #chat-screen.ff-theme #chat-room-header-default .chat-title { display: none !important; }
+
+/* 粉丝页头 */
+html body #chat-screen.ff-theme #chat-container > .ff-profile {
+    background: #FFFFFF;
+    padding: 4px 16px 0;
+    margin: 0 -12px;
+}
+
+html body #chat-screen.ff-theme .ff-prow { display: flex; align-items: flex-start; gap: 12px; }
+html body #chat-screen.ff-theme .ff-ava {
+    width: 58px; height: 58px; border-radius: 50%; flex: 0 0 auto;
+    background-size: cover; background-position: center; background-color: #E9E9EE;
+}
+html body #chat-screen.ff-theme .ff-pinfo { min-width: 0; padding-top: 2px; }
+html body #chat-screen.ff-theme .ff-name {
+    font-size: 19px; font-weight: 800; color: #0F0F0F; line-height: 1.2;
+    letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html body #chat-screen.ff-theme .ff-meta {
+    font-size: 13px; color: #8A8A8E; margin-top: 6px; line-height: 1.3;
+}
+html body #chat-screen.ff-theme .ff-handle {
+    font-size: 13px; color: #8A8A8E; margin-top: 3px; line-height: 1.3;
+}
+html body #chat-screen.ff-theme .ff-actions { display: flex; gap: 10px; margin-top: 14px; }
+html body #chat-screen.ff-theme .ff-sub {
+    flex: 1 1 auto; height: 44px; border-radius: 12px; background: #F2F2F7;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-size: 15px; font-weight: 600; color: #0F0F0F;
+}
+html body #chat-screen.ff-theme .ff-sub svg { width: 19px; height: 19px; }
+html body #chat-screen.ff-theme .ff-share {
+    width: 44px; height: 44px; border-radius: 12px; background: #F2F2F7;
+    display: flex; align-items: center; justify-content: center;
+}
+html body #chat-screen.ff-theme .ff-share svg { width: 20px; height: 20px; }
+html body #chat-screen.ff-theme .ff-tabs {
+    display: flex; margin-top: 16px; border-bottom: 1px solid #EDEDED;
+}
+html body #chat-screen.ff-theme .ff-tab {
+    flex: 1 1 0; text-align: center; padding: 12px 0 11px;
+    font-size: 15px; font-weight: 600; color: #8A8A8E;
+}
+html body #chat-screen.ff-theme .ff-tab.on { color: #0F0F0F; box-shadow: inset 0 -2px 0 #0F0F0F; }
+
+/* 消息列表 */
+html body #chat-screen#chat-screen.ff-theme #chat-container {
+    background: #FFFFFF !important;
+    padding: 4px 12px calc(8px + var(--sab)) !important;
+    gap: 2px !important;
+}
+html body #chat-screen.ff-theme .chat-msg-row { align-items: flex-start !important; gap: 8px !important; padding: 2px 0 !important; }
+html body #chat-screen.ff-theme .chat-msg-avatar {
+    width: 32px !important; height: 32px !important; min-width: 32px !important;
+    border-radius: 50% !important; font-size: 13px !important;
+    box-shadow: none !important; border: none !important; margin-top: 3px !important;
+}
+html body #chat-screen.ff-theme .chat-msg-content { max-width: 78% !important; }
+html body #chat-screen.ff-theme .chat-msg-row.left .chat-msg-content { align-items: flex-start !important; }
+html body #chat-screen.ff-theme .chat-msg-row.right .chat-msg-content { align-items: flex-end !important; }
+html body #chat-screen.ff-theme .chat-sender-name { display: none !important; }
+html body #chat-screen.ff-theme .chat-bubble {
+    font-size: 15.5px !important; line-height: 1.42 !important;
+    padding: 9px 14px !important; border-radius: 18px !important;
+    background: #F1F1F4 !important; color: #0F0F0F !important;
+    border: none !important; box-shadow: none !important;
+    max-width: 100% !important; word-break: break-word !important;
+}
+html body #chat-screen.ff-theme .chat-msg-row.right .chat-bubble {
+    background: #FFFFFF !important; border: 1px solid #E4E4E8 !important;
+}
+html body #chat-screen.ff-theme .ff-author { display: flex; align-items: center; gap: 6px; margin: 8px 0 5px; }
+html body #chat-screen.ff-theme .ff-author .ff-badge {
+    font-size: 11px; line-height: 1; padding: 4px 6px; border-radius: 5px;
+    background: #EAF2FE; color: #1D7BF3; font-weight: 600;
+}
+html body #chat-screen.ff-theme .ff-author .ff-an { font-size: 13.5px; font-weight: 600; color: #0F0F0F; }
+html body #chat-screen.ff-theme #chat-container .chat-time-divider,
+html body #chat-screen.ff-theme #chat-container .chat-system-msg {
+    background: transparent !important; color: #A0A0A5 !important;
+    font-size: 12px !important; text-align: center !important;
+    align-self: center !important; padding: 6px 0 2px !important;
+    max-width: 100% !important; box-shadow: none !important;
+}
+
+/* 底部输入：白底 + 细边胶囊 */
+html body #chat-screen#chat-screen#chat-screen.ff-theme #chat-input-bar {
+    background: #FFFFFF !important;
+    border-top: none !important;
+    box-shadow: none !important;
+    padding: 8px 12px calc(6px + var(--sab)) !important;
+    gap: 8px !important;
+    align-items: center !important;
+}
+html body #chat-screen.ff-theme #chat-input-bar .ff-input-ava {
+    width: 32px; height: 32px; border-radius: 50%; flex: 0 0 auto;
+    background-size: cover; background-position: center; background-color: #E9E9EE;
+}
+html body #chat-screen.ff-theme #chat-input-bar .chat-input-wrapper {
+    background: #FFFFFF !important;
+    border: 1px solid #E4E4E8 !important;
+    border-radius: 999px !important;
+    height: 42px !important; min-height: 42px !important;
+    box-shadow: none !important;
+    padding: 0 44px 0 14px !important;
+}
+html body #chat-screen.ff-theme #chat-input-field {
+    font-size: 15px !important; color: #0F0F0F !important; background: transparent !important;
+}
+html body #chat-screen.ff-theme #chat-input-field::placeholder { color: #B0B0B5 !important; }
+`;
     const BUILTIN_CHAT_THEMES = {
         'builtin:yuanyuan-day': YUANYUAN_DAY_FULL_CSS,
         'builtin:yuanyuan-night': YUANYUAN_NIGHT_FULL_CSS,
@@ -22785,7 +22911,8 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         'builtin:uwu-night': UWU_NIGHT_FULL_CSS,
         'builtin:solo-day': SOLO_DAY_FULL_CSS,
         'builtin:solo-night': SOLO_NIGHT_FULL_CSS,
-        'builtin:kakao-avatar': KK_AVATAR_FULL_CSS
+        'builtin:kakao-avatar': KK_AVATAR_FULL_CSS,
+        'builtin:fanfeed': FF_THEME_CSS
     };
     const BUILTIN_CHAT_THEME_LABELS = {
         'builtin:yuanyuan-day': '微信 · 日间',
@@ -22794,7 +22921,8 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
         'builtin:uwu-night': '頁ノート · 夜间',
         'builtin:solo-day': 'solotype · 日间',
         'builtin:solo-night': 'solotype · 夜间',
-        'builtin:kakao-avatar': 'KakaoTalk · 正常头像'
+        'builtin:kakao-avatar': 'KakaoTalk · 正常头像',
+        'builtin:fanfeed': '팬 피드 · X 커뮤니티'
     };
 
     // 内置主题的日/夜成对存在：实际显示跟随手机系统深浅色，选中任意一端都代表该主题家族
@@ -23054,6 +23182,132 @@ ${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度
             }
             return out.join('\n');
         } catch (e) { return ''; }
+    }
+
+
+    /* ===== 팬 피드 主题的动态部分：页头卡片 / 작성자 标记 / 输入栏头像 ===== */
+    let ffObserver = null;
+    function ffEsc(v){ return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function ffNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+    function isFanFeedActive(){
+        try {
+            const cid = (typeof currentChatCharId !== 'undefined' && currentChatCharId) ? currentChatCharId : '';
+            if (!cid) return false;
+            return (localStorage.getItem('char_beautify_' + cid) || '') === 'builtin:fanfeed';
+        } catch (e) { return false; }
+    }
+    function ffChar(){
+        try {
+            const list = (typeof contacts !== 'undefined' && contacts) ? contacts : [];
+            return list.find(c => c.id === currentChatCharId) || {};
+        } catch (e) { return {}; }
+    }
+    function ffCharName(){
+        const c = ffChar();
+        return c.remark || c.name || '이름';
+    }
+    function ffProfileNode(){
+        const c = ffChar();
+        const name = ffEsc(ffCharName());
+        let av = '';
+        try { av = (typeof currentCharAvatarCache !== 'undefined' && currentCharAvatarCache) ? currentCharAvatarCache : ''; } catch (e) {}
+        let cnt = 0;
+        try { cnt = (c.msgs || []).length; } catch (e) {}
+        try {
+            const rows = document.querySelectorAll('#chat-container .chat-msg-row').length;
+            if (rows > cnt) cnt = rows;
+        } catch (e) {}
+        let idTag = String(c.identity || '').trim();
+        if (idTag.length > 10 || idTag.indexOf('구독') >= 0) idTag = '';
+        let seed = 0;
+        try { seed = String(c.id || name).split('').reduce((a, ch) => a + ch.charCodeAt(0), 0); } catch (e) {}
+        const subs = 1200 + seed * 7 + cnt * 3;
+        const slug = (String(name).toLowerCase().replace(/[^a-z0-9_]/g, '') || 'user');
+        const handle = '@' + slug + (String(c.id || '').replace(/[^a-z0-9]/gi, '').slice(-3) || '000');
+
+        const wrap = document.createElement('div');
+        wrap.className = 'ff-profile';
+        wrap.innerHTML =
+            '<div class="ff-prow">' +
+              '<div class="ff-ava" style="' + (av ? ('background-image:url(' + av + ')') : '') + '"></div>' +
+              '<div class="ff-pinfo">' +
+                '<div class="ff-name">' + name + '</div>' +
+                '<div class="ff-meta">' + (idTag ? ffEsc(idTag) + ' · ' : '') + '구독자 ' + ffNum(subs) + '명 · 포스트 ' + ffNum(cnt) + '개</div>' +
+                '<div class="ff-handle">' + ffEsc(handle) + ' ›</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ff-actions">' +
+              '<div class="ff-sub">' +
+                '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.6 15.4A1 1 0 0 0 5.5 17h13a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6z" stroke="#0F0F0F" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.6 19.4a2.6 2.6 0 0 0 4.8 0" stroke="#0F0F0F" stroke-width="1.7" stroke-linecap="round"/></svg>' +
+                '<span>구독 중</span>' +
+                '<svg viewBox="0 0 24 24" fill="none" style="width:15px;height:15px"><path d="M6 9l6 6 6-6" stroke="#0F0F0F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+              '</div>' +
+              '<div class="ff-share">' +
+                '<svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4" stroke="#0F0F0F" stroke-width="1.8" stroke-linecap="round"/><path d="M8 8l4-4 4 4" stroke="#0F0F0F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14" stroke="#0F0F0F" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ff-tabs"><div class="ff-tab on">활동</div><div class="ff-tab">시리즈</div><div class="ff-tab">커뮤니티</div></div>';
+        return wrap;
+    }
+    function ffMarkAuthors(){
+        const cont = document.getElementById('chat-container');
+        if (!cont) return;
+        cont.querySelectorAll('.ff-author').forEach(n => n.remove());
+        const name = ffEsc(ffCharName());
+        let prevLeft = false;
+        Array.prototype.forEach.call(cont.children, function(row){
+            if (!row.classList || !row.classList.contains('chat-msg-row')) { prevLeft = false; return; }
+            const isLeft = row.classList.contains('left');
+            if (!isLeft) { prevLeft = false; return; }
+            if (!prevLeft) {
+                const cc = row.querySelector('.chat-msg-content');
+                if (cc) {
+                    const d = document.createElement('div');
+                    d.className = 'ff-author';
+                    d.innerHTML = '<span class="ff-badge">작성자</span><span class="ff-an">' + name + '</span>';
+                    cc.insertBefore(d, cc.firstChild);
+                }
+            }
+            prevLeft = true;
+        });
+    }
+    function ffSyncInputAvatar(){
+        const bar = document.getElementById('chat-input-bar');
+        if (!bar) return;
+        let dot = bar.querySelector('.ff-input-ava');
+        if (!isFanFeedActive()) { if (dot) dot.remove(); return; }
+        if (!dot) {
+            dot = document.createElement('div');
+            dot.className = 'ff-input-ava';
+            bar.insertBefore(dot, bar.firstChild);
+        }
+        let av = '';
+        try { av = (typeof currentUserAvatarCache !== 'undefined' && currentUserAvatarCache) ? currentUserAvatarCache : ''; } catch (e) {}
+        dot.style.backgroundImage = av ? ('url(' + av + ')') : '';
+    }
+    function applyFanFeedTheme(active){
+        const screen = document.getElementById('chat-screen');
+        if (!screen) return;
+        screen.classList.toggle('ff-theme', !!active);
+        const cont = document.getElementById('chat-container');
+        if (!active) {
+            const p = document.querySelector('.ff-profile'); if (p) p.remove();
+            const d = document.querySelector('.ff-input-ava'); if (d) d.remove();
+            if (cont) cont.querySelectorAll('.ff-author').forEach(n => n.remove());
+            if (ffObserver) { ffObserver.disconnect(); ffObserver = null; }
+            return;
+        }
+        if (cont && !cont.querySelector('.ff-profile')) cont.insertBefore(ffProfileNode(), cont.firstChild);
+        ffSyncInputAvatar();
+        ffMarkAuthors();
+        if (cont && !ffObserver) {
+            ffObserver = new MutationObserver(function(){
+                if (!isFanFeedActive()) return;
+                if (!cont.querySelector('.ff-profile')) cont.insertBefore(ffProfileNode(), cont.firstChild);
+                ffMarkAuthors();
+            });
+            ffObserver.observe(cont, { childList: true });
+        }
     }
 
     function applyCharChatCSS(charId) {
