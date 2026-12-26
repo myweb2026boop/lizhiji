@@ -4426,7 +4426,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.66</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.67</div>
         </div>
     </div>
 
@@ -4444,9 +4444,15 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.66 · 共 76 次改动</div>
+        <div class="chg-sub">v2.1 → v3.67 · 共 77 次改动</div>
 
-        <div class="chg-list"><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.66</span></div><div class="chg-name">报错改成两行小字：是什么错 + 请求地址</div><ul class="chg-notes">
+        <div class="chg-list"><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.67</span></div><div class="chg-name">报错完全照另一支小手机：一行错因 + 空一行 + 请求地址</div><ul class="chg-notes">
+<li>反馈：不要带「服务端返回 / 原因 / 自动请求关着」这些附加行，要和另一支小手机一模一样</li>
+<li>改法：网络层失败 = 「文本模型网络请求失败：原始报错（如 Load failed）」+ 空一行 + 「请求地址：实际 URL」</li>
+<li>改法：站子有回话 = 「文本模型请求失败：HTTP 403」同款两行；超时 = 「文本模型请求超时：等了 N 秒没回应」</li>
+<li>改法：去掉 TypeError 前缀，iOS 上就显示 Load failed，和另一支小手机字面一致</li>
+<li>实测：403 → 「文本模型请求失败：HTTP 403 / 请求地址：…」；直接断网 → 「文本模型网络请求失败：Failed to fetch / 请求地址：…」</li>
+</ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.66</span></div><div class="chg-name">报错改成两行小字：是什么错 + 请求地址</div><ul class="chg-notes">
 <li>反馈：v3.65 那段说明太长，要的是「文本模型网络请求失败：Load failed / 请求地址：…」这种两行式</li>
 <li>改法：第一行「文本模型网络请求失败：原始错误名+原文，耗时」；第二行「请求地址：实际请求的那条 URL」</li>
 <li>改法：站子有回话时第一行变成「文本模型请求失败：HTTP 状态码」，再补「服务端返回：原文」和「原因：人话」</li>
@@ -11404,55 +11410,23 @@
         }
     }
 
-    /* 报错统一用简短两行式：一行说是什么错，一行给请求地址，有服务端原话就再带一行 */
+    /* 报错照另一支小手机的样式：一行说是什么错，空一行，再给请求地址；不再附加解释 */
     function llmErrorText(e, cfg) {
         const kind = (e && e.kind) || 'network';
         const firstUrl = llmChatUrls(cfg && cfg.url)[0] || String((cfg && cfg.url) || '');
         const url = (e && e.url) || firstUrl;
-        const secTxt = (e && e.ms) ? '，' + (e.ms / 1000).toFixed(1) + ' 秒' : '';
-        const map = {
-            400: '请求被拒（多半是模型名、参数或内容审核）',
-            401: 'Key 不对，或者这个 Key 没权限',
-            402: '余额 / 额度不足',
-            403: '被拒绝（可能要开域名白名单，或模型没开通）',
-            404: '地址不对，URL 一般填到 /v1 这一层',
-            413: '请求太大被拒',
-            415: '请求格式不被接受',
-            429: '请求太频繁，被限流了',
-            500: '服务端出错', 502: '网关错误', 503: '服务暂时不可用', 504: '网关超时'
-        };
-
+        let head;
         if (kind === 'http') {
-            let t = '文本模型请求失败：HTTP ' + e.status + secTxt;
-            t += '\n请求地址：' + url;
-            const raw = String(e.detail || '').replace(/\s+/g, ' ').trim();
-            if (raw) t += '\n服务端返回：' + raw.slice(0, 240);
-            if (map[e.status]) t += '\n原因：' + map[e.status];
-            return t;
+            head = '文本模型请求失败：HTTP ' + e.status;
+        } else if (kind === 'timeout') {
+            head = '文本模型请求超时：等了 ' + Math.round(((e && e.ms) || 0) / 1000) + ' 秒没回应';
+        } else if (kind === 'budget') {
+            head = '文本模型请求中止：时间预算用完';
+        } else {
+            const rawMsg = String(((e && e.message) || 'Load failed')).trim();
+            head = '文本模型网络请求失败：' + rawMsg;
         }
-
-        if (kind === 'budget') {
-            return '文本模型请求中止：时间预算用完，没再继续发\n请求地址：' + url;
-        }
-        if (kind === 'timeout') {
-            let t = '文本模型请求超时：等了 ' + Math.round(((e && e.ms) || 0) / 1000) + ' 秒没回应';
-            t += '\n请求地址：' + url;
-            if (e && e.tried && e.tried.length > 1) t += '\n已尝试 ' + e.tried.length + ' 次，最后一次卡在这里';
-            if (e && e.strictMode) t += '\n「自动请求」关着：只发了 1 次，没有重发、不会多扣额度';
-            return t;
-        }
-
-        const rawMsg = (((e && e.errName) ? e.errName + ' ' : '') + ((e && e.message) || 'Load failed')).trim();
-        let t = '文本模型网络请求失败：' + rawMsg + secTxt;
-        t += '\n请求地址：' + url;
-        if (e && e.tried && e.tried.length > 1) {
-            t += '\n已尝试 ' + e.tried.length + ' 次：' + e.tried.map(function (x, i) {
-                return (i + 1) + ') ' + (x.kind === 'http' ? ('HTTP ' + x.status) : ((x.errName ? x.errName + ' ' : '') + (x.message || x.kind)));
-            }).join('；');
-        }
-        if (e && e.strictMode) t += '\n「自动请求」关着：只发了 1 次，没有重发、不会多扣额度';
-        else if (e && e.maybeBilled) t += '\n可能已在生成：为省额度不再重发，再点一次发送/回复键即可重试';
-        return t;
+        return head + '\n\n请求地址：' + url;
     }
 
     function compressImage(base64, maxWidth, callback, quality) {
