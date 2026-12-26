@@ -4426,7 +4426,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.73</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.74</div>
         </div>
     </div>
 
@@ -4444,9 +4444,9 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.73 · 共 83 次改动</div>
+        <div class="chg-sub">v2.1 → v3.74 · 共 84 次改动</div>
 
-        <div class="chg-list"><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.73</span></div><div class="chg-name">「…」这次真的只剩三个点：把和原生规则抢权重的问题彻底修掉</div><ul class="chg-notes"><li>上次没修干净的真因：原生那条三点规则带了五个 id 的选择器，我那条只有四个 id，拼不过，旧图标还在画，我再叠一组点上去，就变成一坨、还会有一颗变形。</li><li>改法：选择器补齐到同样的五个 id（带上 #chat-room-header-default），旧图标与旧伪元素全部 content:none，只用一条 20×4 的矢量三点图标居中绘制。</li><li>实测：按钮 26×26，放大 4 倍截图是三颗等大、等距、边缘锐利的圆点；点一下仍正常打开聊天详情面板。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.72</span></div><div class="chg-name">右上「…」三点重画：不再糊成一坨</div><ul class="chg-notes"><li>原因：팬 피드 里这个按钮还留着原生的三点 SVG，和我另画的一组圆点叠在一起，缩到 24px 后挤成一条，看着像三个点重合。</li><li>改法：主题内直接隐藏按钮里的 SVG 与旧伪元素，只用三个 3.4px 圆点、间距 6.4px 重画，间距均匀、边缘清楚。</li><li>实测：按钮 30×30，放大 3 倍截图检查是三颗独立小圆点，不再相连；点按仍进聊天设置。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.71</span></div><div class="chg-name">页头改常驻：팬 피드 的粉丝页头不再被消息重绘冲掉、不再随聊天滚走</div><ul class="chg-notes"><li>原因：页头之前塞在消息列表里，你手机上聊天打开会重绘消息列表，把它一起冲掉，所以桌面版一直看不到这一块。</li><li>改法：页头改挂在聊天页自身、消息列表上方，独立一层，重绘消息碰不到它；切换角色/关掉美化时整块移除。</li><li>效果：页头（头像 / 名字 / 구독자·포스트 / X (구)트위터 句柄 / 구독 중 / 分享 / 三页签）固定在顶栏下方一直可见，聊天只在它下面滚动。</li><li>实测：打开、滚到底、发一条新消息后，页头高度 161px 稳定存在，位置不变，发送与滚动都正常。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.70</span></div><div class="chg-name">修「预览正常、加到桌面就变样」：팬 피드 主题被你的全局美化压掉了</div><ul class="chg-notes"><li>原因：预览是干净环境，你手机上还开着全局聊天气泡美化，它用 !important 把头像尺寸、气泡圆角、字号、输入栏图标和输入栏头像整片盖回去了，所以看着像没套上。</li><li>改法：팬 피드 的所有规则选择器统一提到三个 #chat-screen 叠加，输入栏头像补上 !important，权重稳压全局美化一层。</li><li>验证：故意注入一套「头像 44 圆、气泡 18 圆角 16.5 字、输入头像 48、图标 38 不透明」的敌对全局样式，实测仍是头像 36 正圆、气泡 15 字 10 圆角 8 内边距、输入头像 40 圆角 10、图标 26 半透明、胶囊 40 高。</li><li>其它主题不受影响，只动 팬 피드 这一套的作用域。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.69</span></div><div class="chg-name">팬 피드 主题按你圈的对比图重做一遍，1:1 对齐参考图</div><ul class="chg-notes"><li>气泡不再是大圆角长条：改 10px 圆角、15px 字号、8×12 内边距，行距 1.45，气泡最大宽度收到 74%，跟图里一样窄长。</li><li>对方气泡浅灰无边框、自己一侧白底 1px 细边框；头像统一 36px，消息头像是圆、页头和输入栏头像改圆角方块，跟图里两种形状分开。</li><li>页头比例重排：46px 圆角头像、16px 加粗名字、12.5px 灰色「구독자 N명 · 포스트 N개」、「X (구)트위터 @句柄 ›」整行、36px 浅灰「구독 중」长条 + 36px 方块分享、三页签 14.5px 选中加粗黑下划线。</li><li>补上图里有、之前漏掉的「답장 已读」行：每组自己消息下面一行小圆头像 + 昵称 + 「· 답장 HH:MM」+ 圆圈对勾，换主题时一并撤掉。</li><li>顶栏压到只剩一条 30px 白带，返回箭头与「…」缩到最小；输入栏占位文字换成图里的「힘이 되는 한마디 남기기」，语音/表情/加号缩小淡化但仍可点。</li><li>顺手修掉一个自伤：页头/标头/回执行的监听会自己触发自己，消息一多就卡死，现在加了静默锁。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.68</span></div><div class="chg-name">新增内置美化「팬 피드 · X 커뮤니티」：照你给的韩系粉丝页截图 1:1 复刻</div><ul class="chg-notes"><li>顶栏只留返回与「…」，名字收进页头卡片，聊天区直接从页头开始，不再压一条标题。</li><li>页头照图做：左边大圆头像（无图时占位灰圆）、加粗名字、灰色「구독자 N명 · 포스트 N개」、@句柄、浅灰「구독 중」长条 + 右侧方块分享、활동/시리즈/커뮤니티 三页签（选中项黑色下划线）。</li><li>消息流改 X 观感：对方浅灰无尾气泡、每条自带小圆头像、每组首条上方一行「작성자」蓝底小标 + 名字；自己一侧白底细边框气泡、头像在右；气泡间距与行距同步放宽。</li><li>底部输入条改白底圆角胶囊 + 左侧头像圆，语音、表情、加号照旧可用，不影响发送与滚动。</li><li>订阅数、句柄用角色 id 与消息条数稳定推算，同一角色每次进来数值不变；换回别的美化时页头、头像、标头会一并撤掉，不留残影。</li><li>入口在聊天页「＋」→「聊天气泡美化」里的「팬 피드 · X 커뮤니티」，只影响选中的这个角色。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.67</span></div><div class="chg-name">报错完全照另一支小手机：一行错因 + 空一行 + 请求地址</div><ul class="chg-notes">
+        <div class="chg-list"><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.74</span></div><div class="chg-name">三点全主题统一 + 頁ノート不再压住第一条消息 + 局部世界书可绑定多个角色</div><ul class="chg-notes"><li>「…」为什么一直糊：按钮里那条原生 SVG 还在画，我又叠了一组圆点，两套一起就成了四颗连在一起的黑块，Kakao 那套美化上看得最明显。现在全应用只保留一条 20×4 的矢量三点，按钮内 SVG 与旧伪元素一律不显示，換哪套美化都是三颗等大等距的点。</li><li>頁ノート（uwu）这套的「Edit」本来就是文字，之前和背景三点叠印成糊字，现在这套单独走文字分支、不画点；它顶部那块资料（名字 / @句柄 / 3スレッド… / プロフィール）是定位在顶栏下面的，之前没给消息区留出它占的高度，所以压住了第一条气泡，现在按它实际占位留了 60px 顶部空间，资料块和消息不再重叠。</li><li>局部世界书以前只能绑一个角色，现在可以多选绑定：世界书编辑页的「绑定专属 Char」点进去能一个个勾选、已选的再点一下取消，右上标签显示「绑定 N 个: A、B 等」，书架上也标成「名字 +N」；聊天里那本「世界书」小弹窗同样支持给一本书追加/移除多个角色。</li><li>没绑角色时仍按局部书处理、绑定后只对选中那几个角色注入，其它角色读不到这本书；老数据里原来绑的那一个角色会自动接上，之前的绑定不会丢。</li><li>实测：三个角色 + 一本《魔法世界设定XYZ》，勾两个后存盘数据是 bindType=char、boundCharIds 两个 id，注入判定只有这两位为真、第三位为假；更新记录、发送、翻译、滚动、撤回都照旧。</li></ul></div><div class="chg-name">「…」这次真的只剩三个点：把和原生规则抢权重的问题彻底修掉</div><ul class="chg-notes"><li>上次没修干净的真因：原生那条三点规则带了五个 id 的选择器，我那条只有四个 id，拼不过，旧图标还在画，我再叠一组点上去，就变成一坨、还会有一颗变形。</li><li>改法：选择器补齐到同样的五个 id（带上 #chat-room-header-default），旧图标与旧伪元素全部 content:none，只用一条 20×4 的矢量三点图标居中绘制。</li><li>实测：按钮 26×26，放大 4 倍截图是三颗等大、等距、边缘锐利的圆点；点一下仍正常打开聊天详情面板。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.72</span></div><div class="chg-name">右上「…」三点重画：不再糊成一坨</div><ul class="chg-notes"><li>原因：팬 피드 里这个按钮还留着原生的三点 SVG，和我另画的一组圆点叠在一起，缩到 24px 后挤成一条，看着像三个点重合。</li><li>改法：主题内直接隐藏按钮里的 SVG 与旧伪元素，只用三个 3.4px 圆点、间距 6.4px 重画，间距均匀、边缘清楚。</li><li>实测：按钮 30×30，放大 3 倍截图检查是三颗独立小圆点，不再相连；点按仍进聊天设置。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.71</span></div><div class="chg-name">页头改常驻：팬 피드 的粉丝页头不再被消息重绘冲掉、不再随聊天滚走</div><ul class="chg-notes"><li>原因：页头之前塞在消息列表里，你手机上聊天打开会重绘消息列表，把它一起冲掉，所以桌面版一直看不到这一块。</li><li>改法：页头改挂在聊天页自身、消息列表上方，独立一层，重绘消息碰不到它；切换角色/关掉美化时整块移除。</li><li>效果：页头（头像 / 名字 / 구독자·포스트 / X (구)트위터 句柄 / 구독 중 / 分享 / 三页签）固定在顶栏下方一直可见，聊天只在它下面滚动。</li><li>实测：打开、滚到底、发一条新消息后，页头高度 161px 稳定存在，位置不变，发送与滚动都正常。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.70</span></div><div class="chg-name">修「预览正常、加到桌面就变样」：팬 피드 主题被你的全局美化压掉了</div><ul class="chg-notes"><li>原因：预览是干净环境，你手机上还开着全局聊天气泡美化，它用 !important 把头像尺寸、气泡圆角、字号、输入栏图标和输入栏头像整片盖回去了，所以看着像没套上。</li><li>改法：팬 피드 的所有规则选择器统一提到三个 #chat-screen 叠加，输入栏头像补上 !important，权重稳压全局美化一层。</li><li>验证：故意注入一套「头像 44 圆、气泡 18 圆角 16.5 字、输入头像 48、图标 38 不透明」的敌对全局样式，实测仍是头像 36 正圆、气泡 15 字 10 圆角 8 内边距、输入头像 40 圆角 10、图标 26 半透明、胶囊 40 高。</li><li>其它主题不受影响，只动 팬 피드 这一套的作用域。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.69</span></div><div class="chg-name">팬 피드 主题按你圈的对比图重做一遍，1:1 对齐参考图</div><ul class="chg-notes"><li>气泡不再是大圆角长条：改 10px 圆角、15px 字号、8×12 内边距，行距 1.45，气泡最大宽度收到 74%，跟图里一样窄长。</li><li>对方气泡浅灰无边框、自己一侧白底 1px 细边框；头像统一 36px，消息头像是圆、页头和输入栏头像改圆角方块，跟图里两种形状分开。</li><li>页头比例重排：46px 圆角头像、16px 加粗名字、12.5px 灰色「구독자 N명 · 포스트 N개」、「X (구)트위터 @句柄 ›」整行、36px 浅灰「구독 중」长条 + 36px 方块分享、三页签 14.5px 选中加粗黑下划线。</li><li>补上图里有、之前漏掉的「답장 已读」行：每组自己消息下面一行小圆头像 + 昵称 + 「· 답장 HH:MM」+ 圆圈对勾，换主题时一并撤掉。</li><li>顶栏压到只剩一条 30px 白带，返回箭头与「…」缩到最小；输入栏占位文字换成图里的「힘이 되는 한마디 남기기」，语音/表情/加号缩小淡化但仍可点。</li><li>顺手修掉一个自伤：页头/标头/回执行的监听会自己触发自己，消息一多就卡死，现在加了静默锁。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.68</span></div><div class="chg-name">新增内置美化「팬 피드 · X 커뮤니티」：照你给的韩系粉丝页截图 1:1 复刻</div><ul class="chg-notes"><li>顶栏只留返回与「…」，名字收进页头卡片，聊天区直接从页头开始，不再压一条标题。</li><li>页头照图做：左边大圆头像（无图时占位灰圆）、加粗名字、灰色「구독자 N명 · 포스트 N개」、@句柄、浅灰「구독 중」长条 + 右侧方块分享、활동/시리즈/커뮤니티 三页签（选中项黑色下划线）。</li><li>消息流改 X 观感：对方浅灰无尾气泡、每条自带小圆头像、每组首条上方一行「작성자」蓝底小标 + 名字；自己一侧白底细边框气泡、头像在右；气泡间距与行距同步放宽。</li><li>底部输入条改白底圆角胶囊 + 左侧头像圆，语音、表情、加号照旧可用，不影响发送与滚动。</li><li>订阅数、句柄用角色 id 与消息条数稳定推算，同一角色每次进来数值不变；换回别的美化时页头、头像、标头会一并撤掉，不留残影。</li><li>入口在聊天页「＋」→「聊天气泡美化」里的「팬 피드 · X 커뮤니티」，只影响选中的这个角色。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.67</span></div><div class="chg-name">报错完全照另一支小手机：一行错因 + 空一行 + 请求地址</div><ul class="chg-notes">
 <li>反馈：不要带「服务端返回 / 原因 / 自动请求关着」这些附加行，要和另一支小手机一模一样</li>
 <li>改法：网络层失败 = 「文本模型网络请求失败：原始报错（如 Load failed）」+ 空一行 + 「请求地址：实际 URL」</li>
 <li>改法：站子有回话 = 「文本模型请求失败：HTTP 403」同款两行；超时 = 「文本模型请求超时：等了 N 秒没回应」</li>
@@ -5418,7 +5418,7 @@
     <div class="modal-content" style="padding: 10px 0;" data-inspector-id="html:3b8ecc51:477">
         <div class="chat-detail-item" onclick="setBookBindType('global')" data-inspector-id="html:3b8ecc51:478">全局运用</div>
         <div class="chat-detail-item" onclick="setBookBindType('local')" data-inspector-id="html:3b8ecc51:479">局部运用</div>
-        <div class="chat-detail-item" onclick="openCharSelectForBook()" data-inspector-id="html:3b8ecc51:480">绑定专属 Char</div>
+        <div class="chat-detail-item" onclick="openCharSelectForBook()" data-inspector-id="html:3b8ecc51:480">绑定专属 Char（可多选）</div>
         <div class="modal-actions" style="margin-top: 10px; padding: 0 20px;" data-inspector-id="html:3b8ecc51:481"><button class="modal-btn cancel" onclick="closeBookBindSettingModal()" data-inspector-id="html:3b8ecc51:482">取消</button></div>
     </div>
 </div>
@@ -5436,9 +5436,9 @@
 <!-- Book 选择 Char 弹窗 -->
 <div class="modal-overlay high-z-modal" id="book-char-select-modal" data-inspector-id="html:3b8ecc51:490">
     <div class="modal-content" data-inspector-id="html:3b8ecc51:491">
-        <div class="modal-title" data-inspector-id="html:3b8ecc51:492">选择绑定的 Char</div>
+        <div class="modal-title" data-inspector-id="html:3b8ecc51:492">选择绑定的 Char（可多选）</div>
         <div class="modal-list" id="book-char-select-list" data-inspector-id="html:3b8ecc51:493"></div>
-        <div class="modal-actions" data-inspector-id="html:3b8ecc51:494"><button class="modal-btn cancel" onclick="closeBookCharSelectModal()" data-inspector-id="html:3b8ecc51:495">取消</button></div>
+        <div class="modal-actions" data-inspector-id="html:3b8ecc51:494"><button class="modal-btn cancel" onclick="closeBookCharSelectModal()" data-inspector-id="html:3b8ecc51:495">取消</button><button class="modal-btn confirm" onclick="confirmBookCharSelect()">确定</button></div>
     </div>
 </div>
 
@@ -9726,7 +9726,7 @@
 
     let bookWorldBooks = safeParseJSON(localStorage.getItem('book_world_books'), []);
     let currentEditingBookId = null;
-    let tempBindType = 'global'; let tempBoundCharId = null; let tempInsertPos = 'before';
+    let tempBindType = 'global'; let tempBoundCharId = null; let tempBoundCharIds = []; let tempInsertPos = 'before';
 
     function openBookApp() {
         openScreen('book-app-screen');
@@ -9745,7 +9745,12 @@
             const div = document.createElement('div'); div.className = 'book-item'; div.onclick = () => openBookEditScreen(book.id);
             let bindLabel = '全局';
             if(book.bindType === 'local') bindLabel = '局部';
-            else if(book.bindType === 'char' && book.boundCharId) { const char = contacts.find(c => c.id === book.boundCharId); if(char) bindLabel = char.remark || char.name || '已绑定'; }
+            else if(book.bindType === 'char') {
+                const ids = bookBoundCharIds(book);
+                const names = ids.map(id => { const c = contacts.find(x => x.id === id); return c ? (c.remark || c.name) : null; }).filter(Boolean);
+                if (names.length === 1) bindLabel = names[0];
+                else if (names.length > 1) bindLabel = names[0] + ' +' + (names.length - 1);
+            }
             div.innerHTML = `<div class="book-cover">${book.title}<div style="position: absolute; bottom: 5px; right: 5px; font-size: 10px; background: #333; color: #fff; padding: 2px 4px; border-radius: 4px;">${bindLabel}</div></div><div class="book-item-name">${book.title}</div>`;
             container.appendChild(div);
         });
@@ -9801,7 +9806,7 @@
     });
 
     function saveNewBook(title, content, showAlert = false) {
-        bookWorldBooks.push({ id: 'book_' + Date.now() + '_' + Math.floor(Math.random()*1000), title, content, bindType: 'local', boundCharId: null, insertPos: 'before' });
+        bookWorldBooks.push({ id: 'book_' + Date.now() + '_' + Math.floor(Math.random()*1000), title, content, bindType: 'local', boundCharId: null, boundCharIds: [], insertPos: 'before' });
         localStorage.setItem('book_world_books', JSON.stringify(bookWorldBooks));
         renderBookShelf(); 
         if(showAlert) alert("上传成功，已加入书架！");
@@ -9809,7 +9814,7 @@
 
     function createBlankBook() {
         const newBookId = 'book_' + Date.now() + '_' + Math.floor(Math.random()*1000);
-        bookWorldBooks.push({ id: newBookId, title: '未命名世界书', content: '', bindType: 'local', boundCharId: null, insertPos: 'before' });
+        bookWorldBooks.push({ id: newBookId, title: '未命名世界书', content: '', bindType: 'local', boundCharId: null, boundCharIds: [], insertPos: 'before' });
         localStorage.setItem('book_world_books', JSON.stringify(bookWorldBooks));
         renderBookShelf();
         openBookEditScreen(newBookId);
@@ -9818,14 +9823,17 @@
     function openBookEditScreen(id) {
         currentEditingBookId = id; const book = bookWorldBooks.find(b => b.id === id); if(!book) return;
         document.getElementById('book-edit-title').value = book.title; document.getElementById('book-edit-content').value = book.content;
-        tempBindType = book.bindType || 'global'; tempBoundCharId = book.boundCharId || null; tempInsertPos = book.insertPos || 'before';
+        tempBindType = book.bindType || 'global'; tempBoundCharIds = bookBoundCharIds(book); tempBoundCharId = tempBoundCharIds[0] || null; tempInsertPos = book.insertPos || 'before';
         updateBookSettingUI(); openScreen('book-edit-screen');
     }
     function updateBookSettingUI() {
         const typeDisplay = document.getElementById('book-bind-type-display');
         if(tempBindType === 'global') typeDisplay.innerText = '全局运用';
         else if(tempBindType === 'local') typeDisplay.innerText = '局部运用';
-        else if(tempBindType === 'char') { const char = contacts.find(c => c.id === tempBoundCharId); typeDisplay.innerText = '绑定: ' + (char ? (char.remark || char.name) : '未知'); }
+        else if(tempBindType === 'char') {
+            const names = (tempBoundCharIds || []).map(id => { const c = contacts.find(x => x.id === id); return c ? (c.remark || c.name) : null; }).filter(Boolean);
+            typeDisplay.innerText = names.length ? ('绑定 ' + names.length + ' 个: ' + names.slice(0, 2).join('、') + (names.length > 2 ? ' 等' : '')) : '绑定: 未选择';
+        }
         const posDisplay = document.getElementById('book-insert-pos-display');
         if(tempInsertPos === 'before') posDisplay.innerText = '人设前'; else if(tempInsertPos === 'middle') posDisplay.innerText = '人设中'; else if(tempInsertPos === 'after') posDisplay.innerText = '人设后';
     }
@@ -9833,7 +9841,7 @@
         const book = bookWorldBooks.find(b => b.id === currentEditingBookId);
         if(book) {
             book.title = document.getElementById('book-edit-title').value.trim() || '未命名世界书';
-            book.content = document.getElementById('book-edit-content').value; book.bindType = tempBindType; book.boundCharId = tempBoundCharId; book.insertPos = tempInsertPos;
+            book.content = document.getElementById('book-edit-content').value; book.bindType = tempBindType; setBookBoundCharIds(book, tempBindType === 'char' ? tempBoundCharIds : []); book.insertPos = tempInsertPos;
             localStorage.setItem('book_world_books', JSON.stringify(bookWorldBooks)); renderBookShelf(); alert("世界书已保存");
         }
         closeScreen('book-edit-screen');
@@ -9848,13 +9856,14 @@
     function closeBookBindSettingModal() { document.getElementById('book-bind-setting-modal').classList.remove('active'); }
     function setBookBindType(type) {
         if(type === 'char') { openCharSelectForBook(); } 
-        else { tempBindType = type; tempBoundCharId = null; updateBookSettingUI(); closeBookBindSettingModal(); }
+        else { tempBindType = type; tempBoundCharId = null; tempBoundCharIds = []; updateBookSettingUI(); closeBookBindSettingModal(); }
     }
     function openBookInsertSettingModal() { document.getElementById('book-insert-setting-modal').classList.add('active'); }
     function closeBookInsertSettingModal() { document.getElementById('book-insert-setting-modal').classList.remove('active'); }
     function setBookInsertPos(pos) { tempInsertPos = pos; updateBookSettingUI(); closeBookInsertSettingModal(); }
     function openCharSelectForBook() {
         closeBookBindSettingModal();
+        if (!Array.isArray(tempBoundCharIds)) tempBoundCharIds = tempBoundCharId ? [tempBoundCharId] : [];
         const listContainer = document.getElementById('book-char-select-list'); listContainer.innerHTML = '';
         const validIds = selectedBoutIds.filter(id => contacts.some(c => c.id === id));
         if(validIds.length === 0) { listContainer.innerHTML = '<div style="text-align:center; padding: 20px; color: #999;">暂无已添加的 Char</div>'; } 
@@ -9863,9 +9872,13 @@
                 const c = contacts.find(x => x.id === id);
                 if(c) {
                     const displayName = c.remark || c.name || '未命名';
-                    const div = document.createElement('div'); div.className = `modal-item ${tempBoundCharId === c.id ? 'selected' : ''}`;
+                    const div = document.createElement('div'); div.className = `modal-item ${tempBoundCharIds.includes(c.id) ? 'selected' : ''}`;
                     div.innerHTML = `<div style="display:flex; align-items:center; gap:10px;"><div class="cl-avatar" id="book-char-avatar-${c.id}" style="width:36px; height:36px; font-size:16px; margin-right:0;"></div><span class="modal-item-name">${displayName}</span></div><div class="modal-check"></div>`;
-                    div.onclick = () => { tempBindType = 'char'; tempBoundCharId = c.id; updateBookSettingUI(); closeBookCharSelectModal(); };
+                    div.onclick = () => {
+                        if (tempBoundCharIds.includes(c.id)) { tempBoundCharIds = tempBoundCharIds.filter(x => x !== c.id); div.classList.remove('selected'); }
+                        else { tempBoundCharIds = tempBoundCharIds.concat([c.id]); div.classList.add('selected'); }
+                        tempBindType = 'char'; tempBoundCharId = tempBoundCharIds[0] || null; updateBookSettingUI();
+                    };
                     listContainer.appendChild(div);
                     getImageFromDB(`contact_avatar_${c.id}`).then(img => {
                         const avatarEl = document.getElementById(`book-char-avatar-${c.id}`);
@@ -9877,16 +9890,41 @@
         document.getElementById('book-char-select-modal').classList.add('active');
     }
     function closeBookCharSelectModal() { document.getElementById('book-char-select-modal').classList.remove('active'); }
+    function confirmBookCharSelect() {
+        tempBindType = tempBoundCharIds.length ? 'char' : 'local';
+        tempBoundCharId = tempBoundCharIds[0] || null;
+        updateBookSettingUI(); closeBookCharSelectModal();
+    }
+
+    // 一本世界书可绑定多个 Char
+    function bookBoundCharIds(book){
+        if (!book) return [];
+        let ids = book.boundCharIds;
+        if (!Array.isArray(ids)) ids = book.boundCharId ? [book.boundCharId] : [];
+        return ids.filter(Boolean);
+    }
+    function bookBoundToChar(book, charId){
+        if (!book || !charId) return false;
+        return bookBoundCharIds(book).indexOf(charId) >= 0;
+    }
+    function setBookBoundCharIds(book, ids){
+        if (!book) return;
+        const list = Array.from(new Set((ids || []).filter(Boolean)));
+        book.boundCharIds = list;
+        book.boundCharId = list[0] || null;
+        if (list.length) book.bindType = 'char';
+        else if (book.bindType === 'char') book.bindType = 'local';
+    }
 
     let chatSelectedBookIds = [];
     function openChatBookBindModal() {
         if (!currentChatCharId) return;
         const listContainer = document.getElementById('chat-book-bind-list'); listContainer.innerHTML = ''; chatSelectedBookIds = [];
-        const availableBooks = bookWorldBooks.filter(b => b.bindType === 'local' || (b.bindType === 'char' && b.boundCharId === currentChatCharId));
+        const availableBooks = bookWorldBooks.filter(b => b.bindType === 'local' || (b.bindType === 'char' && bookBoundToChar(b, currentChatCharId)));
         if(availableBooks.length === 0) { listContainer.innerHTML = '<div style="text-align:center; padding: 20px; color: #999;">暂无可用局部世界书</div>'; } 
         else {
             availableBooks.forEach(book => {
-                let isSelected = book.bindType === 'char' && book.boundCharId === currentChatCharId; if(isSelected) chatSelectedBookIds.push(book.id);
+                let isSelected = book.bindType === 'char' && bookBoundToChar(book, currentChatCharId); if(isSelected) chatSelectedBookIds.push(book.id);
                 const div = document.createElement('div'); div.className = `modal-item ${isSelected ? 'selected' : ''}`;
                 div.onclick = () => { if(chatSelectedBookIds.includes(book.id)) { chatSelectedBookIds = chatSelectedBookIds.filter(id => id !== book.id); div.classList.remove('selected'); } else { chatSelectedBookIds.push(book.id); div.classList.add('selected'); } };
                 div.innerHTML = `<span class="modal-item-name">${book.title}</span><div class="modal-check"></div>`;
@@ -9898,8 +9936,16 @@
     function closeChatBookBindModal() { document.getElementById('chat-book-bind-modal').classList.remove('active'); }
     function saveChatBookBind() {
         if (!currentChatCharId) return;
-        bookWorldBooks.forEach(b => { if(b.bindType === 'char' && b.boundCharId === currentChatCharId) { b.bindType = 'local'; b.boundCharId = null; } });
-        chatSelectedBookIds.forEach(id => { const book = bookWorldBooks.find(b => b.id === id); if(book) { book.bindType = 'char'; book.boundCharId = currentChatCharId; } });
+        bookWorldBooks.forEach(b => {
+            if (b.bindType === 'char') {
+                const ids = bookBoundCharIds(b).filter(x => x !== currentChatCharId);
+                setBookBoundCharIds(b, ids);
+            }
+        });
+        chatSelectedBookIds.forEach(id => {
+            const book = bookWorldBooks.find(b => b.id === id);
+            if (book) setBookBoundCharIds(book, bookBoundCharIds(book).concat([currentChatCharId]));
+        });
         localStorage.setItem('book_world_books', JSON.stringify(bookWorldBooks)); renderBookShelf(); closeChatBookBindModal(); alert("角色专属世界书已更新");
     }
 
@@ -12024,7 +12070,7 @@
         // 世界书：是事实层，不是复述材料；按用户设置的插入位置排列
         const bookBefore = [], bookMiddle = [], bookAfter = [];
         bookWorldBooks.forEach(b => {
-            if (b.bindType === 'global' || (b.bindType === 'char' && b.boundCharId === char.id)) {
+            if (b.bindType === 'global' || (b.bindType === 'char' && bookBoundToChar(b, char.id))) {
                 const bookContent = String(b.content || '').replace(/<br\s*\/?>/gi, '\n').trim();
                 if (!bookContent) return;
                 const block = `【世界书：${b.title || '未命名世界书'}】\n${bookContent}\n【/世界书】`;
@@ -24926,7 +24972,7 @@ html body #chat-screen#chat-screen#chat-screen.ff-theme #chat-input-field::place
             let groupWorldText = '';
             if (typeof bookWorldBooks !== 'undefined' && Array.isArray(bookWorldBooks)) {
                 bookWorldBooks.forEach(b => {
-                    if (b.bindType === 'global' || (b.bindType === 'char' && b.boundCharId === char.id)) groupWorldText += '\n' + (b.content || '');
+                    if (b.bindType === 'global' || (b.bindType === 'char' && bookBoundToChar(b, char.id))) groupWorldText += '\n' + (b.content || '');
                 });
             }
             const groupWorldPrompt = groupWorldText.trim() ? `【世界书｜群聊发言的背景依据】\n其中的事实、地点、规则、关系和禁忌不能被忽略，必须影响角色的称呼、态度和反应：${groupWorldText.trim()}\n` : '';
@@ -25620,7 +25666,7 @@ html body #chat-screen#chat-screen#chat-screen.ff-theme #chat-input-field::place
         let worldText = '';
         if (typeof bookWorldBooks !== 'undefined' && Array.isArray(bookWorldBooks)) {
             bookWorldBooks.forEach(b => {
-                if (b.bindType === 'global' || (b.bindType === 'char' && b.boundCharId === char.id)) worldText += '\n' + (b.content || '');
+                if (b.bindType === 'global' || (b.bindType === 'char' && bookBoundToChar(b, char.id))) worldText += '\n' + (b.content || '');
             });
         }
         if (styleText) userPersona += `\n【文风偏好】\n${styleText}\n`;
@@ -27683,15 +27729,33 @@ html body #chat-screen#chat-screen#chat-screen #chat-room-header-default .back-b
     top: 50% !important; left: 50% !important;
     transform: translate(-50%, -50%) !important;
 }
+/* 三点「…」统一：只保留一层矢量点，按钮内原有 svg / 文字一律不参与，避免叠成黑块 */
 html body #chat-screen#chat-screen#chat-screen #chat-room-header-default #chat-settings-btn {
     width: 30px !important; height: 30px !important;
     max-width: none !important; max-height: none !important;
     transform: none !important;
     background-repeat: no-repeat !important;
     background-position: center center !important;
-    background-size: 21px 6px !important;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 9'><g fill='%23222222'><circle cx='4' cy='4.5' r='2.35'/><circle cx='15' cy='4.5' r='2.35'/><circle cx='26' cy='4.5' r='2.35'/></g></svg>") !important;
+    background-size: 20px 4px !important;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 4'><g fill='%23222222'><circle cx='2' cy='2' r='2'/><circle cx='10' cy='2' r='2'/><circle cx='18' cy='2' r='2'/></g></svg>") !important;
 }
+html body #chat-screen#chat-screen#chat-screen #chat-room-header-default #chat-settings-btn > svg { display: none !important; }
+html body #chat-screen#chat-screen#chat-screen #chat-room-header-default #chat-settings-btn::after,
+html body #chat-screen#chat-screen#chat-screen #chat-room-header-default #chat-settings-btn::before {
+    content: none !important; display: none !important; box-shadow: none !important;
+}
+/* 頁ノート（uwu）用文字 Edit，不画三点 */
+html body #chat-screen.theme-uwu#chat-screen#chat-screen #chat-room-header-default #chat-settings-btn {
+    width: auto !important; padding: 0 4px !important;
+    background-image: none !important; background-size: 0 0 !important;
+}
+html body #chat-screen.theme-uwu#chat-screen#chat-screen #chat-room-header-default #chat-settings-btn::after {
+    content: "Edit" !important; display: inline !important;
+    position: static !important; transform: none !important;
+    color: #555555 !important; font-size: 16px !important; font-weight: 600 !important;
+}
+/* 頁ノート的页头装饰是定位在顶部的，给消息区留出它占的高度，避免压住第一条消息 */
+html body #chat-screen.theme-uwu#chat-screen#chat-screen #chat-container { padding-top: 60px !important; }
 html body #chat-screen#chat-screen.panel-open #chat-input-bar,
 html body #chat-screen#chat-screen #attachment-panel.active ~ #chat-input-bar,
 html body #chat-screen#chat-screen #sticker-panel.active ~ #chat-input-bar {
