@@ -4426,7 +4426,7 @@
         <div class="st-row" style="cursor:pointer;" onclick="openChangelog()" data-inspector-id="html:3b8ecc51:293">
             <div class="st-ico" data-inspector-id="html:3b8ecc51:294"><svg viewBox="0 0 24 24" data-inspector-id="html:3b8ecc51:295"><circle cx="12" cy="12" r="9" data-inspector-id="html:3b8ecc51:296"></circle><path d="M12 11v6M12 7.5v.5" data-inspector-id="html:3b8ecc51:297"></path></svg></div>
             <div class="st-text" data-inspector-id="html:3b8ecc51:298"><div class="st-title" data-inspector-id="html:3b8ecc51:299">梨汁机</div><div class="st-desc" data-inspector-id="html:3b8ecc51:300">单文件本地应用，聊天数据不会上传</div></div>
-            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.72</div>
+            <div class="st-version" data-inspector-id="html:3b8ecc51:301">v3.73</div>
         </div>
     </div>
 
@@ -4444,9 +4444,9 @@
 
         <div class="chg-kicker">CHANGELOG</div>
         <div class="chg-title">更新记录</div>
-        <div class="chg-sub">v2.1 → v3.72 · 共 82 次改动</div>
+        <div class="chg-sub">v2.1 → v3.73 · 共 83 次改动</div>
 
-        <div class="chg-list"><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.72</span></div><div class="chg-name">右上「…」三点重画：不再糊成一坨</div><ul class="chg-notes"><li>原因：팬 피드 里这个按钮还留着原生的三点 SVG，和我另画的一组圆点叠在一起，缩到 24px 后挤成一条，看着像三个点重合。</li><li>改法：主题内直接隐藏按钮里的 SVG 与旧伪元素，只用三个 3.4px 圆点、间距 6.4px 重画，间距均匀、边缘清楚。</li><li>实测：按钮 30×30，放大 3 倍截图检查是三颗独立小圆点，不再相连；点按仍进聊天设置。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.71</span></div><div class="chg-name">页头改常驻：팬 피드 的粉丝页头不再被消息重绘冲掉、不再随聊天滚走</div><ul class="chg-notes"><li>原因：页头之前塞在消息列表里，你手机上聊天打开会重绘消息列表，把它一起冲掉，所以桌面版一直看不到这一块。</li><li>改法：页头改挂在聊天页自身、消息列表上方，独立一层，重绘消息碰不到它；切换角色/关掉美化时整块移除。</li><li>效果：页头（头像 / 名字 / 구독자·포스트 / X (구)트위터 句柄 / 구독 중 / 分享 / 三页签）固定在顶栏下方一直可见，聊天只在它下面滚动。</li><li>实测：打开、滚到底、发一条新消息后，页头高度 161px 稳定存在，位置不变，发送与滚动都正常。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.70</span></div><div class="chg-name">修「预览正常、加到桌面就变样」：팬 피드 主题被你的全局美化压掉了</div><ul class="chg-notes"><li>原因：预览是干净环境，你手机上还开着全局聊天气泡美化，它用 !important 把头像尺寸、气泡圆角、字号、输入栏图标和输入栏头像整片盖回去了，所以看着像没套上。</li><li>改法：팬 피드 的所有规则选择器统一提到三个 #chat-screen 叠加，输入栏头像补上 !important，权重稳压全局美化一层。</li><li>验证：故意注入一套「头像 44 圆、气泡 18 圆角 16.5 字、输入头像 48、图标 38 不透明」的敌对全局样式，实测仍是头像 36 正圆、气泡 15 字 10 圆角 8 内边距、输入头像 40 圆角 10、图标 26 半透明、胶囊 40 高。</li><li>其它主题不受影响，只动 팬 피드 这一套的作用域。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.69</span></div><div class="chg-name">팬 피드 主题按你圈的对比图重做一遍，1:1 对齐参考图</div><ul class="chg-notes"><li>气泡不再是大圆角长条：改 10px 圆角、15px 字号、8×12 内边距，行距 1.45，气泡最大宽度收到 74%，跟图里一样窄长。</li><li>对方气泡浅灰无边框、自己一侧白底 1px 细边框；头像统一 36px，消息头像是圆、页头和输入栏头像改圆角方块，跟图里两种形状分开。</li><li>页头比例重排：46px 圆角头像、16px 加粗名字、12.5px 灰色「구독자 N명 · 포스트 N개」、「X (구)트위터 @句柄 ›」整行、36px 浅灰「구독 중」长条 + 36px 方块分享、三页签 14.5px 选中加粗黑下划线。</li><li>补上图里有、之前漏掉的「답장 已读」行：每组自己消息下面一行小圆头像 + 昵称 + 「· 답장 HH:MM」+ 圆圈对勾，换主题时一并撤掉。</li><li>顶栏压到只剩一条 30px 白带，返回箭头与「…」缩到最小；输入栏占位文字换成图里的「힘이 되는 한마디 남기기」，语音/表情/加号缩小淡化但仍可点。</li><li>顺手修掉一个自伤：页头/标头/回执行的监听会自己触发自己，消息一多就卡死，现在加了静默锁。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.68</span></div><div class="chg-name">新增内置美化「팬 피드 · X 커뮤니티」：照你给的韩系粉丝页截图 1:1 复刻</div><ul class="chg-notes"><li>顶栏只留返回与「…」，名字收进页头卡片，聊天区直接从页头开始，不再压一条标题。</li><li>页头照图做：左边大圆头像（无图时占位灰圆）、加粗名字、灰色「구독자 N명 · 포스트 N개」、@句柄、浅灰「구독 중」长条 + 右侧方块分享、활동/시리즈/커뮤니티 三页签（选中项黑色下划线）。</li><li>消息流改 X 观感：对方浅灰无尾气泡、每条自带小圆头像、每组首条上方一行「작성자」蓝底小标 + 名字；自己一侧白底细边框气泡、头像在右；气泡间距与行距同步放宽。</li><li>底部输入条改白底圆角胶囊 + 左侧头像圆，语音、表情、加号照旧可用，不影响发送与滚动。</li><li>订阅数、句柄用角色 id 与消息条数稳定推算，同一角色每次进来数值不变；换回别的美化时页头、头像、标头会一并撤掉，不留残影。</li><li>入口在聊天页「＋」→「聊天气泡美化」里的「팬 피드 · X 커뮤니티」，只影响选中的这个角色。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.67</span></div><div class="chg-name">报错完全照另一支小手机：一行错因 + 空一行 + 请求地址</div><ul class="chg-notes">
+        <div class="chg-list"><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.73</span></div><div class="chg-name">「…」这次真的只剩三个点：把和原生规则抢权重的问题彻底修掉</div><ul class="chg-notes"><li>上次没修干净的真因：原生那条三点规则带了五个 id 的选择器，我那条只有四个 id，拼不过，旧图标还在画，我再叠一组点上去，就变成一坨、还会有一颗变形。</li><li>改法：选择器补齐到同样的五个 id（带上 #chat-room-header-default），旧图标与旧伪元素全部 content:none，只用一条 20×4 的矢量三点图标居中绘制。</li><li>实测：按钮 26×26，放大 4 倍截图是三颗等大、等距、边缘锐利的圆点；点一下仍正常打开聊天详情面板。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.72</span></div><div class="chg-name">右上「…」三点重画：不再糊成一坨</div><ul class="chg-notes"><li>原因：팬 피드 里这个按钮还留着原生的三点 SVG，和我另画的一组圆点叠在一起，缩到 24px 后挤成一条，看着像三个点重合。</li><li>改法：主题内直接隐藏按钮里的 SVG 与旧伪元素，只用三个 3.4px 圆点、间距 6.4px 重画，间距均匀、边缘清楚。</li><li>实测：按钮 30×30，放大 3 倍截图检查是三颗独立小圆点，不再相连；点按仍进聊天设置。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.71</span></div><div class="chg-name">页头改常驻：팬 피드 的粉丝页头不再被消息重绘冲掉、不再随聊天滚走</div><ul class="chg-notes"><li>原因：页头之前塞在消息列表里，你手机上聊天打开会重绘消息列表，把它一起冲掉，所以桌面版一直看不到这一块。</li><li>改法：页头改挂在聊天页自身、消息列表上方，独立一层，重绘消息碰不到它；切换角色/关掉美化时整块移除。</li><li>效果：页头（头像 / 名字 / 구독자·포스트 / X (구)트위터 句柄 / 구독 중 / 分享 / 三页签）固定在顶栏下方一直可见，聊天只在它下面滚动。</li><li>实测：打开、滚到底、发一条新消息后，页头高度 161px 稳定存在，位置不变，发送与滚动都正常。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.70</span></div><div class="chg-name">修「预览正常、加到桌面就变样」：팬 피드 主题被你的全局美化压掉了</div><ul class="chg-notes"><li>原因：预览是干净环境，你手机上还开着全局聊天气泡美化，它用 !important 把头像尺寸、气泡圆角、字号、输入栏图标和输入栏头像整片盖回去了，所以看着像没套上。</li><li>改法：팬 피드 的所有规则选择器统一提到三个 #chat-screen 叠加，输入栏头像补上 !important，权重稳压全局美化一层。</li><li>验证：故意注入一套「头像 44 圆、气泡 18 圆角 16.5 字、输入头像 48、图标 38 不透明」的敌对全局样式，实测仍是头像 36 正圆、气泡 15 字 10 圆角 8 内边距、输入头像 40 圆角 10、图标 26 半透明、胶囊 40 高。</li><li>其它主题不受影响，只动 팬 피드 这一套的作用域。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.69</span></div><div class="chg-name">팬 피드 主题按你圈的对比图重做一遍，1:1 对齐参考图</div><ul class="chg-notes"><li>气泡不再是大圆角长条：改 10px 圆角、15px 字号、8×12 内边距，行距 1.45，气泡最大宽度收到 74%，跟图里一样窄长。</li><li>对方气泡浅灰无边框、自己一侧白底 1px 细边框；头像统一 36px，消息头像是圆、页头和输入栏头像改圆角方块，跟图里两种形状分开。</li><li>页头比例重排：46px 圆角头像、16px 加粗名字、12.5px 灰色「구독자 N명 · 포스트 N개」、「X (구)트위터 @句柄 ›」整行、36px 浅灰「구독 중」长条 + 36px 方块分享、三页签 14.5px 选中加粗黑下划线。</li><li>补上图里有、之前漏掉的「답장 已读」行：每组自己消息下面一行小圆头像 + 昵称 + 「· 답장 HH:MM」+ 圆圈对勾，换主题时一并撤掉。</li><li>顶栏压到只剩一条 30px 白带，返回箭头与「…」缩到最小；输入栏占位文字换成图里的「힘이 되는 한마디 남기기」，语音/表情/加号缩小淡化但仍可点。</li><li>顺手修掉一个自伤：页头/标头/回执行的监听会自己触发自己，消息一多就卡死，现在加了静默锁。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.68</span></div><div class="chg-name">新增内置美化「팬 피드 · X 커뮤니티」：照你给的韩系粉丝页截图 1:1 复刻</div><ul class="chg-notes"><li>顶栏只留返回与「…」，名字收进页头卡片，聊天区直接从页头开始，不再压一条标题。</li><li>页头照图做：左边大圆头像（无图时占位灰圆）、加粗名字、灰色「구독자 N명 · 포스트 N개」、@句柄、浅灰「구독 중」长条 + 右侧方块分享、활동/시리즈/커뮤니티 三页签（选中项黑色下划线）。</li><li>消息流改 X 观感：对方浅灰无尾气泡、每条自带小圆头像、每组首条上方一行「작성자」蓝底小标 + 名字；自己一侧白底细边框气泡、头像在右；气泡间距与行距同步放宽。</li><li>底部输入条改白底圆角胶囊 + 左侧头像圆，语音、表情、加号照旧可用，不影响发送与滚动。</li><li>订阅数、句柄用角色 id 与消息条数稳定推算，同一角色每次进来数值不变；换回别的美化时页头、头像、标头会一并撤掉，不留残影。</li><li>入口在聊天页「＋」→「聊天气泡美化」里的「팬 피드 · X 커뮤니티」，只影响选中的这个角色。</li></ul></div><div class="chg-item"><div class="chg-head"><span class="chg-date">2026.12.26</span><span class="chg-ver">v3.67</span></div><div class="chg-name">报错完全照另一支小手机：一行错因 + 空一行 + 请求地址</div><ul class="chg-notes">
 <li>反馈：不要带「服务端返回 / 原因 / 自动请求关着」这些附加行，要和另一支小手机一模一样</li>
 <li>改法：网络层失败 = 「文本模型网络请求失败：原始报错（如 Load failed）」+ 空一行 + 「请求地址：实际 URL」</li>
 <li>改法：站子有回话 = 「文本模型请求失败：HTTP 403」同款两行；超时 = 「文本模型请求超时：等了 N 秒没回应」</li>
@@ -22805,27 +22805,18 @@ html body #chat-screen#chat-screen#chat-screen.ff-theme #chat-room-header-defaul
 html body #chat-screen#chat-screen#chat-screen.ff-theme #chat-room-header-default .back-btn::after {
     width: 15px !important; height: 15px !important;
 }
-html body #chat-screen#chat-screen#chat-screen.ff-theme #chat-settings-btn {
+html body #chat-screen#chat-screen#chat-screen.ff-theme #chat-room-header-default #chat-settings-btn {
     width: 26px !important; height: 26px !important;
-    background-image: none !important;
-    background-size: 0 0 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: 20px 4px !important;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 4'><g fill='%23222222'><circle cx='2' cy='2' r='2'/><circle cx='10' cy='2' r='2'/><circle cx='18' cy='2' r='2'/></g></svg>") !important;
     opacity: .9;
 }
-html body #chat-screen#chat-screen#chat-screen.ff-theme #chat-settings-btn > svg { display: none !important; }
-html body #chat-screen#chat-screen#chat-screen.ff-theme #chat-settings-btn::before { content: none !important; display: none !important; }
-html body #chat-screen#chat-screen#chat-screen.ff-theme #chat-settings-btn::after {
-    content: '' !important;
-    width: 3.4px !important; height: 3.4px !important;
-    border-radius: 50% !important;
-    background: #222222 !important;
-    box-shadow: 6.4px 0 0 #222222, -6.4px 0 0 #222222 !important;
-    position: static !important;
-    transform: none !important;
-    margin: 0 !important;
-    display: block !important;
+html body #chat-screen#chat-screen#chat-screen.ff-theme #chat-room-header-default #chat-settings-btn > svg { display: none !important; }
+html body #chat-screen#chat-screen#chat-screen.ff-theme #chat-room-header-default #chat-settings-btn::after,
+html body #chat-screen#chat-screen#chat-screen.ff-theme #chat-room-header-default #chat-settings-btn::before {
+    content: none !important; display: none !important; box-shadow: none !important;
 }
 
 /* 粉丝页头 */
